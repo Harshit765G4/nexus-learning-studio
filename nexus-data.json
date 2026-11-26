@@ -1,0 +1,715 @@
+{
+  "schemaVersion": 1,
+  "subjects": [
+    {
+      "id": "python",
+      "name": "Python",
+      "description": "Programming fundamentals, data structures and Python ecosystem",
+      "accent": "#83A9A1",
+      "icon": "PY"
+    },
+    {
+      "id": "java",
+      "name": "Java",
+      "description": "Object-oriented programming and Java ecosystem",
+      "accent": "#B49376",
+      "icon": "JV"
+    },
+    {
+      "id": "data-analytics",
+      "name": "Data Analytics",
+      "description": "Statistics, data wrangling, visualisation and decision-making",
+      "accent": "#91A58D",
+      "icon": "DA"
+    },
+    {
+      "id": "machine-learning",
+      "name": "Machine Learning",
+      "description": "Supervised learning, model evaluation and practical ML",
+      "accent": "#9297B2",
+      "icon": "ML"
+    }
+  ],
+  "questions": [
+    {
+      "id": "PY-001",
+      "subjectId": "python",
+      "topic": "Python Fundamentals",
+      "difficulty": "Basic",
+      "type": "mcq",
+      "question": "Which statement best describes Python's execution model?",
+      "options": [
+        "Python is always compiled directly to native machine code",
+        "Python source is commonly compiled to bytecode and executed by a virtual machine",
+        "Python can only be interpreted one line at a time",
+        "Python requires a separate linker for every script"
+      ],
+      "correctAnswer": 1,
+      "explanation": "In CPython, source is compiled to bytecode, which the Python virtual machine executes. The details vary by implementation.",
+      "hint": "Think about the .pyc bytecode files created by CPython."
+    },
+    {
+      "id": "PY-002",
+      "subjectId": "python",
+      "topic": "Data Types",
+      "difficulty": "Basic",
+      "type": "mcq",
+      "question": "Which of the following Python objects is immutable?",
+      "options": [
+        "list",
+        "dict",
+        "set",
+        "tuple"
+      ],
+      "correctAnswer": 3,
+      "explanation": "A tuple cannot have its item references reassigned after creation. Lists, dictionaries and sets are mutable.",
+      "hint": "Consider which collection type does not support item assignment."
+    },
+    {
+      "id": "PY-003",
+      "subjectId": "python",
+      "topic": "Collections",
+      "difficulty": "Medium",
+      "type": "code",
+      "question": "What is printed by this code?\n\nvalues = [1, 2, 3]\nvalues.append([4, 5])\nprint(len(values))",
+      "options": [
+        "3",
+        "4",
+        "5",
+        "6"
+      ],
+      "correctAnswer": 1,
+      "explanation": "append adds its argument as one item. The list becomes [1, 2, 3, [4, 5]], so its length is 4.",
+      "hint": "append adds one object; compare it with extend."
+    },
+    {
+      "id": "PY-004",
+      "subjectId": "python",
+      "topic": "Functions",
+      "difficulty": "Medium",
+      "type": "code",
+      "question": "What does this function return when called as add(3)?\n\ndef add(x, y=2):\n    return x + y",
+      "options": [
+        "3",
+        "5",
+        "None",
+        "TypeError"
+      ],
+      "correctAnswer": 1,
+      "explanation": "The parameter y has a default value of 2, so add(3) returns 3 + 2 = 5.",
+      "hint": "Check the default argument."
+    },
+    {
+      "id": "PY-005",
+      "subjectId": "python",
+      "topic": "OOP",
+      "difficulty": "Medium",
+      "type": "mcq",
+      "question": "In Python, what does self conventionally refer to inside an instance method?",
+      "options": [
+        "The class object",
+        "The current instance",
+        "The parent class",
+        "The module containing the class"
+      ],
+      "correctAnswer": 1,
+      "explanation": "self is the conventional first parameter that refers to the instance on which the method was called.",
+      "hint": "It represents the object receiving the method call."
+    },
+    {
+      "id": "PY-006",
+      "subjectId": "python",
+      "topic": "Exceptions",
+      "difficulty": "Medium",
+      "type": "mcq",
+      "question": "Which block is designed to run whether or not an exception occurs?",
+      "options": [
+        "except",
+        "else",
+        "finally",
+        "raise"
+      ],
+      "correctAnswer": 2,
+      "explanation": "A finally block is used for cleanup that should run whether an exception occurs or not.",
+      "hint": "Think about resource cleanup."
+    },
+    {
+      "id": "PY-007",
+      "subjectId": "python",
+      "topic": "NumPy",
+      "difficulty": "Hard",
+      "type": "mcq",
+      "question": "What is the main advantage of NumPy broadcasting?",
+      "options": [
+        "It automatically downloads datasets",
+        "It allows compatible arrays of different shapes to participate in element-wise operations",
+        "It converts every array into a Python list",
+        "It guarantees parallel execution on a GPU"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Broadcasting applies operations across compatible shapes without requiring explicit Python loops or manual replication.",
+      "hint": "Look for shape compatibility and vectorised operations."
+    },
+    {
+      "id": "PY-008",
+      "subjectId": "python",
+      "topic": "Pandas",
+      "difficulty": "Medium",
+      "type": "code",
+      "question": "What does df.dropna() do by default?",
+      "options": [
+        "Replaces missing values with zero",
+        "Drops rows containing at least one missing value",
+        "Drops only columns containing missing values",
+        "Sorts rows by missing-value count"
+      ],
+      "correctAnswer": 1,
+      "explanation": "By default, dropna uses axis=0 and how='any', removing rows with one or more missing values.",
+      "hint": "Recall the default axis and how parameters."
+    },
+    {
+      "id": "PY-009",
+      "subjectId": "python",
+      "topic": "Iterators",
+      "difficulty": "Hard",
+      "type": "mcq",
+      "question": "What is required for an object to be an iterator in Python?",
+      "options": [
+        "It must implement __len__ and __getitem__",
+        "It must implement __iter__ and __next__",
+        "It must inherit from list",
+        "It must be a generator function"
+      ],
+      "correctAnswer": 1,
+      "explanation": "An iterator provides __iter__ and __next__. Calling next() retrieves the next item or raises StopIteration.",
+      "hint": "Which special method is called by next()?"
+    },
+    {
+      "id": "PY-010",
+      "subjectId": "python",
+      "topic": "Complexity",
+      "difficulty": "Hard",
+      "type": "mcq",
+      "question": "What is the average time complexity of dictionary key lookup in Python?",
+      "options": [
+        "O(1)",
+        "O(log n)",
+        "O(n)",
+        "O(n log n)"
+      ],
+      "correctAnswer": 0,
+      "explanation": "Python dictionaries are hash tables, giving average-case O(1) lookup, although worst-case behaviour can degrade.",
+      "hint": "Think hash-table average-case performance."
+    },
+    {
+      "id": "JV-001",
+      "subjectId": "java",
+      "topic": "Java Fundamentals",
+      "difficulty": "Basic",
+      "type": "mcq",
+      "question": "Which component executes Java bytecode?",
+      "options": [
+        " javac compiler",
+        "Java Virtual Machine (JVM)",
+        "Javadoc",
+        "Java source launcher only"
+      ],
+      "correctAnswer": 1,
+      "explanation": "The JVM loads and executes Java bytecode, providing the runtime environment.",
+      "hint": "Separate compilation from runtime execution."
+    },
+    {
+      "id": "JV-002",
+      "subjectId": "java",
+      "topic": "Data Types",
+      "difficulty": "Basic",
+      "type": "mcq",
+      "question": "Which is a primitive type in Java?",
+      "options": [
+        "String",
+        "Integer",
+        "boolean",
+        "ArrayList"
+      ],
+      "correctAnswer": 2,
+      "explanation": "boolean is a Java primitive type. String, Integer and ArrayList are reference types.",
+      "hint": "Remember Java's eight primitive types."
+    },
+    {
+      "id": "JV-003",
+      "subjectId": "java",
+      "topic": "OOP",
+      "difficulty": "Medium",
+      "type": "mcq",
+      "question": "Which OOP principle allows a subclass to provide a specialised implementation of an inherited method?",
+      "options": [
+        "Encapsulation",
+        "Method overriding",
+        "Constructor chaining",
+        "Method overloading"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Overriding lets a subclass provide its own implementation of an inherited instance method.",
+      "hint": "The method signature is inherited and reimplemented."
+    },
+    {
+      "id": "JV-004",
+      "subjectId": "java",
+      "topic": "Strings",
+      "difficulty": "Medium",
+      "type": "code",
+      "question": "What is printed?\n\nString a = \"nexus\";\nString b = \"nexus\";\nSystem.out.println(a == b);",
+      "options": [
+        "true",
+        "false",
+        "Compilation error",
+        "null"
+      ],
+      "correctAnswer": 0,
+      "explanation": "String literals are interned, so these references normally point to the same pooled String object. Use equals() for content comparison.",
+      "hint": "Consider the string literal pool."
+    },
+    {
+      "id": "JV-005",
+      "subjectId": "java",
+      "topic": "Collections",
+      "difficulty": "Medium",
+      "type": "mcq",
+      "question": "Which Java collection interface does not allow duplicate elements?",
+      "options": [
+        "List",
+        "Set",
+        "Queue",
+        "Deque"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Set models a collection of unique elements and does not permit duplicates.",
+      "hint": "Think uniqueness rather than ordering."
+    },
+    {
+      "id": "JV-006",
+      "subjectId": "java",
+      "topic": "Exceptions",
+      "difficulty": "Medium",
+      "type": "mcq",
+      "question": "Which of these is a checked exception?",
+      "options": [
+        "NullPointerException",
+        "ArithmeticException",
+        "IOException",
+        "ArrayIndexOutOfBoundsException"
+      ],
+      "correctAnswer": 2,
+      "explanation": "IOException is checked and must be caught or declared. The other listed exceptions are unchecked runtime exceptions.",
+      "hint": "Checked exceptions are enforced by the compiler."
+    },
+    {
+      "id": "JV-007",
+      "subjectId": "java",
+      "topic": "Generics",
+      "difficulty": "Hard",
+      "type": "mcq",
+      "question": "What is the main purpose of Java generics?",
+      "options": [
+        "To make all variables dynamically typed",
+        "To provide compile-time type safety and reusable parameterised types",
+        "To replace interfaces",
+        "To make every collection immutable"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Generics allow types to be parameterised and catch many type errors at compile time.",
+      "hint": "Think type safety without repeated casts."
+    },
+    {
+      "id": "JV-008",
+      "subjectId": "java",
+      "topic": "Streams",
+      "difficulty": "Hard",
+      "type": "mcq",
+      "question": "In the Java Stream API, which operation is terminal?",
+      "options": [
+        "filter",
+        "map",
+        "sorted",
+        "collect"
+      ],
+      "correctAnswer": 3,
+      "explanation": "collect is terminal: it triggers stream processing and produces a result. filter, map and sorted are intermediate operations.",
+      "hint": "Terminal operations consume the stream."
+    },
+    {
+      "id": "JV-009",
+      "subjectId": "java",
+      "topic": "Concurrency",
+      "difficulty": "Hard",
+      "type": "mcq",
+      "question": "What does the synchronized keyword primarily provide for a critical section?",
+      "options": [
+        "Automatic database transactions",
+        "Mutual exclusion using an object's monitor",
+        "Guaranteed execution on a separate CPU core",
+        "Permanent immutability of shared data"
+      ],
+      "correctAnswer": 1,
+      "explanation": "synchronized uses an intrinsic monitor lock so only one thread at a time can hold that lock.",
+      "hint": "Think monitor lock and mutual exclusion."
+    },
+    {
+      "id": "JV-010",
+      "subjectId": "java",
+      "topic": "OOP",
+      "difficulty": "Medium",
+      "type": "mcq",
+      "question": "Which statement about Java constructors is correct?",
+      "options": [
+        "A constructor must declare a return type",
+        "A constructor has the same name as its class",
+        "Constructors are inherited by subclasses",
+        "A constructor must always be public"
+      ],
+      "correctAnswer": 1,
+      "explanation": "A constructor has the same name as its class and has no declared return type. Its access level can vary.",
+      "hint": "Compare constructor naming with ordinary methods."
+    },
+    {
+      "id": "DA-001",
+      "subjectId": "data-analytics",
+      "topic": "Analytics Foundations",
+      "difficulty": "Basic",
+      "type": "mcq",
+      "question": "What is the primary purpose of exploratory data analysis (EDA)?",
+      "options": [
+        "To deploy a production model",
+        "To understand data structure, patterns, anomalies and relationships",
+        "To guarantee causal conclusions",
+        "To replace data validation"
+      ],
+      "correctAnswer": 1,
+      "explanation": "EDA helps analysts understand distributions, relationships, missingness and anomalies before formal modelling.",
+      "hint": "EDA is an investigation step before modelling."
+    },
+    {
+      "id": "DA-002",
+      "subjectId": "data-analytics",
+      "topic": "Descriptive Statistics",
+      "difficulty": "Basic",
+      "type": "mcq",
+      "question": "Which measure of central tendency is least affected by extreme values?",
+      "options": [
+        "Mean",
+        "Median",
+        "Range",
+        "Variance"
+      ],
+      "correctAnswer": 1,
+      "explanation": "The median depends on the middle ordered value(s), making it more robust to extreme observations than the mean.",
+      "hint": "Consider the effect of a single very large value."
+    },
+    {
+      "id": "DA-003",
+      "subjectId": "data-analytics",
+      "topic": "Data Cleaning",
+      "difficulty": "Medium",
+      "type": "mcq",
+      "question": "A dataset contains duplicate transaction IDs. What should an analyst do first?",
+      "options": [
+        "Delete all duplicated rows immediately",
+        "Investigate the business meaning and duplication rules before removing records",
+        "Replace every duplicate ID with a random number",
+        "Ignore duplicates in all cases"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Duplicates may represent repeated ingestion, legitimate line items or separate events. Understand the data grain and business rules first.",
+      "hint": "Understand what one row is supposed to represent."
+    },
+    {
+      "id": "DA-004",
+      "subjectId": "data-analytics",
+      "topic": "Probability",
+      "difficulty": "Medium",
+      "type": "mcq",
+      "question": "If two events A and B are independent, which relationship holds?",
+      "options": [
+        "P(A and B) = P(A) + P(B)",
+        "P(A and B) = P(A) \u00d7 P(B)",
+        "P(A given B) = 0",
+        "P(A) = P(B)"
+      ],
+      "correctAnswer": 1,
+      "explanation": "For independent events, the probability of both occurring is the product of their individual probabilities.",
+      "hint": "Use the multiplication rule for independent events."
+    },
+    {
+      "id": "DA-005",
+      "subjectId": "data-analytics",
+      "topic": "Correlation",
+      "difficulty": "Medium",
+      "type": "mcq",
+      "question": "A correlation coefficient close to -1 indicates:",
+      "options": [
+        "Strong positive linear association",
+        "Strong negative linear association",
+        "No linear association",
+        "Proof that one variable causes the other"
+      ],
+      "correctAnswer": 1,
+      "explanation": "A value near -1 indicates a strong negative linear relationship, but correlation alone does not establish causation.",
+      "hint": "Focus on direction and strength."
+    },
+    {
+      "id": "DA-006",
+      "subjectId": "data-analytics",
+      "topic": "Hypothesis Testing",
+      "difficulty": "Hard",
+      "type": "mcq",
+      "question": "At a significance level of 0.05, a p-value of 0.03 generally leads to which decision?",
+      "options": [
+        "Fail to reject the null hypothesis",
+        "Reject the null hypothesis",
+        "Prove the alternative hypothesis with certainty",
+        "Increase the sample size automatically"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Because 0.03 is below 0.05, the result is statistically significant under the stated test assumptions, so reject the null hypothesis.",
+      "hint": "Compare p-value with alpha."
+    },
+    {
+      "id": "DA-007",
+      "subjectId": "data-analytics",
+      "topic": "Visualisation",
+      "difficulty": "Medium",
+      "type": "mcq",
+      "question": "Which chart is usually most appropriate for showing the distribution of one continuous variable?",
+      "options": [
+        "Pie chart",
+        "Histogram",
+        "Network graph",
+        "Stacked area chart"
+      ],
+      "correctAnswer": 1,
+      "explanation": "A histogram groups continuous values into bins and displays their frequency distribution.",
+      "hint": "Choose a chart designed for distributions."
+    },
+    {
+      "id": "DA-008",
+      "subjectId": "data-analytics",
+      "topic": "Regression",
+      "difficulty": "Hard",
+      "type": "mcq",
+      "question": "In ordinary least squares linear regression, the model estimates coefficients by minimising:",
+      "options": [
+        "The sum of absolute residuals",
+        "The sum of squared residuals",
+        "The number of predictors",
+        "The correlation between predictors"
+      ],
+      "correctAnswer": 1,
+      "explanation": "OLS minimises the sum of squared differences between observed and predicted target values.",
+      "hint": "Recall the meaning of least squares."
+    },
+    {
+      "id": "DA-009",
+      "subjectId": "data-analytics",
+      "topic": "Sampling",
+      "difficulty": "Medium",
+      "type": "mcq",
+      "question": "What is a major risk of convenience sampling?",
+      "options": [
+        "It always requires a large sample",
+        "It can introduce selection bias and reduce representativeness",
+        "It guarantees equal selection probability",
+        "It eliminates non-response bias"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Convenience samples include easily accessible participants and may systematically differ from the target population.",
+      "hint": "Think about who is left out of the sample."
+    },
+    {
+      "id": "DA-010",
+      "subjectId": "data-analytics",
+      "topic": "SQL Analytics",
+      "difficulty": "Medium",
+      "type": "mcq",
+      "question": "Which SQL clause filters groups after aggregation?",
+      "options": [
+        "WHERE",
+        "ORDER BY",
+        "HAVING",
+        "LIMIT"
+      ],
+      "correctAnswer": 2,
+      "explanation": "HAVING filters grouped results after GROUP BY and aggregate calculations; WHERE filters rows before grouping.",
+      "hint": "Distinguish row filtering from group filtering."
+    },
+    {
+      "id": "ML-001",
+      "subjectId": "machine-learning",
+      "topic": "ML Fundamentals",
+      "difficulty": "Basic",
+      "type": "mcq",
+      "question": "Which best describes supervised learning?",
+      "options": [
+        "Learning patterns from data without target labels",
+        "Learning from labelled input-output examples",
+        "Grouping data only by similarity",
+        "Optimising a system without data"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Supervised learning uses labelled examples to learn a mapping from inputs to known targets.",
+      "hint": "The training data contains target labels."
+    },
+    {
+      "id": "ML-002",
+      "subjectId": "machine-learning",
+      "topic": "Model Evaluation",
+      "difficulty": "Basic",
+      "type": "mcq",
+      "question": "What does a classification model's precision measure?",
+      "options": [
+        "The fraction of actual positives correctly found",
+        "The fraction of predicted positives that are truly positive",
+        "The fraction of all predictions that are correct",
+        "The fraction of actual negatives correctly found"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Precision = TP / (TP + FP). It measures how many predicted positives are correct.",
+      "hint": "Focus on the denominator: predicted positives."
+    },
+    {
+      "id": "ML-003",
+      "subjectId": "machine-learning",
+      "topic": "Overfitting",
+      "difficulty": "Medium",
+      "type": "mcq",
+      "question": "A model performs very well on training data but poorly on unseen test data. This is most indicative of:",
+      "options": [
+        "Underfitting",
+        "Overfitting",
+        "Perfect generalisation",
+        "Data normalisation"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Overfitting occurs when a model captures training-specific patterns, including noise, and fails to generalise.",
+      "hint": "Compare training and test performance."
+    },
+    {
+      "id": "ML-004",
+      "subjectId": "machine-learning",
+      "topic": "Train Test Split",
+      "difficulty": "Medium",
+      "type": "mcq",
+      "question": "Why should preprocessing parameters such as a scaler be fitted only on training data?",
+      "options": [
+        "To make the test set larger",
+        "To prevent information leakage from the test set",
+        "To guarantee 100% accuracy",
+        "To remove the need for validation"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Fit preprocessing on training data, then transform validation/test data. Fitting on all data leaks information about held-out distributions.",
+      "hint": "The test set must remain unseen during fitting."
+    },
+    {
+      "id": "ML-005",
+      "subjectId": "machine-learning",
+      "topic": "Algorithms",
+      "difficulty": "Medium",
+      "type": "mcq",
+      "question": "Which algorithm is commonly used for classification and regression and builds an ensemble of decision trees using bootstrap samples?",
+      "options": [
+        "K-means",
+        "Random Forest",
+        "PCA",
+        "Apriori"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Random Forest trains multiple decision trees on bootstrap samples and combines their predictions.",
+      "hint": "Think bagging plus decision trees."
+    },
+    {
+      "id": "ML-006",
+      "subjectId": "machine-learning",
+      "topic": "Gradient Descent",
+      "difficulty": "Medium",
+      "type": "mcq",
+      "question": "What is the role of the learning rate in gradient descent?",
+      "options": [
+        "It determines the number of classes",
+        "It controls the step size of parameter updates",
+        "It chooses the train-test split",
+        "It measures model accuracy"
+      ],
+      "correctAnswer": 1,
+      "explanation": "The learning rate scales each update. Too large can cause divergence; too small can make training slow.",
+      "hint": "It controls how far parameters move each step."
+    },
+    {
+      "id": "ML-007",
+      "subjectId": "machine-learning",
+      "topic": "Evaluation Metrics",
+      "difficulty": "Hard",
+      "type": "mcq",
+      "question": "For a highly imbalanced binary classification problem, which metric is often more informative than accuracy alone?",
+      "options": [
+        "Only training loss",
+        "Precision-recall metrics such as F1 or average precision",
+        "Number of input features",
+        "Training-set size"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Accuracy can hide poor minority-class performance. Precision, recall, F1 and precision-recall curves provide more useful insight depending on the objective.",
+      "hint": "Consider the minority class and false positives/negatives."
+    },
+    {
+      "id": "ML-008",
+      "subjectId": "machine-learning",
+      "topic": "Feature Engineering",
+      "difficulty": "Hard",
+      "type": "mcq",
+      "question": "A feature is calculated using information that would only become available after the prediction time. This creates:",
+      "options": [
+        "Regularisation",
+        "Target leakage",
+        "Cross-validation",
+        "Dimensionality reduction"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Using future or target-derived information unavailable at prediction time leaks information and leads to unrealistic evaluation.",
+      "hint": "Check whether the feature exists at prediction time."
+    },
+    {
+      "id": "ML-009",
+      "subjectId": "machine-learning",
+      "topic": "Unsupervised Learning",
+      "difficulty": "Basic",
+      "type": "mcq",
+      "question": "What is the primary objective of K-means clustering?",
+      "options": [
+        "Maximise classification accuracy against labels",
+        "Partition observations into K clusters by minimising within-cluster squared distances",
+        "Estimate a linear regression coefficient",
+        "Build a decision tree"
+      ],
+      "correctAnswer": 1,
+      "explanation": "K-means assigns points to K centroids and iteratively minimises within-cluster sum of squares.",
+      "hint": "Think distance to cluster centroids."
+    },
+    {
+      "id": "ML-010",
+      "subjectId": "machine-learning",
+      "topic": "Neural Networks",
+      "difficulty": "Hard",
+      "type": "mcq",
+      "question": "What is the main purpose of a non-linear activation function in a neural network?",
+      "options": [
+        "To make the model's output always sum to one",
+        "To allow stacked layers to represent non-linear functions",
+        "To eliminate the need for training data",
+        "To guarantee that gradients never vanish"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Without non-linear activations, stacked linear layers collapse to a single linear transformation.",
+      "hint": "Why would multiple linear layers alone be insufficient?"
+    }
+  ]
+}

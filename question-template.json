@@ -1,0 +1,17 @@
+{
+  "id": "SUBJECT-011",
+  "subjectId": "python",
+  "topic": "Topic name",
+  "difficulty": "Medium",
+  "type": "mcq",
+  "question": "Write a clear question.",
+  "options": [
+    "Option A",
+    "Option B",
+    "Option C",
+    "Option D"
+  ],
+  "correctAnswer": 0,
+  "explanation": "Explain the correct answer.",
+  "hint": "Give a helpful clue."
+}
