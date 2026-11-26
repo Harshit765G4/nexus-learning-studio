@@ -1,20 +1,17 @@
 # NEXUS — Learning Studio
 
-A modular, local-first multi-subject question practice application.
+A local-first, multi-subject question-practice application. This release is **learner read-only**: visitors can practise and save personal progress, but cannot add, edit, delete, import or publish subjects/questions through the UI.
 
-## Included in this starter
+## Starter content
 
-- Python, Java, Data Analytics and Machine Learning: 10 starter MCQs each (40 total).
-- Add subjects from the My Subjects page.
-- Add questions by pasting one JSON question or an array of questions.
-- Import/export the complete subject and question bank as JSON.
-- Filters: topic, difficulty, question status and text/ID search.
-- Shuffle, question navigator, answer checking, explanations and flag for review.
-- Timer setup for timed practice, focus mode and dark/light theme.
-- Progress is saved in this browser using localStorage.
-- Responsive layout with a collapsible mobile sidebar.
+- Python: 10 questions
+- Java: 10 questions
+- Data Analytics: 10 questions
+- Machine Learning: 10 questions
 
-## Run
+The starter set is intentionally small. It is a foundation for adding reviewed questions over time.
+
+## Run locally
 
 Requires Node.js 18+.
 
@@ -23,53 +20,47 @@ npm install
 npm run dev
 ```
 
-Open the local URL printed by Vite (normally http://localhost:5173).
+Open the local URL printed by Vite (normally `http://localhost:5173`).
 
-To create a production build:
+Validate content and create a production build:
 
 ```bash
+npm run validate
 npm run build
 npm run preview
 ```
 
-## Add a question in the app
+## Learner features
 
-Open **Practice → Add questions** (or use the plus button in the header) and paste a JSON object or array.
+- Switch between available subjects.
+- Filter by topic, difficulty and question status.
+- Search question text, topic and question ID.
+- Shuffle the filtered question set.
+- Question navigator with unanswered, correct, incorrect and flagged states.
+- Answer checking, explanations and retry.
+- Flag questions for review.
+- Focus mode and dark/light theme.
+- Timed practice setup and countdown.
+- Personal progress stored in the current browser profile.
+- Export personal progress only (does not export or replace the question bank).
 
-Example:
+## Content permissions: platform owner only
 
-```json
-{
-  "id": "PY-011",
-  "subjectId": "python",
-  "topic": "Functions",
-  "difficulty": "Medium",
-  "type": "mcq",
-  "question": "Which keyword defines a function in Python?",
-  "options": ["func", "def", "function", "lambda"],
-  "correctAnswer": 1,
-  "explanation": "The def keyword starts a function definition.",
-  "hint": "It is a three-letter keyword."
-}
-```
+There are deliberately no public Add Subject, Add Questions, Import Question Bank or content-editing controls. Learner progress is stored separately from the shipped content. On every load, the application takes subjects and questions from `src/data/seed.json`; browser storage cannot replace the shared question bank.
 
-`correctAnswer` is zero-based: 0=A, 1=B, 2=C, 3=D. IDs must be unique. The `subjectId` must match an existing subject. You can add multiple questions by pasting an array.
+To publish content changes, the platform owner edits the source file and builds/deploys a new release. See `ADMIN_CONTENT_GUIDE.md`. This code-managed release does not include a web admin login. A secure web admin panel would require server-side authentication and a protected database/API; a password stored in frontend code would not be secure.
 
-Supported initial question format is single-answer MCQ. The `type` field is stored so additional question renderers (multi-select, true/false, numerical, short answer, code response) can be added without changing the subject architecture.
+## Personal progress and privacy
 
-## Add a subject
+Attempts, flags, theme and timer preference are stored in `localStorage` in the learner's browser. This does not sync between devices. Export progress from Quick actions to back it up. Progress export contains personal attempt data and preferences only; it cannot be imported as a question bank.
 
-Open **My Subjects → Add subject**. The subject is added to the app and becomes available for question imports. Subject IDs are generated from the name.
+## Main project files
 
-## Backup and portability
+- `src/data/seed.json` — **canonical content source**: subjects and questions.
+- `src/main.js` — application logic and learner experience.
+- `src/styles.css` — design tokens, themes, layout and responsive styling.
+- `question-template.json` — starter format for authoring a new MCQ.
 
-Use **Quick actions → Export data** to download a JSON backup containing subjects, questions, attempts, flags, theme and timer preferences. Import a compatible backup using **Import question bank**. Import replaces the current local workspace, so export a backup first.
+## Add more question formats
 
-## Data and customisation
-
-- Starter question data: `src/data/seed.json`
-- UI and application logic: `src/main.js`
-- Central design tokens and responsive styles: `src/styles.css`
-- Persistent state key: `nexus-studio-v1`
-
-This release is local-first: progress stays in the current browser profile and does not sync between devices. Keep regular JSON backups. The starter bank is a 10-question-per-subject sample, not a complete syllabus bank.
+The current renderer supports single-answer MCQs. The question `type` field is retained so new renderers can be introduced later (for example multiple-select, true/false, numerical, short answer and code response). Do not add a new `type` until its answer UI and validation logic have been implemented.
