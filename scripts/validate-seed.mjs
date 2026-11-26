@@ -30,6 +30,8 @@ for (const [index, q] of data.questions.entries()) {
   else if (new Set(q.options).size !== 4) errors.push(`${label}: options must be unique.`);
   if (!Number.isInteger(q.correctAnswer) || q.correctAnswer < 0 || q.correctAnswer > 3) errors.push(`${label}: correctAnswer must be an integer from 0 to 3.`);
   if (typeof q.explanation !== 'string' || !q.explanation.trim()) errors.push(`${label}: explanation is required.`);
+  if (typeof q.hint !== 'string' || !q.hint.trim()) errors.push(`${label}: hint is required.`);
+  if (q.type === 'code' && (typeof q.code !== 'string' || !q.code.trim())) errors.push(`${label}: code questions need a separate non-empty code field.`);
 }
 if (errors.length) {
   console.error(`Question-bank validation failed with ${errors.length} issue(s):`);

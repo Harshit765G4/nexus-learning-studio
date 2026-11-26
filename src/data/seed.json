@@ -71,7 +71,7 @@
       "topic": "Collections",
       "difficulty": "Medium",
       "type": "code",
-      "question": "What is printed by this code?\n\nvalues = [1, 2, 3]\nvalues.append([4, 5])\nprint(len(values))",
+      "question": "What is printed by this code?",
       "options": [
         "3",
         "4",
@@ -80,7 +80,8 @@
       ],
       "correctAnswer": 1,
       "explanation": "append adds its argument as one item. The list becomes [1, 2, 3, [4, 5]], so its length is 4.",
-      "hint": "append adds one object; compare it with extend."
+      "hint": "append adds one object; compare it with extend.",
+      "code": "values = [1, 2, 3]\nvalues.append([4, 5])\nprint(len(values))"
     },
     {
       "id": "PY-004",
@@ -88,7 +89,7 @@
       "topic": "Functions",
       "difficulty": "Medium",
       "type": "code",
-      "question": "What does this function return when called as add(3)?\n\ndef add(x, y=2):\n    return x + y",
+      "question": "What does this function return when called as add(3)?",
       "options": [
         "3",
         "5",
@@ -97,7 +98,8 @@
       ],
       "correctAnswer": 1,
       "explanation": "The parameter y has a default value of 2, so add(3) returns 3 + 2 = 5.",
-      "hint": "Check the default argument."
+      "hint": "Check the default argument.",
+      "code": "def add(x, y=2):\n    return x + y"
     },
     {
       "id": "PY-005",
@@ -155,7 +157,7 @@
       "subjectId": "python",
       "topic": "Pandas",
       "difficulty": "Medium",
-      "type": "code",
+      "type": "mcq",
       "question": "What does df.dropna() do by default?",
       "options": [
         "Replaces missing values with zero",
@@ -258,7 +260,7 @@
       "topic": "Strings",
       "difficulty": "Medium",
       "type": "code",
-      "question": "What is printed?\n\nString a = \"nexus\";\nString b = \"nexus\";\nSystem.out.println(a == b);",
+      "question": "What is printed by this Java code?",
       "options": [
         "true",
         "false",
@@ -267,7 +269,8 @@
       ],
       "correctAnswer": 0,
       "explanation": "String literals are interned, so these references normally point to the same pooled String object. Use equals() for content comparison.",
-      "hint": "Consider the string literal pool."
+      "hint": "Consider the string literal pool.",
+      "code": "String a = \"nexus\";\nString b = \"nexus\";\nSystem.out.println(a == b);"
     },
     {
       "id": "JV-005",
@@ -431,7 +434,7 @@
       "question": "If two events A and B are independent, which relationship holds?",
       "options": [
         "P(A and B) = P(A) + P(B)",
-        "P(A and B) = P(A) \u00d7 P(B)",
+        "P(A and B) = P(A) × P(B)",
         "P(A given B) = 0",
         "P(A) = P(B)"
       ],

@@ -2,3 +2,19 @@
 @media(max-width:1100px){.dashboard-grid{grid-template-columns:1fr}.right-rail{display:grid;grid-template-columns:repeat(3,1fr)}.practice-layout{grid-template-columns:190px minmax(0,1fr)}.content{padding:25px}.filter-bar{align-items:stretch}.filter-bar label{flex:1}.filter-bar .filter-search{min-width:100%}}
 @media(max-width:760px){.sidebar{transform:translateX(-100%);transition:transform .22s;box-shadow:var(--shadow)}.sidebar.open{transform:translateX(0)}.mobile-close{display:block;margin-left:auto}.main{margin-left:0}.topbar{height:60px;padding:0 15px}.menu-btn{display:block}.crumb{display:none}.global-search{width:min(42vw,190px)}.content{padding:20px 15px}.page-heading{align-items:flex-start;flex-direction:column}.page-heading h1{font-size:24px}.stats-grid{grid-template-columns:repeat(2,1fr);gap:9px}.stat-card{padding:13px}.stat-card strong{font-size:22px}.subject-card{flex-wrap:wrap}.subject-info{min-width:calc(100% - 70px)}.subject-card>.btn{margin-left:64px}.right-rail{grid-template-columns:1fr}.continue-grid{grid-template-columns:1fr 1fr}.practice-layout{grid-template-columns:1fr}.question-rail{order:2}.question-panel{order:1}.question-grid{grid-template-columns:repeat(8,1fr)}.heading-tools{width:100%;flex-wrap:wrap}.filter-bar label{min-width:calc(50% - 8px)}.filter-bar select{width:100%}.filter-search{min-width:100%!important}.question-body{padding:20px 2px}.question-body h2{font-size:16px}.question-footer .btn{padding:9px}.question-footer{gap:6px}.navigator-legend{grid-template-columns:repeat(4,1fr)}}
 @media(max-width:420px){.top-actions{gap:6px}.global-search{width:120px}.continue-grid{grid-template-columns:1fr}.question-grid{grid-template-columns:repeat(6,1fr)}.question-footer{flex-wrap:wrap}.answer-actions{order:3;width:100%}.answer-actions .btn{flex:1;justify-content:center}}
+/* v1.2 practice reliability additions */
+.heatmap .heat-cell{background:var(--surface3)}
+.heatmap .heat-cell.level-1{background:#667d75}
+.heatmap .heat-cell.level-2{background:#789386}
+.heatmap .heat-cell.level-3{background:#91a58d}
+.heatmap .heat-cell.level-4{background:#b49376}
+.modal-backdrop{position:fixed;inset:0;background:rgba(7,11,16,.62);display:grid;place-items:center;padding:20px;z-index:30}
+.timer-modal{width:min(420px,100%);background:var(--surface);border:1px solid var(--line);border-radius:15px;padding:22px;box-shadow:var(--shadow)}
+.modal-heading{display:flex;align-items:center;justify-content:space-between;gap:15px}
+.modal-heading h2{font:700 19px Manrope;margin:7px 0 0}
+.timer-modal>p{font-size:12px;color:var(--muted);line-height:1.6;margin:14px 0 18px}
+.timer-input-label{display:flex;flex-direction:column;gap:7px;color:var(--muted);font-size:11px}
+.timer-input-label input{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:11px;color:var(--text);outline:none}
+.timer-input-label input:focus{border-color:var(--accent)}
+.modal-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:20px}
+.timer-settings-trigger{min-width:37px;padding:9px}

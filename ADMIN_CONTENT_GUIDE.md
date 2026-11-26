@@ -24,7 +24,7 @@ The `id` must be unique and URL/storage friendly. Use this exact ID in each ques
 
 ## Add a question
 
-Append an object to `questions`:
+Append an object to `questions`. Use `question-template.json` for ordinary MCQs or `code-question-template.json` for code-snippet MCQs:
 
 ```json
 {
@@ -49,7 +49,7 @@ Rules:
 - Current renderer requires exactly four distinct options.
 - `correctAnswer` is zero-based: 0 = A, 1 = B, 2 = C, 3 = D.
 - `topic` is the topic filter value; reuse consistent topic names within a subject.
-- `type` can be `mcq` or `code`. A `code` question is currently presented as a code/output prompt with four MCQ options. Other formats need a corresponding renderer before being published.
+- `type` can be `mcq` or `code`. For `code`, put the snippet in a separate `code` field; it renders in a dedicated code panel above the answer options. Both formats currently use four MCQ options. Other formats need a matching renderer and validator before publication.
 - Write a useful explanation and hint.
 
 ## Validate and publish content
@@ -68,3 +68,22 @@ npm run validate
 5. Deploy the new build to the hosting provider.
 
 Visitors only receive the published build. They do not get content-authoring controls. A static website cannot reliably prove the identity of an administrator at runtime; for a future web-based admin portal, add server-side login, authorisation and a protected database/API.
+
+
+## Code-question example
+
+```json
+{
+  "id": "PY-012",
+  "subjectId": "python",
+  "topic": "Collections",
+  "difficulty": "Medium",
+  "type": "code",
+  "question": "What is printed by this code?",
+  "code": "items = [1, 2]\nitems.append([3, 4])\nprint(len(items))",
+  "options": ["2", "3", "4", "5"],
+  "correctAnswer": 1,
+  "explanation": "append adds its argument as one element, so the outer list has three elements.",
+  "hint": "append adds one object to the list."
+}
+```

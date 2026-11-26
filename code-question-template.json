@@ -1,0 +1,18 @@
+{
+  "id": "PY-012",
+  "subjectId": "python",
+  "topic": "Collections",
+  "difficulty": "Medium",
+  "type": "code",
+  "question": "What is printed by this code?",
+  "code": "items = [1, 2]\\nitems.append([3, 4])\\nprint(len(items))",
+  "options": [
+    "2",
+    "3",
+    "4",
+    "5"
+  ],
+  "correctAnswer": 1,
+  "explanation": "append adds its argument as one element, so the outer list has three elements.",
+  "hint": "append adds one object to the list."
+}
