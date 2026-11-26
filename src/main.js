@@ -891,7 +891,7 @@ function dashboardView(st) {
 
       ${
         [
-          ['Questions solved', st.attempted, 'Across all subjects'],
+          ['Questions attempted', st.attempted, 'Across all subjects'],
           ['Accuracy', st.accuracy + '%', 'Based on checked answers'],
           ['Available questions', data.questions.length, 'Across ' + data.subjects.length + ' subjects'],
           ['Subjects', data.subjects.length, 'Your learning library']

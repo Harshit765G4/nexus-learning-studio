@@ -211,7 +211,7 @@
       "type": "mcq",
       "question": "Which component executes Java bytecode?",
       "options": [
-        " javac compiler",
+        "javac compiler",
         "Java Virtual Machine (JVM)",
         "Javadoc",
         "Java source launcher only"
