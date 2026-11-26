@@ -28,6 +28,13 @@
       "description": "Supervised learning, model evaluation and practical ML",
       "accent": "#9297B2",
       "icon": "ML"
+    },
+    {
+      "id": "deep-learning",
+      "name": "Deep Learning",
+      "description": "Neural networks, architectures and deep learning applications",
+      "accent": "#8499AA",
+      "icon": "DL"
     }
   ],
   "questions": [
@@ -713,6 +720,23 @@
       "correctAnswer": 1,
       "explanation": "Without non-linear activations, stacked linear layers collapse to a single linear transformation.",
       "hint": "Why would multiple linear layers alone be insufficient?"
+    },
+    {
+      "id": "DL-001",
+      "subjectId": "deep-learning",
+      "topic": "Neural Network Fundamentals",
+      "difficulty": "Basic",
+      "type": "mcq",
+      "question": "Which component introduces non-linearity into a neural network?",
+      "options": [
+        "Optimizer",
+        "Activation function",
+        "Loss function",
+        "Input layer"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Activation functions introduce non-linearity, allowing neural networks to learn complex relationships.",
+      "hint": "Consider the function applied to a neuron's weighted input."
     }
   ]
 }
