@@ -1648,3 +1648,443 @@ button:disabled {
   }
 
 }
+
+/* ============================================================
+   NEXUS DANGER ZONE
+   ============================================================ */
+
+.danger-zone {
+  margin-top: 10px;
+
+  padding: 13px;
+
+  border: 1px solid color-mix(
+    in srgb,
+    var(--bad) 35%,
+    var(--line)
+  );
+
+  border-radius: 10px;
+
+  background: color-mix(
+    in srgb,
+    var(--bad) 5%,
+    var(--surface)
+  );
+}
+
+.danger-zone-heading {
+  color: var(--bad);
+
+  font-size: 11px;
+  font-weight: 700;
+
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.danger-zone p {
+  color: var(--muted);
+
+  font-size: 10px;
+  line-height: 1.6;
+}
+
+.danger-action {
+  width: 100%;
+
+  border: 1px solid color-mix(
+    in srgb,
+    var(--bad) 45%,
+    var(--line)
+  );
+
+  border-radius: 7px;
+
+  background: transparent;
+  color: var(--bad);
+
+  padding: 10px;
+
+  text-align: center;
+  font-size: 11px;
+  font-weight: 700;
+
+  transition: background .2s ease;
+}
+
+.danger-action:hover {
+  background: color-mix(
+    in srgb,
+    var(--bad) 12%,
+    transparent
+  );
+}
+
+
+/* ============================================================
+   SUBJECT RESET ACTIONS
+   ============================================================ */
+
+.subject-actions {
+  display: flex;
+  flex-direction: column;
+
+  gap: 8px;
+
+  align-items: stretch;
+  min-width: 145px;
+}
+
+.btn.danger-outline {
+  background: transparent;
+
+  border-color: color-mix(
+    in srgb,
+    var(--bad) 40%,
+    var(--line)
+  );
+
+  color: var(--bad);
+}
+
+.btn.danger-outline:hover {
+  background: color-mix(
+    in srgb,
+    var(--bad) 10%,
+    transparent
+  );
+}
+
+
+/* ============================================================
+   RESET CONFIRMATION MODAL
+   ============================================================ */
+
+.reset-backdrop {
+  background: rgba(5, 8, 12, .76);
+
+  backdrop-filter: blur(5px);
+
+  z-index: 50;
+}
+
+.reset-modal {
+  width: min(490px, 100%);
+
+  max-height: 90vh;
+  overflow-y: auto;
+
+  background: var(--surface);
+
+  border: 1px solid color-mix(
+    in srgb,
+    var(--bad) 35%,
+    var(--line)
+  );
+
+  border-radius: 15px;
+
+  padding: 24px;
+
+  box-shadow: var(--shadow);
+
+  animation: resetModalIn .18s ease-out;
+}
+
+@keyframes resetModalIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(.985);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.reset-modal-heading {
+  display: flex;
+  align-items: flex-start;
+
+  gap: 12px;
+}
+
+.reset-danger-icon {
+  width: 38px;
+  height: 38px;
+
+  flex: 0 0 38px;
+
+  display: grid;
+  place-items: center;
+
+  border-radius: 10px;
+
+  background: color-mix(
+    in srgb,
+    var(--bad) 15%,
+    var(--surface)
+  );
+
+  border: 1px solid color-mix(
+    in srgb,
+    var(--bad) 35%,
+    var(--line)
+  );
+
+  color: var(--bad);
+
+  font: 800 19px Manrope;
+}
+
+.reset-heading-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.danger-eyebrow {
+  color: var(--bad);
+}
+
+.reset-modal h2 {
+  font: 700 19px Manrope;
+
+  margin: 7px 0 0;
+
+  color: var(--text);
+}
+
+.reset-description {
+  color: var(--muted);
+
+  font-size: 12px;
+  line-height: 1.7;
+
+  margin: 19px 0;
+}
+
+
+/* ============================================================
+   RESET IMPACT SUMMARY
+   ============================================================ */
+
+.reset-impact {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+
+  gap: 10px;
+
+  margin-bottom: 16px;
+}
+
+.reset-impact-card {
+  background: var(--surface2);
+
+  border: 1px solid var(--line);
+
+  border-radius: 9px;
+
+  padding: 14px;
+}
+
+.reset-impact-card strong {
+  display: block;
+
+  font: 700 24px Manrope;
+
+  color: var(--text);
+
+  margin-bottom: 4px;
+}
+
+.reset-impact-card span {
+  display: block;
+
+  color: var(--muted);
+
+  font-size: 10px;
+}
+
+
+/* ============================================================
+   RESET WARNING
+   ============================================================ */
+
+.reset-warning {
+  padding: 14px;
+
+  border-radius: 9px;
+
+  background: color-mix(
+    in srgb,
+    var(--bad) 8%,
+    var(--surface)
+  );
+
+  border: 1px solid color-mix(
+    in srgb,
+    var(--bad) 30%,
+    var(--line)
+  );
+}
+
+.reset-warning strong {
+  color: var(--bad);
+
+  font-size: 11px;
+}
+
+.reset-warning p {
+  color: var(--muted);
+
+  font-size: 11px;
+  line-height: 1.7;
+
+  margin: 8px 0 0;
+}
+
+
+/* ============================================================
+   RESET TYPED CONFIRMATION
+   ============================================================ */
+
+.reset-confirm-label {
+  display: flex;
+  flex-direction: column;
+
+  gap: 9px;
+
+  margin-top: 19px;
+
+  color: var(--text);
+
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.reset-confirm-label code {
+  display: inline-block;
+
+  width: fit-content;
+
+  background: var(--surface2);
+
+  border: 1px solid var(--line);
+
+  border-radius: 5px;
+
+  padding: 5px 8px;
+
+  color: var(--bad);
+
+  font-family: monospace;
+  font-size: 12px;
+
+  letter-spacing: .5px;
+}
+
+.reset-confirm-label input {
+  width: 100%;
+
+  padding: 12px;
+
+  background: var(--bg);
+
+  border: 1px solid var(--line);
+  border-radius: 8px;
+
+  outline: none;
+
+  color: var(--text);
+
+  font-size: 13px;
+
+  transition: border-color .2s ease,
+              box-shadow .2s ease;
+}
+
+.reset-confirm-label input:focus {
+  border-color: var(--bad);
+
+  box-shadow: 0 0 0 3px
+    color-mix(in srgb, var(--bad) 14%, transparent);
+}
+
+.reset-confirm-help {
+  color: var(--muted);
+
+  font-size: 10px;
+  line-height: 1.5;
+
+  margin-top: 7px;
+}
+
+
+/* ============================================================
+   RESET MODAL BUTTONS
+   ============================================================ */
+
+.reset-modal-actions {
+  display: flex;
+  justify-content: flex-end;
+
+  flex-wrap: wrap;
+
+  gap: 9px;
+
+  margin-top: 22px;
+}
+
+.btn.danger-solid {
+  background: var(--bad);
+  color: #fff;
+
+  border: 1px solid var(--bad);
+}
+
+.btn.danger-solid:hover:not(:disabled) {
+  filter: brightness(1.08);
+}
+
+.btn.danger-solid:disabled {
+  opacity: .35;
+  cursor: not-allowed;
+}
+
+
+/* ============================================================
+   RESPONSIVE RESET LAYOUT
+   ============================================================ */
+
+@media (max-width: 760px) {
+
+  .subject-actions {
+    margin-left: 64px;
+
+    width: calc(100% - 64px);
+
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+
+  .subject-actions .btn {
+    flex: 1;
+    justify-content: center;
+  }
+
+  .reset-modal {
+    padding: 19px;
+  }
+
+  .reset-modal-actions {
+    flex-direction: column-reverse;
+  }
+
+  .reset-modal-actions .btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+}

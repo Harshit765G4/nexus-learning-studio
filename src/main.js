@@ -85,6 +85,8 @@ let state = {
   timerSettingsOpen: false,
   timerInterval: null,
 
+  resetDialog: null,
+
   timer: {
     durationSeconds: 1800,
     remainingSeconds: 1800,
@@ -787,6 +789,11 @@ function render() {
             ? timerSettingsView()
             : ''
         }
+        ${
+          state.resetDialog
+           ? resetConfirmationView() 
+           : ''
+        }
 
       </main>
 
@@ -960,12 +967,23 @@ function dashboardView(st) {
 
                   </div>
 
-                  <button
-                    class="btn primary"
-                    data-open-subject="${s.id}"
-                  >
-                    Open subject <span>→</span>
-                  </button>
+                  <div class="subject-actions">
+
+                <button
+                  class="btn primary"
+                  data-open-subject="${s.id}"
+                >
+                  Open subject →
+                </button>
+
+                <button
+                  class="btn danger-outline"
+                  data-reset-subject="${s.id}"
+                >
+                  Reset progress
+                </button>
+
+              </div>
 
                 </article>
               `;
@@ -1052,19 +1070,42 @@ function dashboardView(st) {
 
         </section>
 
-        <section class="rail-card quick-actions">
+              <section class="rail-card quick-actions">
 
-          <div class="rail-title">Quick actions</div>
+        <div class="rail-title">
+          Quick actions
+        </div>
 
-          <button id="exportQ">
-            ⇩ Export my progress
-          </button>
+        <button id="exportQ">
+          ⇩ Export my progress
+        </button>
 
-          <p class="rail-foot">
-            Subjects and question banks are maintained by the platform owner.
+        <div class="danger-zone">
+
+          <div class="danger-zone-heading">
+            Danger zone
+          </div>
+
+          <p>
+            This action clears your learning progress
+            across every subject.
           </p>
 
-        </section>
+          <button
+            id="resetAllProgress"
+            class="danger-action"
+          >
+            Reset entire dashboard
+          </button>
+
+        </div>
+
+        <p class="rail-foot">
+          Your subjects and question banks are maintained
+          by the platform owner.
+        </p>
+
+      </section>
 
       </aside>
 
@@ -1121,12 +1162,23 @@ function subjectsView() {
 
             </div>
 
-            <button
-              class="btn primary"
-              data-open-subject="${s.id}"
-            >
-              Practice →
-            </button>
+            <div class="subject-actions">
+
+          <button
+            class="btn primary"
+            data-open-subject="${s.id}"
+          >
+            Practice →
+          </button>
+
+          <button
+            class="btn danger-outline"
+            data-reset-subject="${s.id}"
+          >
+            Reset progress
+          </button>
+
+        </div>
 
           </article>
         `).join('')
@@ -1570,6 +1622,336 @@ function timerSettingsView() {
 }
 
 // ============================================================
+// PROGRESS RESET SYSTEM
+// ============================================================
+
+function resetConfirmationView() {
+
+  const isAll = state.resetDialog?.type === 'all';
+
+  const selectedSubject = isAll
+    ? null
+    : data.subjects.find(
+        s => s.id === state.resetDialog.subjectId
+      );
+
+  if (!isAll && !selectedSubject) {
+    return '';
+  }
+
+  const targetQuestions = isAll
+    ? data.questions
+    : qsFor(selectedSubject.id);
+
+  const attemptsCount = targetQuestions.filter(
+    q => Boolean(data.attempts[q.id])
+  ).length;
+
+  const flagsCount = targetQuestions.filter(
+    q => data.flags.includes(q.id)
+  ).length;
+
+  const title = isAll
+    ? 'Reset entire dashboard?'
+    : `Reset ${esc(selectedSubject.name)} progress?`;
+
+  const description = isAll
+    ? 'You are about to permanently clear your learning progress across ALL subjects.'
+    : `You are about to permanently clear all your saved learning progress for ${esc(selectedSubject.name)}.`;
+
+  return `
+
+    <div
+      class="modal-backdrop reset-backdrop"
+      id="resetBackdrop"
+    >
+
+      <section
+        class="reset-modal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="resetModalTitle"
+      >
+
+        <div class="reset-modal-heading">
+
+          <div class="reset-danger-icon">
+            !
+          </div>
+
+          <div class="reset-heading-text">
+
+            <div class="eyebrow danger-eyebrow">
+              DANGER ZONE
+            </div>
+
+            <h2 id="resetModalTitle">
+              ${title}
+            </h2>
+
+          </div>
+
+          <button
+            class="icon-btn"
+            id="cancelProgressReset"
+            aria-label="Close"
+          >
+            ×
+          </button>
+
+        </div>
+
+        <p class="reset-description">
+          ${description}
+        </p>
+
+        <div class="reset-impact">
+
+          <div class="reset-impact-card">
+
+            <strong>${attemptsCount}</strong>
+
+            <span>Attempts to clear</span>
+
+          </div>
+
+          <div class="reset-impact-card">
+
+            <strong>${flagsCount}</strong>
+
+            <span>Bookmarks to clear</span>
+
+          </div>
+
+        </div>
+
+        <div class="reset-warning">
+
+          <strong>Warning: This action cannot be undone.</strong>
+
+          <p>
+            Your answer history, accuracy statistics,
+            flagged questions and activity records
+            associated with ${isAll
+              ? 'all subjects'
+              : esc(selectedSubject.name)
+            } will be permanently cleared.
+          </p>
+
+          <p>
+            Your subjects, question banks, theme
+            and timer preferences will remain unchanged.
+          </p>
+
+        </div>
+
+        <label class="reset-confirm-label">
+
+          To confirm, type
+
+          <code>RESET PROGRESS</code>
+
+          <input
+            type="text"
+            id="resetConfirmInput"
+            placeholder="Type RESET PROGRESS"
+            autocomplete="off"
+            autocapitalize="characters"
+            spellcheck="false"
+          />
+
+        </label>
+
+        <div class="reset-confirm-help">
+          The reset button will unlock only when
+          the confirmation phrase matches exactly.
+        </div>
+
+        <div class="reset-modal-actions">
+
+          <button
+            class="btn subtle"
+            id="cancelProgressResetBottom"
+          >
+            Cancel
+          </button>
+
+          <button
+            class="btn danger-solid"
+            id="confirmProgressReset"
+            disabled
+          >
+            Reset progress permanently
+          </button>
+
+        </div>
+
+      </section>
+
+    </div>
+
+  `;
+}
+
+
+// ============================================================
+// OPEN RESET DIALOG
+// ============================================================
+
+function openResetDialog(subjectId = null) {
+
+  state.resetDialog = subjectId
+    ? {
+        type: 'subject',
+        subjectId
+      }
+    : {
+        type: 'all'
+      };
+
+  render();
+
+  $('#resetConfirmInput')?.focus();
+
+}
+
+
+// ============================================================
+// CLOSE RESET DIALOG
+// ============================================================
+
+function closeResetDialog() {
+
+  state.resetDialog = null;
+
+  render();
+
+}
+
+
+// ============================================================
+// APPLY PROGRESS RESET
+// ============================================================
+
+function applyProgressReset() {
+
+  const confirmation = $('#resetConfirmInput')?.value;
+
+  if (confirmation !== 'RESET PROGRESS') {
+    return;
+  }
+
+  const dialog = state.resetDialog;
+
+  if (!dialog) {
+    return;
+  }
+
+
+  // ----------------------------------------------------------
+  // RESET ONE SUBJECT
+  // ----------------------------------------------------------
+
+  if (dialog.type === 'subject') {
+
+    const subjectId = dialog.subjectId;
+
+    const questionIds = new Set(
+      qsFor(subjectId).map(q => q.id)
+    );
+
+    // Delete attempts belonging only to this subject.
+
+    questionIds.forEach(id => {
+      delete data.attempts[id];
+    });
+
+    // Delete flags belonging only to this subject.
+
+    data.flags = data.flags.filter(
+      id => !questionIds.has(id)
+    );
+
+    // Refresh the current practice state if this
+    // is the subject currently open.
+
+    if (state.subjectId === subjectId) {
+
+      state.questionIndex = 0;
+
+      state.selected = null;
+      state.checked = false;
+
+      // Clear status filtering so fresh questions
+      // are visible after resetting progress.
+
+      state.filters.status = 'all';
+
+      loadQuestionState(filtered()[0]);
+
+    }
+
+  }
+
+
+  // ----------------------------------------------------------
+  // RESET ENTIRE DASHBOARD
+  // ----------------------------------------------------------
+
+  else if (dialog.type === 'all') {
+
+    // Remove every attempt.
+
+    data.attempts = {};
+
+    // Remove every bookmark and flag.
+
+    data.flags = [];
+
+    // Stop the currently running timer but preserve
+    // the configured duration.
+
+    clearInterval(state.timerInterval);
+
+    state.timer.running = false;
+    state.timer.endAt = null;
+
+    state.timer.remainingSeconds =
+      state.timer.durationSeconds;
+
+    // Reset practice navigation and filters.
+
+    state.questionIndex = 0;
+
+    state.selected = null;
+    state.checked = false;
+
+    state.filters = {
+      topic: 'all',
+      difficulty: 'all',
+      status: 'all',
+      search: ''
+    };
+
+    state.shuffle = false;
+    state.shuffleOrder = [];
+
+  }
+
+
+  // ----------------------------------------------------------
+  // SAVE AND REFRESH
+  // ----------------------------------------------------------
+
+  state.resetDialog = null;
+
+  save();
+
+  render();
+
+}
+
+// ============================================================
 // ANALYTICS
 // ============================================================
 
@@ -1770,7 +2152,9 @@ function bookmarksView() {
 
 function bind(list, q) {
 
-  // Duration selectors: bind after dynamic rendering.
+  // ==========================================================
+  // TIMER DURATION SELECTORS
+  // ==========================================================
 
   bindDurationSelector(
     'timerDurationSelect',
@@ -1782,7 +2166,10 @@ function bind(list, q) {
     'mockCustomMinutes'
   );
 
-  // Navigation.
+
+  // ==========================================================
+  // NAVIGATION
+  // ==========================================================
 
   document.querySelectorAll('[data-page]').forEach(button => {
 
@@ -1792,17 +2179,23 @@ function bind(list, q) {
       state.focus = false;
 
       if (state.page === 'practice') {
+
         loadQuestionState(
           filtered()[state.questionIndex] || filtered()[0]
         );
+
       }
 
       render();
+
     };
 
   });
 
-  // Open subject.
+
+  // ==========================================================
+  // OPEN SUBJECT
+  // ==========================================================
 
   document.querySelectorAll('[data-open-subject]').forEach(button => {
 
@@ -1826,26 +2219,47 @@ function bind(list, q) {
       loadQuestionState(filtered()[0]);
 
       render();
+
     };
 
   });
 
-  // Theme.
 
-  $('#themeBtn')?.addEventListener('click', toggleTheme);
-  $('#themeSide')?.addEventListener('click', toggleTheme);
+  // ==========================================================
+  // THEME
+  // ==========================================================
 
-  // Mobile navigation.
+  $('#themeBtn')?.addEventListener(
+    'click',
+    toggleTheme
+  );
+
+  $('#themeSide')?.addEventListener(
+    'click',
+    toggleTheme
+  );
+
+
+  // ==========================================================
+  // MOBILE NAVIGATION
+  // ==========================================================
 
   $('#menuBtn')?.addEventListener('click', () => {
+
     $('.sidebar')?.classList.toggle('open');
+
   });
 
   $('#closeNav')?.addEventListener('click', () => {
+
     $('.sidebar')?.classList.remove('open');
+
   });
 
-  // Dashboard.
+
+  // ==========================================================
+  // DASHBOARD
+  // ==========================================================
 
   $('#startPractice')?.addEventListener('click', () => {
 
@@ -1858,14 +2272,96 @@ function bind(list, q) {
 
   });
 
-  // Export learner progress only.
+
+  // ==========================================================
+  // EXPORT LEARNER PROGRESS
+  // ==========================================================
 
   $('#exportQ')?.addEventListener(
     'click',
     exportProgress
   );
 
-  // Shuffle.
+
+  // ==========================================================
+  // RESET PROGRESS EVENT LISTENERS
+  // ==========================================================
+
+  // Individual subject reset buttons.
+
+  document.querySelectorAll('[data-reset-subject]')
+    .forEach(button => {
+
+      button.addEventListener('click', () => {
+
+        openResetDialog(
+          button.dataset.resetSubject
+        );
+
+      });
+
+    });
+
+
+  // Entire dashboard reset button.
+
+  $('#resetAllProgress')?.addEventListener(
+    'click',
+    () => openResetDialog()
+  );
+
+
+  // Close confirmation modal.
+
+  $('#cancelProgressReset')?.addEventListener(
+    'click',
+    closeResetDialog
+  );
+
+  $('#cancelProgressResetBottom')?.addEventListener(
+    'click',
+    closeResetDialog
+  );
+
+
+  // Close when clicking outside the modal.
+
+  $('#resetBackdrop')?.addEventListener('click', event => {
+
+    if (event.target.id === 'resetBackdrop') {
+
+      closeResetDialog();
+
+    }
+
+  });
+
+
+  // Typed confirmation validation.
+
+  $('#resetConfirmInput')?.addEventListener('input', event => {
+
+    const confirmButton = $('#confirmProgressReset');
+
+    if (!confirmButton) return;
+
+    confirmButton.disabled =
+      event.target.value !== 'RESET PROGRESS';
+
+  });
+
+
+  // Execute destructive operation.
+
+  $('#confirmProgressReset')?.addEventListener(
+    'click',
+    applyProgressReset
+  );
+
+
+  // ==========================================================
+  // SHUFFLE
+  // ==========================================================
 
   $('#shuffleBtn')?.addEventListener('click', () => {
 
@@ -1874,9 +2370,13 @@ function bind(list, q) {
     state.questionIndex = 0;
 
     if (state.shuffle) {
+
       shuffleIds(qs());
+
     } else {
+
       state.shuffleOrder = [];
+
     }
 
     loadQuestionState(filtered()[0]);
@@ -1885,7 +2385,10 @@ function bind(list, q) {
 
   });
 
-  // Focus mode.
+
+  // ==========================================================
+  // FOCUS MODE
+  // ==========================================================
 
   $('#focusBtn')?.addEventListener('click', () => {
 
@@ -1895,21 +2398,30 @@ function bind(list, q) {
 
   });
 
-  // Timer start and pause.
+
+  // ==========================================================
+  // TIMER START / PAUSE
+  // ==========================================================
 
   $('#timerToggle')?.addEventListener(
     'click',
     toggleTimer
   );
 
-  // Timer reset.
+
+  // ==========================================================
+  // TIMER RESET
+  // ==========================================================
 
   $('#timerResetBtn')?.addEventListener(
     'click',
     resetTimer
   );
 
-  // Open timer settings.
+
+  // ==========================================================
+  // OPEN TIMER SETTINGS
+  // ==========================================================
 
   $('#timerSettingsBtn')?.addEventListener('click', () => {
 
@@ -1919,7 +2431,10 @@ function bind(list, q) {
 
   });
 
-  // Close timer modal.
+
+  // ==========================================================
+  // CLOSE TIMER SETTINGS
+  // ==========================================================
 
   $('#closeTimerSettings')?.addEventListener('click', () => {
 
@@ -1937,6 +2452,9 @@ function bind(list, q) {
 
   });
 
+
+  // Close timer modal by clicking outside.
+
   $('#timerBackdrop')?.addEventListener('click', event => {
 
     if (event.target.id === 'timerBackdrop') {
@@ -1949,7 +2467,10 @@ function bind(list, q) {
 
   });
 
-  // Save configured timer duration.
+
+  // ==========================================================
+  // SAVE TIMER SETTINGS
+  // ==========================================================
 
   $('#saveTimerSettings')?.addEventListener('click', () => {
 
@@ -1981,11 +2502,15 @@ function bind(list, q) {
     state.timerSettingsOpen = false;
 
     save();
+
     render();
 
   });
 
-  // Practice filters.
+
+  // ==========================================================
+  // TOPIC FILTER
+  // ==========================================================
 
   $('#topicFilter')?.addEventListener('change', event => {
 
@@ -1999,6 +2524,11 @@ function bind(list, q) {
 
   });
 
+
+  // ==========================================================
+  // DIFFICULTY FILTER
+  // ==========================================================
+
   $('#difficultyFilter')?.addEventListener('change', event => {
 
     state.filters.difficulty = event.target.value;
@@ -2010,6 +2540,11 @@ function bind(list, q) {
     render();
 
   });
+
+
+  // ==========================================================
+  // QUESTION STATUS FILTER
+  // ==========================================================
 
   $('#statusFilter')?.addEventListener('change', event => {
 
@@ -2023,14 +2558,19 @@ function bind(list, q) {
 
   });
 
-  // Search.
+
+  // ==========================================================
+  // QUESTION SEARCH
+  // ==========================================================
 
   $('#questionSearch')?.addEventListener('input', event => {
 
     const value = event.target.value;
+
     const position = event.target.selectionStart;
 
     state.filters.search = value;
+
     state.questionIndex = 0;
 
     loadQuestionState(filtered()[0]);
@@ -2040,9 +2580,16 @@ function bind(list, q) {
     const next = $('#questionSearch');
 
     next?.focus();
-    next?.setSelectionRange(position, position);
+
+    next?.setSelectionRange(
+      position,
+      position
+    );
 
   });
+
+
+  // Global search.
 
   $('#globalSearch')?.addEventListener('keydown', event => {
 
@@ -2062,7 +2609,10 @@ function bind(list, q) {
 
   });
 
-  // Reset filters.
+
+  // ==========================================================
+  // RESET FILTERS
+  // ==========================================================
 
   $('#resetFilters')?.addEventListener('click', () => {
 
@@ -2081,15 +2631,22 @@ function bind(list, q) {
 
   });
 
-  // Question navigator.
+
+  // ==========================================================
+  // QUESTION NAVIGATOR
+  // ==========================================================
 
   document.querySelectorAll('[data-q-index]').forEach(button => {
 
     button.onclick = () => {
 
-      state.questionIndex = Number(button.dataset.qIndex);
+      state.questionIndex = Number(
+        button.dataset.qIndex
+      );
 
-      loadQuestionState(list[state.questionIndex]);
+      loadQuestionState(
+        list[state.questionIndex]
+      );
 
       render();
 
@@ -2097,13 +2654,18 @@ function bind(list, q) {
 
   });
 
-  // Answer selection.
+
+  // ==========================================================
+  // ANSWER SELECTION
+  // ==========================================================
 
   document.querySelectorAll('[data-option]').forEach(button => {
 
     button.onclick = () => {
 
-      state.selected = Number(button.dataset.option);
+      state.selected = Number(
+        button.dataset.option
+      );
 
       render();
 
@@ -2111,18 +2673,27 @@ function bind(list, q) {
 
   });
 
-  // Check answer.
+
+  // ==========================================================
+  // CHECK ANSWER
+  // ==========================================================
 
   $('#checkAnswer')?.addEventListener('click', () => {
 
     if (!q || state.selected === null) {
+
       return;
+
     }
 
     data.attempts[q.id] = {
+
       selected: state.selected,
+
       correct: state.selected === q.correctAnswer,
+
       at: new Date().toISOString()
+
     };
 
     const nextList = filtered();
@@ -2134,7 +2705,9 @@ function bind(list, q) {
     if (sameQuestionIndex >= 0) {
 
       state.questionIndex = sameQuestionIndex;
+
       state.selected = data.attempts[q.id].selected;
+
       state.checked = true;
 
     } else {
@@ -2144,32 +2717,45 @@ function bind(list, q) {
         Math.max(0, nextList.length - 1)
       );
 
-      loadQuestionState(nextList[state.questionIndex]);
+      loadQuestionState(
+        nextList[state.questionIndex]
+      );
 
     }
 
     save();
+
     render();
 
   });
 
-  // Retry.
+
+  // ==========================================================
+  // RETRY QUESTION
+  // ==========================================================
 
   $('#retryQ')?.addEventListener('click', () => {
 
     if (q) {
+
       delete data.attempts[q.id];
+
     }
 
     state.selected = null;
+
     state.checked = false;
 
     save();
+
     render();
 
   });
 
-  // Previous question.
+
+  // ==========================================================
+  // PREVIOUS QUESTION
+  // ==========================================================
 
   $('#prevQ')?.addEventListener('click', () => {
 
@@ -2178,13 +2764,18 @@ function bind(list, q) {
       state.questionIndex - 1
     );
 
-    loadQuestionState(list[state.questionIndex]);
+    loadQuestionState(
+      list[state.questionIndex]
+    );
 
     render();
 
   });
 
-  // Next question.
+
+  // ==========================================================
+  // NEXT QUESTION
+  // ==========================================================
 
   $('#nextQ')?.addEventListener('click', () => {
 
@@ -2193,13 +2784,18 @@ function bind(list, q) {
       state.questionIndex + 1
     );
 
-    loadQuestionState(list[state.questionIndex]);
+    loadQuestionState(
+      list[state.questionIndex]
+    );
 
     render();
 
   });
 
-  // Flag question.
+
+  // ==========================================================
+  // FLAG QUESTION
+  // ==========================================================
 
   $('#flagBtn')?.addEventListener('click', () => {
 
@@ -2224,14 +2820,20 @@ function bind(list, q) {
       Math.max(0, nextList.length - 1)
     );
 
-    loadQuestionState(nextList[state.questionIndex]);
+    loadQuestionState(
+      nextList[state.questionIndex]
+    );
 
     save();
+
     render();
 
   });
 
-  // Start timed practice with dropdown duration.
+
+  // ==========================================================
+  // START TIMED PRACTICE
+  // ==========================================================
 
   $('#startMock')?.addEventListener('click', () => {
 
@@ -2265,6 +2867,7 @@ function bind(list, q) {
     state.subjectId = subjectId;
 
     state.timer.durationSeconds = minutes * 60;
+
     state.timer.remainingSeconds = minutes * 60;
 
     state.timer.endAt =
@@ -2300,7 +2903,10 @@ function bind(list, q) {
 
   });
 
-  // Review bookmarked questions.
+
+  // ==========================================================
+  // REVIEW BOOKMARKED QUESTIONS
+  // ==========================================================
 
   document.querySelectorAll('[data-review]').forEach(button => {
 
