@@ -1,0 +1,221 @@
+{
+  "subjectId": "deep-learning",
+  "target": 600,
+  "sections": [
+    {
+      "id": "core-concepts",
+      "count": 300,
+      "description": "Syllabus-aligned conceptual and intuition-building MCQs"
+    },
+    {
+      "id": "practical",
+      "count": 200,
+      "description": "Syllabus-aligned implementation, code-reading, debugging, calculation and lab-scenario MCQs"
+    },
+    {
+      "id": "beyond-syllabus",
+      "count": 100,
+      "description": "Advanced questions outside the supplied syllabus"
+    }
+  ],
+  "syllabusCoverage": [
+    {
+      "syllabusArea": "Neural network foundations, single-layer neurons, shallow/deep networks, forward/backpropagation",
+      "coreConceptQuestions": 52,
+      "practicalQuestions": 34,
+      "syllabusTotal": 86
+    },
+    {
+      "syllabusArea": "Activation functions, sigmoid, logistic regression, cost, thresholds and metrics",
+      "coreConceptQuestions": 25,
+      "practicalQuestions": 13,
+      "syllabusTotal": 38
+    },
+    {
+      "syllabusArea": "TensorFlow, PyTorch and training workflow",
+      "coreConceptQuestions": 8,
+      "practicalQuestions": 20,
+      "syllabusTotal": 28
+    },
+    {
+      "syllabusArea": "Regularization, L1/L2/Frobenius norms, dropout, early stopping and augmentation",
+      "coreConceptQuestions": 26,
+      "practicalQuestions": 20,
+      "syllabusTotal": 46
+    },
+    {
+      "syllabusArea": "Vanishing/exploding gradients and gradient checking",
+      "coreConceptQuestions": 19,
+      "practicalQuestions": 12,
+      "syllabusTotal": 31
+    },
+    {
+      "syllabusArea": "Normalization and Batch Normalization",
+      "coreConceptQuestions": 12,
+      "practicalQuestions": 10,
+      "syllabusTotal": 22
+    },
+    {
+      "syllabusArea": "SGD, mini-batches, Momentum, RMSProp and Adam",
+      "coreConceptQuestions": 35,
+      "practicalQuestions": 17,
+      "syllabusTotal": 52
+    },
+    {
+      "syllabusArea": "Sequential modelling, RNN/LSTM and BERT/GPT",
+      "coreConceptQuestions": 21,
+      "practicalQuestions": 15,
+      "syllabusTotal": 36
+    },
+    {
+      "syllabusArea": "CNN, convolution, padding, stride, pooling, Inception, transfer learning and ASL",
+      "coreConceptQuestions": 37,
+      "practicalQuestions": 28,
+      "syllabusTotal": 65
+    },
+    {
+      "syllabusArea": "Explainable AI, Grad-CAM and SHAP",
+      "coreConceptQuestions": 13,
+      "practicalQuestions": 8,
+      "syllabusTotal": 21
+    },
+    {
+      "syllabusArea": "GANs and diffusion models",
+      "coreConceptQuestions": 15,
+      "practicalQuestions": 7,
+      "syllabusTotal": 22
+    },
+    {
+      "syllabusArea": "Model tuning and evaluation",
+      "coreConceptQuestions": 14,
+      "practicalQuestions": 2,
+      "syllabusTotal": 16
+    },
+    {
+      "syllabusArea": "Autoencoders, convolutional autoencoders, reservoir computing and extreme learning",
+      "coreConceptQuestions": 9,
+      "practicalQuestions": 3,
+      "syllabusTotal": 12
+    },
+    {
+      "syllabusArea": "RAG, embeddings and vector databases",
+      "coreConceptQuestions": 9,
+      "practicalQuestions": 6,
+      "syllabusTotal": 15
+    },
+    {
+      "syllabusArea": "Whale identification and large-class recognition",
+      "coreConceptQuestions": 5,
+      "practicalQuestions": 5,
+      "syllabusTotal": 10
+    }
+  ],
+  "difficultyBySection": {
+    "coreConcepts": {
+      "Basic": 60,
+      "Medium": 120,
+      "Hard": 90,
+      "Expert": 30
+    },
+    "practical": {
+      "Medium": 80,
+      "Hard": 70,
+      "Expert": 30,
+      "Basic": 20
+    },
+    "beyondSyllabus": {
+      "Expert": 100
+    }
+  },
+  "typeBySection": {
+    "coreConcepts": {
+      "mcq": 300
+    },
+    "practical": {
+      "code": 114,
+      "mcq": 86
+    },
+    "beyondSyllabus": {
+      "mcq": 100
+    }
+  },
+  "sessionCoverage": [
+    {
+      "sessions": "1–3 and 6",
+      "syllabusFocus": "Neural-network foundations, single/shallow/deep networks, notation, forward propagation, backpropagation and cross-entropy",
+      "coreConceptQuestions": 52,
+      "practicalQuestions": 34,
+      "total": 86
+    },
+    {
+      "sessions": "4",
+      "syllabusFocus": "TensorFlow, PyTorch and training workflow",
+      "coreConceptQuestions": 8,
+      "practicalQuestions": 20,
+      "total": 28
+    },
+    {
+      "sessions": "5",
+      "syllabusFocus": "Sigmoid model, logistic regression, sigmoid loss, probability interpretation, thresholds and metrics",
+      "coreConceptQuestions": 25,
+      "practicalQuestions": 13,
+      "total": 38
+    },
+    {
+      "sessions": "7–9",
+      "syllabusFocus": "Parameters/hyperparameters, L1/L2/Frobenius norms, regularization, dropout, early stopping and augmentation",
+      "coreConceptQuestions": 26,
+      "practicalQuestions": 20,
+      "total": 46
+    },
+    {
+      "sessions": "10",
+      "syllabusFocus": "Vanishing/exploding gradients and gradient checking",
+      "coreConceptQuestions": 19,
+      "practicalQuestions": 12,
+      "total": 31
+    },
+    {
+      "sessions": "11",
+      "syllabusFocus": "Normalization methods and Batch Normalization",
+      "coreConceptQuestions": 12,
+      "practicalQuestions": 10,
+      "total": 22
+    },
+    {
+      "sessions": "12–13",
+      "syllabusFocus": "Batch/mini-batch gradient descent, SGD, Momentum, RMSProp, Adam and optimizer selection",
+      "coreConceptQuestions": 35,
+      "practicalQuestions": 17,
+      "total": 52
+    },
+    {
+      "sessions": "14",
+      "syllabusFocus": "Sequential modelling, RNN/LSTM foundations and BERT versus GPT",
+      "coreConceptQuestions": 21,
+      "practicalQuestions": 15,
+      "total": 36
+    },
+    {
+      "sessions": "15–16",
+      "syllabusFocus": "CNN, convolution, padding, strides, pooling, Inception, transfer learning, augmentation, ASL and XAI/Grad-CAM",
+      "coreConceptQuestions": 50,
+      "practicalQuestions": 36,
+      "total": 86
+    },
+    {
+      "sessions": "17",
+      "syllabusFocus": "GAN building blocks, training and diffusion-model intuition",
+      "coreConceptQuestions": 15,
+      "practicalQuestions": 7,
+      "total": 22
+    },
+    {
+      "sessions": "18",
+      "syllabusFocus": "Model tuning, LSTM time-series practice, autoencoders, reservoir computing, extreme learning, SHAP, RAG, embeddings, vector databases and whale identification",
+      "coreConceptQuestions": 37,
+      "practicalQuestions": 16,
+      "total": 53
+    }
+  ]
+}

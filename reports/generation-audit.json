@@ -1,0 +1,263 @@
+{
+  "schemaVersion": 1,
+  "generatedFor": "NEXUS Deep Learning question bank",
+  "bankCounts": {
+    "coreConcepts": 300,
+    "practical": 200,
+    "beyondSyllabus": 100,
+    "deepLearningTotal": 600,
+    "integratedProjectTotal": 640
+  },
+  "otherSubjectQuestionCount": 40,
+  "existingDeepLearningQuestionPreserved": "DL-001",
+  "structuralErrors": [],
+  "exactDuplicateStems": [],
+  "exactDuplicateCode": [],
+  "nearDuplicateCandidates": [],
+  "pythonSnippetSyntax": {
+    "passed": 114,
+    "failed": [],
+    "validatedIds": [
+      "DL-P-001",
+      "DL-P-002",
+      "DL-P-003",
+      "DL-P-004",
+      "DL-P-005",
+      "DL-P-006",
+      "DL-P-007",
+      "DL-P-008",
+      "DL-P-009",
+      "DL-P-010",
+      "DL-P-011",
+      "DL-P-012",
+      "DL-P-013",
+      "DL-P-014",
+      "DL-P-015",
+      "DL-P-016",
+      "DL-P-017",
+      "DL-P-018",
+      "DL-P-019",
+      "DL-P-020",
+      "DL-P-021",
+      "DL-P-022",
+      "DL-P-023",
+      "DL-P-024",
+      "DL-P-025",
+      "DL-P-026",
+      "DL-P-027",
+      "DL-P-028",
+      "DL-P-029",
+      "DL-P-030",
+      "DL-P-031",
+      "DL-P-032",
+      "DL-P-033",
+      "DL-P-034",
+      "DL-P-035",
+      "DL-P-036",
+      "DL-P-037",
+      "DL-P-038",
+      "DL-P-039",
+      "DL-P-040",
+      "DL-P-041",
+      "DL-P-042",
+      "DL-P-043",
+      "DL-P-044",
+      "DL-P-045",
+      "DL-P-046",
+      "DL-P-047",
+      "DL-P-048",
+      "DL-P-049",
+      "DL-P-050",
+      "DL-P-051",
+      "DL-P-052",
+      "DL-P-053",
+      "DL-P-054",
+      "DL-P-055",
+      "DL-P-056",
+      "DL-P-057",
+      "DL-P-058",
+      "DL-P-059",
+      "DL-P-060",
+      "DL-P-061",
+      "DL-P-062",
+      "DL-P-063",
+      "DL-P-064",
+      "DL-P-065",
+      "DL-P-066",
+      "DL-P-067",
+      "DL-P-068",
+      "DL-P-069",
+      "DL-P-070",
+      "DL-P-071",
+      "DL-P-072",
+      "DL-P-073",
+      "DL-P-074",
+      "DL-P-075",
+      "DL-P-076",
+      "DL-P-077",
+      "DL-P-078",
+      "DL-P-079",
+      "DL-P-080",
+      "DL-P-081",
+      "DL-P-082",
+      "DL-P-083",
+      "DL-P-084",
+      "DL-P-085",
+      "DL-P-086",
+      "DL-P-087",
+      "DL-P-088",
+      "DL-P-089",
+      "DL-P-090",
+      "DL-P-092",
+      "DL-P-094",
+      "DL-P-096",
+      "DL-P-098",
+      "DL-P-099",
+      "DL-P-100",
+      "DL-P-101",
+      "DL-P-105",
+      "DL-P-110",
+      "DL-P-111",
+      "DL-P-113",
+      "DL-P-115",
+      "DL-P-121",
+      "DL-P-122",
+      "DL-P-123",
+      "DL-P-124",
+      "DL-P-131",
+      "DL-P-132",
+      "DL-P-133",
+      "DL-P-134",
+      "DL-P-145",
+      "DL-P-152",
+      "DL-P-159",
+      "DL-P-162"
+    ]
+  },
+  "difficultyBySection": {
+    "coreConcepts": {
+      "Basic": 60,
+      "Medium": 120,
+      "Hard": 90,
+      "Expert": 30
+    },
+    "practical": {
+      "Medium": 80,
+      "Hard": 70,
+      "Expert": 30,
+      "Basic": 20
+    },
+    "beyondSyllabus": {
+      "Expert": 100
+    }
+  },
+  "typeBySection": {
+    "coreConcepts": {
+      "mcq": 300
+    },
+    "practical": {
+      "code": 114,
+      "mcq": 86
+    },
+    "beyondSyllabus": {
+      "mcq": 100
+    }
+  },
+  "topicCoverage": [
+    {
+      "syllabusArea": "Neural network foundations, single-layer neurons, shallow/deep networks, forward/backpropagation",
+      "coreConceptQuestions": 52,
+      "practicalQuestions": 34,
+      "syllabusTotal": 86
+    },
+    {
+      "syllabusArea": "Activation functions, sigmoid, logistic regression, cost, thresholds and metrics",
+      "coreConceptQuestions": 25,
+      "practicalQuestions": 13,
+      "syllabusTotal": 38
+    },
+    {
+      "syllabusArea": "TensorFlow, PyTorch and training workflow",
+      "coreConceptQuestions": 8,
+      "practicalQuestions": 20,
+      "syllabusTotal": 28
+    },
+    {
+      "syllabusArea": "Regularization, L1/L2/Frobenius norms, dropout, early stopping and augmentation",
+      "coreConceptQuestions": 26,
+      "practicalQuestions": 20,
+      "syllabusTotal": 46
+    },
+    {
+      "syllabusArea": "Vanishing/exploding gradients and gradient checking",
+      "coreConceptQuestions": 19,
+      "practicalQuestions": 12,
+      "syllabusTotal": 31
+    },
+    {
+      "syllabusArea": "Normalization and Batch Normalization",
+      "coreConceptQuestions": 12,
+      "practicalQuestions": 10,
+      "syllabusTotal": 22
+    },
+    {
+      "syllabusArea": "SGD, mini-batches, Momentum, RMSProp and Adam",
+      "coreConceptQuestions": 35,
+      "practicalQuestions": 17,
+      "syllabusTotal": 52
+    },
+    {
+      "syllabusArea": "Sequential modelling, RNN/LSTM and BERT/GPT",
+      "coreConceptQuestions": 21,
+      "practicalQuestions": 15,
+      "syllabusTotal": 36
+    },
+    {
+      "syllabusArea": "CNN, convolution, padding, stride, pooling, Inception, transfer learning and ASL",
+      "coreConceptQuestions": 37,
+      "practicalQuestions": 28,
+      "syllabusTotal": 65
+    },
+    {
+      "syllabusArea": "Explainable AI, Grad-CAM and SHAP",
+      "coreConceptQuestions": 13,
+      "practicalQuestions": 8,
+      "syllabusTotal": 21
+    },
+    {
+      "syllabusArea": "GANs and diffusion models",
+      "coreConceptQuestions": 15,
+      "practicalQuestions": 7,
+      "syllabusTotal": 22
+    },
+    {
+      "syllabusArea": "Model tuning and evaluation",
+      "coreConceptQuestions": 14,
+      "practicalQuestions": 2,
+      "syllabusTotal": 16
+    },
+    {
+      "syllabusArea": "Autoencoders, convolutional autoencoders, reservoir computing and extreme learning",
+      "coreConceptQuestions": 9,
+      "practicalQuestions": 3,
+      "syllabusTotal": 12
+    },
+    {
+      "syllabusArea": "RAG, embeddings and vector databases",
+      "coreConceptQuestions": 9,
+      "practicalQuestions": 6,
+      "syllabusTotal": 15
+    },
+    {
+      "syllabusArea": "Whale identification and large-class recognition",
+      "coreConceptQuestions": 5,
+      "practicalQuestions": 5,
+      "syllabusTotal": 10
+    }
+  ],
+  "limitations": [
+    "AST parsing verifies Python syntax only; it does not execute framework-dependent snippets.",
+    "Automated lexical similarity cannot prove semantic uniqueness.",
+    "The beyond-syllabus section is an advanced study set, not a guarantee of examination coverage."
+  ]
+}

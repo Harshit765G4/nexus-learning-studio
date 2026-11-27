@@ -1,0 +1,1702 @@
+[
+  {
+    "id": "DL-X-001",
+    "subjectId": "deep-learning",
+    "topic": "Beyond Syllabus: Advanced Transformer Mechanics",
+    "difficulty": "Expert",
+    "type": "mcq",
+    "question": "In scaled dot-product attention, why is the query-key dot product divided by √d_k?",
+    "options": [
+      "To keep dot-product magnitudes from growing too much with key dimension and destabilizing softmax",
+      "To force every attention weight to equal 1/d_k",
+      "To remove positional information from values",
+      "To convert the attention output into a probability over vocabulary"
+    ],
+    "correctAnswer": 0,
+    "explanation": "If query and key components have comparable variance, their dot product variance grows with d_k. Scaling by √d_k helps keep softmax inputs at a manageable scale.",
+    "hint": "Consider how the variance of a sum of d_k products grows with dimension."
+  },
+  {
+    "id": "DL-X-002",
+    "subjectId": "deep-learning",
+    "topic": "Beyond Syllabus: Advanced Transformer Mechanics",
+    "difficulty": "Expert",
+    "type": "mcq",
+    "question": "For attention, Q has shape (B,H,L_q,d_k), K has shape (B,H,L_k,d_k), and V has shape (B,H,L_k,d_v). What shape does the attention output have?",
+    "options": [
+      "(B,H,L_q,d_v)",
+      "(B,H,L_k,d_k)",
+      "(B,L_q,L_k,d_v)",
+      "(B,H,d_k,L_q)"
+    ],
+    "correctAnswer": 0,
+    "explanation": "QKᵀ produces attention scores over L_q query positions and L_k key positions. Multiplying those weights by V yields one d_v vector per query position.",
+    "hint": "Follow the matrix multiplication dimensions: (L_q×d_k)(d_k×L_k)(L_k×d_v)."
+  },
+  {
+    "id": "DL-X-003",
+    "subjectId": "deep-learning",
+    "topic": "Beyond Syllabus: Advanced Transformer Mechanics",
+    "difficulty": "Expert",
+    "type": "mcq",
+    "question": "Why are multiple attention heads used in multi-head attention?",
+    "options": [
+      "Different heads can learn different representation subspaces and relationships in parallel",
+      "They guarantee that each token attends to exactly one other token",
+      "They eliminate the need for residual connections",
+      "They reduce sequence length to one token"
+    ],
+    "correctAnswer": 0,
+    "explanation": "Multiple heads use separate learned projections, allowing different attention patterns or feature subspaces to be represented simultaneously.",
+    "hint": "Each head has its own projected queries, keys and values."
+  },
+  {
+    "id": "DL-X-004",
+    "subjectId": "deep-learning",
+    "topic": "Beyond Syllabus: Advanced Transformer Mechanics",
+    "difficulty": "Expert",
+    "type": "mcq",
+    "question": "In a causal decoder self-attention layer, what does the attention mask prevent?",
+    "options": [
+      "A token from attending to future token positions",
+      "A token from attending to itself",
+      "The model from using positional information",
+      "The output projection from having weights"
+    ],
+    "correctAnswer": 0,
+    "explanation": "A causal mask blocks attention to positions later than the current token, preserving autoregressive generation.",
+    "hint": "The current position may use its past, not its future."
+  },
+  {
+    "id": "DL-X-005",
+    "subjectId": "deep-learning",
+    "topic": "Beyond Syllabus: Advanced Transformer Mechanics",
+    "difficulty": "Expert",
+    "type": "mcq",
+    "question": "A decoder has token sequence length 1,024. Ignoring projections, what is the main asymptotic memory growth of a dense self-attention score matrix with sequence length L?",
+    "options": [
+      "O(L)",
+      "O(L²)",
+      "O(log L)",
+      "O(1)"
+    ],
+    "correctAnswer": 1,
+    "explanation": "The pairwise query-key score matrix has L×L entries per head, giving quadratic growth in sequence length.",
+    "hint": "Count all query-position/key-position pairs."
+  },
+  {
+    "id": "DL-X-006",
+    "subjectId": "deep-learning",
+    "topic": "Beyond Syllabus: Advanced Transformer Mechanics",
+    "difficulty": "Expert",
+    "type": "mcq",
+    "question": "What is the main role of positional information in a Transformer that has no recurrence or convolution?",
+    "options": [
+      "Provide information about token order or position",
+      "Normalize query vectors to unit length",
+      "Replace the vocabulary embedding table",
+      "Guarantee that attention is causal"
+    ],
+    "correctAnswer": 0,
+    "explanation": "Self-attention alone is permutation-equivariant across tokens; positional encodings or biases introduce information about sequence order.",
+    "hint": "Without a position signal, reordering tokens would not be adequately distinguished."
+  },
+  {
+    "id": "DL-X-007",
+    "subjectId": "deep-learning",
+    "topic": "Beyond Syllabus: Advanced Transformer Mechanics",
+    "difficulty": "Expert",
+    "type": "mcq",
+    "question": "In rotary positional embeddings (RoPE), what is rotated as a function of position?",
+    "options": [
+      "Query and key vector pairs in designated feature dimensions",
+      "The token IDs in the vocabulary file",
+      "The value vectors only, after weighted summation",
+      "The optimizer momentum buffers"
+    ],
+    "correctAnswer": 0,
+    "explanation": "RoPE applies position-dependent rotations to query and key representations, making attention dot products carry relative-position information.",
+    "hint": "The position-dependent transformation is applied before the query-key score calculation."
+  },
+  {
+    "id": "DL-X-008",
+    "subjectId": "deep-learning",
+    "topic": "Beyond Syllabus: Advanced Transformer Mechanics",
+    "difficulty": "Expert",
+    "type": "mcq",
+    "question": "Why can tying input token embeddings and output projection weights be beneficial in a language model?",
+    "options": [
+      "It reduces parameter count and can make input and output token representations share statistical structure",
+      "It guarantees every token has identical probability",
+      "It removes the causal mask",
+      "It converts the decoder into an encoder-only network"
+    ],
+    "correctAnswer": 0,
+    "explanation": "Weight tying reuses the vocabulary embedding matrix for the output projection, reducing parameters and sometimes improving generalization.",
+    "hint": "The same vocabulary table is used at both ends of the model."
+  },
+  {
+    "id": "DL-X-009",
+    "subjectId": "deep-learning",
+    "topic": "Beyond Syllabus: Advanced Transformer Mechanics",
+    "difficulty": "Expert",
+    "type": "mcq",
+    "question": "In a pre-norm Transformer block, where is Layer Normalization commonly placed relative to the sublayer?",
+    "options": [
+      "Before the attention or feed-forward sublayer",
+      "Only after the final vocabulary softmax",
+      "Between every individual token in the input sequence",
+      "Inside the optimizer update rule"
+    ],
+    "correctAnswer": 0,
+    "explanation": "Pre-norm applies normalization to the sublayer input, often improving gradient flow in deep Transformers.",
+    "hint": "The normalization precedes the residual sublayer computation."
+  },
+  {
+    "id": "DL-X-010",
+    "subjectId": "deep-learning",
+    "topic": "Beyond Syllabus: Advanced Transformer Mechanics",
+    "difficulty": "Expert",
+    "type": "mcq",
+    "question": "What is a key distinction between cross-attention and self-attention in an encoder-decoder model?",
+    "options": [
+      "Cross-attention queries come from one sequence while keys and values come from another",
+      "Cross-attention cannot use learned projections",
+      "Self-attention always uses causal masking",
+      "Self-attention has no query or key vectors"
+    ],
+    "correctAnswer": 0,
+    "explanation": "In cross-attention, decoder states provide queries and encoder outputs provide keys and values; self-attention uses the same sequence as source for Q, K and V.",
+    "hint": "Check where Q and K/V originate."
+  },
+  {
+    "id": "DL-X-011",
+    "subjectId": "deep-learning",
+    "topic": "Beyond Syllabus: Advanced Transformer Mechanics",
+    "difficulty": "Expert",
+    "type": "mcq",
+    "question": "A KV cache is used during autoregressive inference. What does it cache?",
+    "options": [
+      "Previously computed key and value tensors so past tokens need not be recomputed at every new step",
+      "The complete training dataset and labels",
+      "Gradients from the last training epoch",
+      "All future output tokens before they are sampled"
+    ],
+    "correctAnswer": 0,
+    "explanation": "At each generation step, keys and values from past tokens are reused, reducing repeated computation for the existing context.",
+    "hint": "Only the new token’s projections need to be added to the cache."
+  },
+  {
+    "id": "DL-X-012",
+    "subjectId": "deep-learning",
+    "topic": "Beyond Syllabus: Advanced Transformer Mechanics",
+    "difficulty": "Expert",
+    "type": "mcq",
+    "question": "Why does autoregressive generation still grow in compute or memory as the context becomes longer even when a KV cache is used?",
+    "options": [
+      "The new query still attends over an increasingly long cached key/value history",
+      "The model recomputes every training gradient",
+      "The vocabulary grows after every generated token",
+      "The attention mask becomes a convolution kernel"
+    ],
+    "correctAnswer": 0,
+    "explanation": "KV caching avoids recomputing past K/V projections, but each new token still attends over the accumulated context and the cache itself grows with sequence length.",
+    "hint": "Caching reduces repeated projection work but does not make attention history constant-sized."
+  },
+  {
+    "id": "DL-X-013",
+    "subjectId": "deep-learning",
+    "topic": "Beyond Syllabus: Advanced Transformer Mechanics",
+    "difficulty": "Expert",
+    "type": "mcq",
+    "question": "In grouped-query attention (GQA), how do query heads relate to key/value heads?",
+    "options": [
+      "Multiple query heads share each key/value head group",
+      "Every query head must have a unique value head",
+      "There are no query heads",
+      "All key/value heads are replaced by one scalar"
+    ],
+    "correctAnswer": 0,
+    "explanation": "GQA uses fewer key/value heads than query heads, grouping several query heads around shared K/V representations to reduce KV-cache memory.",
+    "hint": "Compare the number of query heads with the smaller number of K/V heads."
+  },
+  {
+    "id": "DL-X-014",
+    "subjectId": "deep-learning",
+    "topic": "Beyond Syllabus: Advanced Transformer Mechanics",
+    "difficulty": "Expert",
+    "type": "mcq",
+    "question": "Which property makes FlashAttention memory-efficient for exact attention?",
+    "options": [
+      "It tiles computations to avoid materializing the full attention matrix in high-bandwidth memory",
+      "It removes the softmax operation from attention",
+      "It approximates attention by randomly selecting one token",
+      "It stores all attention scores permanently on disk"
+    ],
+    "correctAnswer": 0,
+    "explanation": "FlashAttention uses IO-aware tiling and online softmax techniques to reduce high-bandwidth-memory traffic without changing the mathematical attention result.",
+    "hint": "The optimization targets memory IO, not a different attention objective."
+  },
+  {
+    "id": "DL-X-015",
+    "subjectId": "deep-learning",
+    "topic": "Beyond Syllabus: Advanced Transformer Mechanics",
+    "difficulty": "Expert",
+    "type": "mcq",
+    "question": "What does a mixture-of-experts Transformer’s router or gating network decide for a token?",
+    "options": [
+      "Which expert sub-networks should process that token",
+      "Which training examples should be deleted",
+      "Which vocabulary IDs are invalid",
+      "Which attention layer should be replaced by max pooling"
+    ],
+    "correctAnswer": 0,
+    "explanation": "A gating function assigns token representations to one or more expert feed-forward networks, often with sparse top-k routing.",
+    "hint": "The router dispatches tokens to specialized subnetworks."
+  },
+  {
+    "id": "DL-X-016",
+    "subjectId": "deep-learning",
+    "topic": "Beyond Syllabus: Advanced Transformer Mechanics",
+    "difficulty": "Expert",
+    "type": "mcq",
+    "question": "A sparse MoE model activates only 2 experts out of 64 for each token. Which statement best describes the benefit and challenge?",
+    "options": [
+      "It can increase total parameter capacity without activating all parameters per token, but routing and load balancing become important",
+      "It reduces the model to exactly two parameters",
+      "It guarantees equal work on every expert automatically",
+      "It removes communication overhead in distributed training"
+    ],
+    "correctAnswer": 0,
+    "explanation": "Sparse routing can provide large total capacity at a lower per-token compute cost, but uneven expert load and token dispatch add complexity.",
+    "hint": "Separate total stored parameters from active parameters per token."
+  },
+  {
+    "id": "DL-X-017",
+    "subjectId": "deep-learning",
+    "topic": "Beyond Syllabus: Advanced Transformer Mechanics",
+    "difficulty": "Expert",
+    "type": "mcq",
+    "question": "Why is a causal language model’s training loss commonly computed by shifting input token IDs to form next-token targets?",
+    "options": [
+      "Each position’s prediction is trained against the following token in the sequence",
+      "Every token predicts itself at the same position",
+      "The targets are the previous optimizer state",
+      "The shift creates a bidirectional mask"
+    ],
+    "correctAnswer": 0,
+    "explanation": "For next-token prediction, the logit at position t is compared with the token at t+1, while causal masking prevents access to that future token.",
+    "hint": "The training target is one step ahead of the input position."
+  },
+  {
+    "id": "DL-X-018",
+    "subjectId": "deep-learning",
+    "topic": "Beyond Syllabus: Advanced Transformer Mechanics",
+    "difficulty": "Expert",
+    "type": "mcq",
+    "question": "A Transformer has hidden dimension d_model=768 and 12 attention heads. If head dimensions are equal and concatenate to d_model, what is the dimension per head?",
+    "options": [
+      "32",
+      "48",
+      "64",
+      "96"
+    ],
+    "correctAnswer": 2,
+    "explanation": "768 ÷ 12 = 64 dimensions per head.",
+    "hint": "Divide the model width by the number of heads."
+  },
+  {
+    "id": "DL-X-019",
+    "subjectId": "deep-learning",
+    "topic": "Beyond Syllabus: Fine-Tuning, Compression & Deployment",
+    "difficulty": "Expert",
+    "type": "mcq",
+    "question": "In LoRA, what is the central parameter-efficiency idea?",
+    "options": [
+      "Freeze the pretrained weight matrix and learn a low-rank update represented by two smaller matrices",
+      "Train a full copy of every pretrained weight from scratch",
+      "Replace all attention heads with one scalar",
+      "Store only model logits and discard weights"
+    ],
+    "correctAnswer": 0,
+    "explanation": "LoRA represents a weight update as a low-rank product BA while keeping the original weights frozen, greatly reducing trainable parameters.",
+    "hint": "The update is factorized into low-rank matrices."
+  },
+  {
+    "id": "DL-X-020",
+    "subjectId": "deep-learning",
+    "topic": "Beyond Syllabus: Fine-Tuning, Compression & Deployment",
+    "difficulty": "Expert",
+    "type": "mcq",
+    "question": "A LoRA update uses A with shape (r,d_in) and B with shape (d_out,r). What is the shape of BA?",
+    "options": [
+      "(d_out,d_in)",
+      "(r,r)",
+      "(d_in,d_out)",
+      "(d_out,d_out)"
+    ],
+    "correctAnswer": 0,
+    "explanation": "The inner rank dimension r cancels in matrix multiplication, leaving (d_out,r)(r,d_in)=(d_out,d_in).",
+    "hint": "Match the inner dimensions and keep the outer dimensions."
+  },
+  {
+    "id": "DL-X-021",
+    "subjectId": "deep-learning",
+    "topic": "Beyond Syllabus: Fine-Tuning, Compression & Deployment",
+    "difficulty": "Expert",
+    "type": "mcq",
+    "question": "What is the main distinction between post-training quantization and quantization-aware training?",
+    "options": [
+      "Post-training quantization converts a trained model after training; quantization-aware training simulates quantization effects during training",
+      "Post-training quantization trains labels; quantization-aware training removes them",
+      "Both require training only in float64",
+      "Quantization-aware training applies only to the dataset file format"
+    ],
+    "correctAnswer": 0,
+    "explanation": "Post-training quantization is applied after full-precision training, whereas QAT exposes training to simulated quantization behavior so weights can adapt.",
+    "hint": "Ask when quantization effects enter the optimization process."
+  },
+  {
+    "id": "DL-X-022",
+    "subjectId": "deep-learning",
+    "topic": "Beyond Syllabus: Fine-Tuning, Compression & Deployment",
+    "difficulty": "Expert",
+    "type": "mcq",
+    "question": "Why can INT8 quantization reduce inference memory and sometimes improve throughput?",
+    "options": [
+      "Each parameter uses fewer bits than FP32, reducing storage and potentially enabling efficient integer hardware operations",
+      "INT8 stores four times more bits than FP32",
+      "Quantization removes the need for activations",
+      "INT8 makes every prediction exact"
+    ],
+    "correctAnswer": 0,
+    "explanation": "An 8-bit representation uses one quarter of the storage of a 32-bit float per value, with actual speed gains depending on hardware and kernels.",
+    "hint": "Compare 8 bits per weight with 32 bits per weight."
+  },
+  {
+    "id": "DL-X-023",
+    "subjectId": "deep-learning",
+    "topic": "Beyond Syllabus: Fine-Tuning, Compression & Deployment",
+    "difficulty": "Expert",
+    "type": "mcq",
+    "question": "What is the main purpose of calibration data in post-training quantization?",
+    "options": [
+      "Estimate activation ranges or scales used to map floating-point values to quantized representations",
+      "Choose the model’s class labels",
+      "Compute the optimizer’s momentum from test labels",
+      "Determine the number of attention heads"
+    ],
+    "correctAnswer": 0,
+    "explanation": "Representative calibration samples help estimate activation distributions and choose quantization scales/zero-points.",
+    "hint": "The quantizer needs to know typical value ranges."
+  },
+  {
+    "id": "DL-X-024",
+    "subjectId": "deep-learning",
+    "topic": "Beyond Syllabus: Fine-Tuning, Compression & Deployment",
+    "difficulty": "Expert",
+    "type": "mcq",
+    "question": "Knowledge distillation trains a smaller student model using what additional signal from a teacher?",
+    "options": [
+      "Teacher outputs or softened class probabilities, often alongside true labels",
+      "Only the teacher’s file name",
+      "A random permutation of model layers",
+      "The optimizer learning rate of the teacher"
+    ],
+    "correctAnswer": 0,
+    "explanation": "Distillation transfers information from a teacher through logits or probability distributions, which reveal relative class similarities beyond hard labels.",
+    "hint": "Soft targets contain information about non-target classes."
+  },
+  {
+    "id": "DL-X-025",
+    "subjectId": "deep-learning",
+    "topic": "Beyond Syllabus: Fine-Tuning, Compression & Deployment",
+    "difficulty": "Expert",
+    "type": "mcq",
+    "question": "Why are softened teacher probabilities often generated with a temperature greater than one during distillation?",
+    "options": [
+      "They make the distribution less peaked and expose relative probabilities among non-maximal classes",
+      "They force every class probability to zero",
+      "They increase the number of teacher parameters",
+      "They make the student use a larger image input"
+    ],
+    "correctAnswer": 0,
+    "explanation": "A higher softmax temperature produces a softer distribution, making secondary class relationships more visible to the student.",
+    "hint": "Temperature controls how sharp the softmax distribution is."
+  },
+  {
+    "id": "DL-X-026",
+    "subjectId": "deep-learning",
+    "topic": "Beyond Syllabus: Fine-Tuning, Compression & Deployment",
+    "difficulty": "Expert",
+    "type": "mcq",
+    "question": "What is a typical trade-off of structured channel pruning compared with unstructured weight pruning?",
+    "options": [
+      "Structured pruning can translate more directly into smaller dense tensor operations, but may remove larger functional units",
+      "Unstructured pruning always reduces tensor dimensions",
+      "Structured pruning never changes model accuracy",
+      "Both approaches delete training labels"
+    ],
+    "correctAnswer": 0,
+    "explanation": "Removing complete channels or filters can reduce tensor dimensions and map to efficient hardware operations; unstructured zeros may require sparse kernels to gain speed.",
+    "hint": "Hardware benefits depend on whether dimensions or just individual values are removed."
+  },
+  {
+    "id": "DL-X-027",
+    "subjectId": "deep-learning",
+    "topic": "Beyond Syllabus: Fine-Tuning, Compression & Deployment",
+    "difficulty": "Expert",
+    "type": "mcq",
+    "question": "What does QLoRA combine in its common form?",
+    "options": [
+      "A quantized frozen base model with trainable low-rank adapters",
+      "A full-precision trainable base model with no adapters",
+      "Only a vector database and a retriever",
+      "A GAN generator with an LSTM discriminator"
+    ],
+    "correctAnswer": 0,
+    "explanation": "QLoRA fine-tunes low-rank adapters while keeping the base weights quantized and frozen, reducing memory requirements.",
+    "hint": "The base model is quantized; the update remains trainable."
+  },
+  {
+    "id": "DL-X-028",
+    "subjectId": "deep-learning",
+    "topic": "Beyond Syllabus: Fine-Tuning, Compression & Deployment",
+    "difficulty": "Expert",
+    "type": "mcq",
+    "question": "Why might merging a trained LoRA adapter into the base weight matrix be useful for deployment?",
+    "options": [
+      "It can remove adapter branches from the inference path while preserving the combined linear transformation",
+      "It adds a second optimizer to every inference request",
+      "It converts the model into a vector database",
+      "It makes the original pretrained weights recoverable without saving them"
+    ],
+    "correctAnswer": 0,
+    "explanation": "The low-rank update can be added to the base matrix for inference, avoiding separate adapter computation when the merged weights are used.",
+    "hint": "Combine the base weight and its learned low-rank delta."
+  },
+  {
+    "id": "DL-X-029",
+    "subjectId": "deep-learning",
+    "topic": "Beyond Syllabus: Fine-Tuning, Compression & Deployment",
+    "difficulty": "Expert",
+    "type": "mcq",
+    "question": "What is a likely effect of using lower-bit quantization without adequate calibration or quantization-aware adaptation?",
+    "options": [
+      "Numerical errors can distort activations and degrade model quality",
+      "The model becomes guaranteed to be more accurate",
+      "The context window automatically doubles",
+      "All model weights become trainable"
+    ],
+    "correctAnswer": 0,
+    "explanation": "Poorly chosen scales or clipping ranges can introduce quantization error, especially in sensitive layers or outlier activations.",
+    "hint": "The quantized representation approximates real-valued tensors."
+  },
+  {
+    "id": "DL-X-030",
+    "subjectId": "deep-learning",
+    "topic": "Beyond Syllabus: Fine-Tuning, Compression & Deployment",
+    "difficulty": "Expert",
+    "type": "mcq",
+    "question": "A model is pruned but inference latency does not improve on the target GPU. What is a likely explanation?",
+    "options": [
+      "The pruning created unstructured sparsity that the deployed kernels do not exploit efficiently",
+      "The model now has fewer parameters, which always increases latency",
+      "The GPU cannot execute matrix multiplication",
+      "The dataset has too many classes"
+    ],
+    "correctAnswer": 0,
+    "explanation": "Zeros in dense tensors do not necessarily reduce runtime; speedups require hardware and kernels that exploit the sparsity pattern.",
+    "hint": "Model size and wall-clock latency are not interchangeable."
+  },
+  {
+    "id": "DL-X-031",
+    "subjectId": "deep-learning",
+    "topic": "Beyond Syllabus: Fine-Tuning, Compression & Deployment",
+    "difficulty": "Expert",
+    "type": "mcq",
+    "question": "Why is mixed-precision training commonly paired with loss scaling when using FP16?",
+    "options": [
+      "Small gradients can underflow in FP16, and scaling makes them numerically representable before the backward pass",
+      "Loss scaling makes the model output probabilities sum to 100",
+      "It prevents all overfitting",
+      "It changes every label into an integer"
+    ],
+    "correctAnswer": 0,
+    "explanation": "Multiplying the loss by a scale increases gradient magnitudes during backward computation; gradients are unscaled before the optimizer update.",
+    "hint": "FP16 has a limited dynamic range for small values."
+  },
+  {
+    "id": "DL-X-032",
+    "subjectId": "deep-learning",
+    "topic": "Beyond Syllabus: Fine-Tuning, Compression & Deployment",
+    "difficulty": "Expert",
+    "type": "mcq",
+    "question": "What is the primary difference between FP16 and bfloat16 in many accelerator environments?",
+    "options": [
+      "bfloat16 has an exponent range closer to FP32 but fewer significand bits than FP16",
+      "FP16 uses 64 bits while bfloat16 uses 8 bits",
+      "bfloat16 has more mantissa precision than FP32",
+      "They are identical numeric formats"
+    ],
+    "correctAnswer": 0,
+    "explanation": "bfloat16 uses a wider exponent field and a shorter significand than IEEE FP16, often improving dynamic range at the cost of precision.",
+    "hint": "Compare exponent bits and significand bits."
+  },
+  {
+    "id": "DL-X-033",
+    "subjectId": "deep-learning",
+    "topic": "Beyond Syllabus: Fine-Tuning, Compression & Deployment",
+    "difficulty": "Expert",
+    "type": "mcq",
+    "question": "A deployment server must support a strict latency budget. Which measurement is more useful than parameter count alone?",
+    "options": [
+      "End-to-end latency under representative batch sizes, sequence lengths and concurrency",
+      "The number of lines in the training script",
+      "The model’s training accuracy only",
+      "The number of classes in the original dataset"
+    ],
+    "correctAnswer": 0,
+    "explanation": "Latency depends on input shape, batching, kernels, hardware, preprocessing, concurrency and serving overhead, not just parameter count.",
+    "hint": "Measure the deployed workload under realistic conditions."
+  },
+  {
+    "id": "DL-X-034",
+    "subjectId": "deep-learning",
+    "topic": "Beyond Syllabus: Self-Supervised & Multimodal Learning",
+    "difficulty": "Expert",
+    "type": "mcq",
+    "question": "In contrastive learning, what is the main goal for two augmented views of the same image?",
+    "options": [
+      "Map them to nearby representations while distinguishing them from representations of other examples",
+      "Map them to opposite vectors in every feature dimension",
+      "Predict the image file name exactly",
+      "Make every example use an identical representation"
+    ],
+    "correctAnswer": 0,
+    "explanation": "Contrastive objectives encourage positive pairs from the same source example to have similar embeddings while negatives are separated.",
+    "hint": "The two views form a positive pair."
+  },
+  {
+    "id": "DL-X-035",
+    "subjectId": "deep-learning",
+    "topic": "Beyond Syllabus: Self-Supervised & Multimodal Learning",
+    "difficulty": "Expert",
+    "type": "mcq",
+    "question": "What is a hard negative in contrastive representation learning?",
+    "options": [
+      "A negative example that is semantically or visually similar to the anchor and therefore difficult to distinguish",
+      "A duplicate of the positive view with the same underlying instance",
+      "A sample with a missing class label only",
+      "An example whose embedding is always the zero vector"
+    ],
+    "correctAnswer": 0,
+    "explanation": "Hard negatives resemble the anchor in important ways but are not the same instance, creating a more challenging discrimination task.",
+    "hint": "The negative is difficult because it looks or behaves similar to the anchor."
+  },
+  {
+    "id": "DL-X-036",
+    "subjectId": "deep-learning",
+    "topic": "Beyond Syllabus: Self-Supervised & Multimodal Learning",
+    "difficulty": "Expert",
+    "type": "mcq",
+    "question": "A Vision Transformer divides an image into fixed-size patches and maps each patch to a token embedding. What does the patch embedding accomplish?",
+    "options": [
+      "Convert each image patch into a vector in the Transformer model dimension",
+      "Convert every image pixel into a class label",
+      "Compute a convolutional feature map at every recurrent time step",
+      "Apply the final softmax before attention"
+    ],
+    "correctAnswer": 0,
+    "explanation": "Patch embeddings project flattened image patches into the token embedding dimension used by the Transformer.",
+    "hint": "A patch becomes one token-like representation."
+  },
+  {
+    "id": "DL-X-037",
+    "subjectId": "deep-learning",
+    "topic": "Beyond Syllabus: Self-Supervised & Multimodal Learning",
+    "difficulty": "Expert",
+    "type": "mcq",
+    "question": "For a 224×224 image split into non-overlapping 16×16 patches, how many patch tokens are produced before any special token?",
+    "options": [
+      "49",
+      "96",
+      "196",
+      "224"
+    ],
+    "correctAnswer": 2,
+    "explanation": "There are 224/16=14 patches along each axis, giving 14×14=196 patch tokens.",
+    "hint": "Divide width and height by patch size, then multiply."
+  },
+  {
+    "id": "DL-X-038",
+    "subjectId": "deep-learning",
+    "topic": "Beyond Syllabus: Self-Supervised & Multimodal Learning",
+    "difficulty": "Expert",
+    "type": "mcq",
+    "question": "What is the role of a class token in a common Vision Transformer classifier?",
+    "options": [
+      "Provide a designated sequence representation that can be used for image-level classification",
+      "Store all image pixels without embedding",
+      "Represent the optimizer learning rate",
+      "Replace positional embeddings"
+    ],
+    "correctAnswer": 0,
+    "explanation": "A learned class token is prepended to the patch sequence and its final representation is commonly fed to a classifier.",
+    "hint": "It acts as a dedicated summary token."
+  },
+  {
+    "id": "DL-X-039",
+    "subjectId": "deep-learning",
+    "topic": "Beyond Syllabus: Self-Supervised & Multimodal Learning",
+    "difficulty": "Expert",
+    "type": "mcq",
+    "question": "In masked autoencoder (MAE) pretraining for images, what is a common training strategy?",
+    "options": [
+      "Mask a large fraction of input patches and reconstruct the missing content from visible patches",
+      "Classify each patch using the final human identity label only",
+      "Train a discriminator to distinguish real and fake labels",
+      "Remove the decoder before computing any objective"
+    ],
+    "correctAnswer": 0,
+    "explanation": "MAE learns visual representations by encoding visible patches and reconstructing masked patches, often using an asymmetric encoder-decoder.",
+    "hint": "The model must infer withheld image content."
+  },
+  {
+    "id": "DL-X-040",
+    "subjectId": "deep-learning",
+    "topic": "Beyond Syllabus: Self-Supervised & Multimodal Learning",
+    "difficulty": "Expert",
+    "type": "mcq",
+    "question": "What does a text-image contrastive model such as CLIP learn to align?",
+    "options": [
+      "Embeddings of matching text and image pairs in a shared representation space",
+      "Raw pixel intensities with optimizer momentum",
+      "Only image width and sentence length",
+      "A GAN generator with its discriminator labels"
+    ],
+    "correctAnswer": 0,
+    "explanation": "CLIP-style training aligns paired image and text embeddings while contrasting non-matching pairs within a batch.",
+    "hint": "Matching modalities should be close in a shared space."
+  },
+  {
+    "id": "DL-X-041",
+    "subjectId": "deep-learning",
+    "topic": "Beyond Syllabus: Self-Supervised & Multimodal Learning",
+    "difficulty": "Expert",
+    "type": "mcq",
+    "question": "A multimodal Transformer uses cross-attention between text and image tokens. What is the key benefit?",
+    "options": [
+      "One modality can condition on and select information from representations of the other modality",
+      "The two modalities must have equal token counts",
+      "Cross-attention removes all positional information",
+      "Text tokens are converted directly into image labels"
+    ],
+    "correctAnswer": 0,
+    "explanation": "Cross-attention lets one sequence query another, enabling text representations to incorporate relevant visual information or vice versa.",
+    "hint": "Queries from one modality attend to keys and values from another."
+  },
+  {
+    "id": "DL-X-042",
+    "subjectId": "deep-learning",
+    "topic": "Beyond Syllabus: Self-Supervised & Multimodal Learning",
+    "difficulty": "Expert",
+    "type": "mcq",
+    "question": "Why can data leakage be particularly subtle in self-supervised pretraining followed by downstream evaluation?",
+    "options": [
+      "Pretraining data may contain evaluation examples or near-duplicates even when their labels were never used",
+      "Self-supervised models do not use input data",
+      "Pretraining automatically removes duplicate content",
+      "Evaluation labels are always included in the optimizer"
+    ],
+    "correctAnswer": 0,
+    "explanation": "Unlabeled pretraining can still leak test images or text if the evaluation examples or near-duplicates are included in pretraining data.",
+    "hint": "Labels are not the only information that can leak across splits."
+  },
+  {
+    "id": "DL-X-043",
+    "subjectId": "deep-learning",
+    "topic": "Beyond Syllabus: Self-Supervised & Multimodal Learning",
+    "difficulty": "Expert",
+    "type": "mcq",
+    "question": "What risk arises when negative pairs in a contrastive objective are actually different views of the same semantic class that should be considered similar?",
+    "options": [
+      "False negatives can push semantically related examples apart",
+      "The loss becomes a reconstruction loss",
+      "The model learns exact class probabilities",
+      "The batch size automatically increases"
+    ],
+    "correctAnswer": 0,
+    "explanation": "False negatives are treated as dissimilar despite sharing meaningful semantics, potentially harming the representation geometry.",
+    "hint": "The label assigned by instance-level contrast may conflict with semantic similarity."
+  },
+  {
+    "id": "DL-X-044",
+    "subjectId": "deep-learning",
+    "topic": "Beyond Syllabus: Self-Supervised & Multimodal Learning",
+    "difficulty": "Expert",
+    "type": "mcq",
+    "question": "A self-supervised representation performs well on the pretext task but poorly on downstream classification. What is a plausible explanation?",
+    "options": [
+      "The pretext objective may encourage features that do not align with the downstream task",
+      "The model has proved that the labels are random",
+      "The downstream test set must be empty",
+      "Self-supervised training always requires softmax with one output"
+    ],
+    "correctAnswer": 0,
+    "explanation": "A representation can solve its pretext task using shortcuts or invariances that are not useful for the target task.",
+    "hint": "Success on the pretraining objective is not the same as transfer quality."
+  },
+  {
+    "id": "DL-X-045",
+    "subjectId": "deep-learning",
+    "topic": "Beyond Syllabus: Self-Supervised & Multimodal Learning",
+    "difficulty": "Expert",
+    "type": "mcq",
+    "question": "In multimodal contrastive learning, why is it important to avoid placing mismatched image-text pairs in the positive set?",
+    "options": [
+      "The training objective would incorrectly align unrelated semantic content",
+      "The model would become a recurrent neural network",
+      "The vector dimension would become negative",
+      "The optimizer would stop updating image weights"
+    ],
+    "correctAnswer": 0,
+    "explanation": "Incorrect positive pairs teach the model to bring unrelated modalities together, corrupting the alignment objective.",
+    "hint": "Positive labels define which cross-modal pairs should be close."
+  },
+  {
+    "id": "DL-X-046",
+    "subjectId": "deep-learning",
+    "topic": "Beyond Syllabus: Advanced Generative Modeling",
+    "difficulty": "Expert",
+    "type": "mcq",
+    "question": "In a variational autoencoder, why does the encoder predict a distribution over latent variables rather than a single fixed code?",
+    "options": [
+      "It enables a probabilistic latent representation and supports sampling for generation",
+      "It guarantees zero reconstruction error",
+      "It removes the decoder from the model",
+      "It converts the KL term into classification accuracy"
+    ],
+    "correctAnswer": 0,
+    "explanation": "A VAE encoder parameterizes a posterior distribution, typically Gaussian, allowing latent sampling and a regularized latent space.",
+    "hint": "The latent variable is sampled from a learned distribution."
+  },
+  {
+    "id": "DL-X-047",
+    "subjectId": "deep-learning",
+    "topic": "Beyond Syllabus: Advanced Generative Modeling",
+    "difficulty": "Expert",
+    "type": "mcq",
+    "question": "What does the KL-divergence term in a standard VAE objective encourage?",
+    "options": [
+      "The approximate posterior to remain close to a chosen prior distribution",
+      "The decoder to output only class labels",
+      "The reconstruction loss to become negative",
+      "The latent dimension to equal the number of training examples"
+    ],
+    "correctAnswer": 0,
+    "explanation": "The KL term regularizes the approximate posterior toward the prior, shaping a structured latent space useful for sampling.",
+    "hint": "It compares the encoder distribution with the latent prior."
+  },
+  {
+    "id": "DL-X-048",
+    "subjectId": "deep-learning",
+    "topic": "Beyond Syllabus: Advanced Generative Modeling",
+    "difficulty": "Expert",
+    "type": "mcq",
+    "question": "What is the reparameterization trick used for in a VAE?",
+    "options": [
+      "Express a random latent sample as a differentiable transformation of noise and distribution parameters",
+      "Replace all random sampling with a nearest-neighbor search",
+      "Make the decoder independent of the latent code",
+      "Compute an exact maximum-likelihood solution for every dataset"
+    ],
+    "correctAnswer": 0,
+    "explanation": "For a Gaussian latent variable, z=μ+σ⊙ε with ε sampled from a fixed noise distribution allows gradients to flow through μ and σ.",
+    "hint": "Move randomness into ε while keeping distribution parameters in a differentiable expression."
+  },
+  {
+    "id": "DL-X-049",
+    "subjectId": "deep-learning",
+    "topic": "Beyond Syllabus: Advanced Generative Modeling",
+    "difficulty": "Expert",
+    "type": "mcq",
+    "question": "A VAE has an extremely large KL penalty and a powerful decoder. What failure mode may occur?",
+    "options": [
+      "Posterior collapse, where the decoder ignores latent variables and the posterior approaches the prior",
+      "The model becomes a deterministic k-nearest-neighbor classifier",
+      "All reconstruction values become class labels",
+      "The prior becomes a convolution kernel"
+    ],
+    "correctAnswer": 0,
+    "explanation": "Posterior collapse occurs when latent variables carry little information because the approximate posterior remains close to the prior and the decoder can model data without using z.",
+    "hint": "The latent code contributes little to reconstruction."
+  },
+  {
+    "id": "DL-X-050",
+    "subjectId": "deep-learning",
+    "topic": "Beyond Syllabus: Advanced Generative Modeling",
+    "difficulty": "Expert",
+    "type": "mcq",
+    "question": "What is a common motivation for latent diffusion compared with running diffusion directly in pixel space?",
+    "options": [
+      "Perform denoising in a compressed learned latent space to reduce computational cost",
+      "Remove the denoising objective entirely",
+      "Guarantee that generated samples have no artifacts",
+      "Avoid using any text or class conditioning"
+    ],
+    "correctAnswer": 0,
+    "explanation": "Latent diffusion applies the diffusion process in a lower-dimensional representation learned by an autoencoder, often reducing compute and memory.",
+    "hint": "The diffusion state is compressed rather than full-resolution pixel data."
+  },
+  {
+    "id": "DL-X-051",
+    "subjectId": "deep-learning",
+    "topic": "Beyond Syllabus: Advanced Generative Modeling",
+    "difficulty": "Expert",
+    "type": "mcq",
+    "question": "Classifier-free guidance combines which predictions to steer conditional generation?",
+    "options": [
+      "Conditional and unconditional model predictions",
+      "Training and validation accuracy",
+      "Generator and discriminator class labels",
+      "Two independent vector database queries"
+    ],
+    "correctAnswer": 0,
+    "explanation": "Classifier-free guidance forms a guided prediction by combining conditional and unconditional denoiser outputs, strengthening condition adherence.",
+    "hint": "One prediction uses the condition; the other omits it."
+  },
+  {
+    "id": "DL-X-052",
+    "subjectId": "deep-learning",
+    "topic": "Beyond Syllabus: Advanced Generative Modeling",
+    "difficulty": "Expert",
+    "type": "mcq",
+    "question": "What is a trade-off when increasing classifier-free guidance scale too much?",
+    "options": [
+      "Stronger condition adherence can come with reduced diversity or visual artifacts",
+      "The model is guaranteed to use fewer sampling steps",
+      "The output becomes an exact training image",
+      "The diffusion schedule is no longer required"
+    ],
+    "correctAnswer": 0,
+    "explanation": "Excessive guidance can overemphasize the condition, sometimes harming image quality or diversity.",
+    "hint": "Guidance strength balances condition fidelity against sample quality and diversity."
+  },
+  {
+    "id": "DL-X-053",
+    "subjectId": "deep-learning",
+    "topic": "Beyond Syllabus: Advanced Generative Modeling",
+    "difficulty": "Expert",
+    "type": "mcq",
+    "question": "What is the purpose of a noise schedule in a diffusion model?",
+    "options": [
+      "Specify how noise variance or corruption level changes across forward time steps",
+      "Determine the number of target classes",
+      "Choose a vocabulary for image labels",
+      "Set the size of the optimizer momentum vector"
+    ],
+    "correctAnswer": 0,
+    "explanation": "A noise schedule defines how signal and noise levels evolve across diffusion steps and influences training and sampling behavior.",
+    "hint": "It controls the corruption level at each time step."
+  },
+  {
+    "id": "DL-X-054",
+    "subjectId": "deep-learning",
+    "topic": "Beyond Syllabus: Advanced Generative Modeling",
+    "difficulty": "Expert",
+    "type": "mcq",
+    "question": "A diffusion model predicts velocity (v-prediction) instead of noise ε. What is the important implementation requirement?",
+    "options": [
+      "Training targets, sampling conversions and scheduler parameterization must use consistent prediction semantics",
+      "The model must remove time-step conditioning",
+      "The optimizer must be replaced by a vector database",
+      "The output layer must become a 5,000-class softmax"
+    ],
+    "correctAnswer": 0,
+    "explanation": "Noise, sample and velocity parameterizations are related but not interchangeable without the correct conversions in the scheduler and loss.",
+    "hint": "Check what quantity the network is trained to predict."
+  },
+  {
+    "id": "DL-X-055",
+    "subjectId": "deep-learning",
+    "topic": "Beyond Syllabus: Advanced Generative Modeling",
+    "difficulty": "Expert",
+    "type": "mcq",
+    "question": "Why can likelihood-based comparisons between GANs and diffusion models be difficult?",
+    "options": [
+      "Some GAN formulations do not provide tractable normalized likelihoods, while diffusion models can use likelihood-related bounds or estimates under specific formulations",
+      "GANs always have exact likelihoods and diffusion models never do",
+      "Both models are deterministic classifiers",
+      "Likelihood is the same as visual quality"
+    ],
+    "correctAnswer": 0,
+    "explanation": "Standard GANs generally lack a tractable explicit normalized density, while diffusion methods admit likelihood bounds or estimates in particular formulations.",
+    "hint": "Compare whether the model explicitly defines a tractable data density."
+  },
+  {
+    "id": "DL-X-056",
+    "subjectId": "deep-learning",
+    "topic": "Beyond Syllabus: Advanced Generative Modeling",
+    "difficulty": "Expert",
+    "type": "mcq",
+    "question": "A VAE decoder produces a blurry average-looking reconstruction when multiple sharp outputs are plausible. Which property of the objective can contribute?",
+    "options": [
+      "Pixel-wise likelihood objectives such as Gaussian MSE can favor conditional averages",
+      "The model has no latent variables",
+      "The encoder uses an optimizer instead of a loss",
+      "The batch dimension is always one"
+    ],
+    "correctAnswer": 0,
+    "explanation": "Under ambiguous targets and simple pixel-wise losses, averaging plausible outputs can minimize expected error but appear blurry.",
+    "hint": "Averages of different sharp possibilities may be visually blurred."
+  },
+  {
+    "id": "DL-X-057",
+    "subjectId": "deep-learning",
+    "topic": "Beyond Syllabus: Distributed Training & Systems",
+    "difficulty": "Expert",
+    "type": "mcq",
+    "question": "In data parallel training, what is replicated across workers?",
+    "options": [
+      "The model parameters, while each worker processes a different mini-batch shard",
+      "A different class vocabulary for each worker",
+      "Only the validation labels",
+      "The same sample with no gradient synchronization"
+    ],
+    "correctAnswer": 0,
+    "explanation": "Data parallel workers maintain model replicas and process different data; gradients or parameter updates are synchronized.",
+    "hint": "Each worker has a replica of the same model."
+  },
+  {
+    "id": "DL-X-058",
+    "subjectId": "deep-learning",
+    "topic": "Beyond Syllabus: Distributed Training & Systems",
+    "difficulty": "Expert",
+    "type": "mcq",
+    "question": "What does an all-reduce operation commonly accomplish in synchronous data-parallel training?",
+    "options": [
+      "Aggregate tensors such as gradients across workers and make the result available to each worker",
+      "Sort the training dataset alphabetically",
+      "Transfer all model layers to the CPU permanently",
+      "Compute a confusion matrix from validation data"
+    ],
+    "correctAnswer": 0,
+    "explanation": "All-reduce combines values across ranks, often by summing or averaging gradients so replicas can apply consistent updates.",
+    "hint": "It is a collective communication operation."
+  },
+  {
+    "id": "DL-X-059",
+    "subjectId": "deep-learning",
+    "topic": "Beyond Syllabus: Distributed Training & Systems",
+    "difficulty": "Expert",
+    "type": "mcq",
+    "question": "What is tensor parallelism designed to split across devices?",
+    "options": [
+      "Large tensor operations or model layers such as matrix multiplications",
+      "The dataset labels into train and test only",
+      "The model’s evaluation metric names",
+      "The random seed configuration"
+    ],
+    "correctAnswer": 0,
+    "explanation": "Tensor parallelism partitions large model computations or tensors across devices, allowing layers too large for one device to be distributed.",
+    "hint": "The computation within a layer is split, not just the data examples."
+  },
+  {
+    "id": "DL-X-060",
+    "subjectId": "deep-learning",
+    "topic": "Beyond Syllabus: Distributed Training & Systems",
+    "difficulty": "Expert",
+    "type": "mcq",
+    "question": "What is pipeline parallelism in deep neural network training?",
+    "options": [
+      "Partition model layers into stages placed on different devices and stream micro-batches through them",
+      "Partition each label into binary digits",
+      "Apply one optimizer per feature without communicating",
+      "Run validation before every forward operation"
+    ],
+    "correctAnswer": 0,
+    "explanation": "Pipeline parallelism assigns sequential model stages to devices and overlaps computation on different micro-batches to improve utilization.",
+    "hint": "The model is divided by layer stages."
+  },
+  {
+    "id": "DL-X-061",
+    "subjectId": "deep-learning",
+    "topic": "Beyond Syllabus: Distributed Training & Systems",
+    "difficulty": "Expert",
+    "type": "mcq",
+    "question": "Why can pipeline parallelism suffer from pipeline bubbles?",
+    "options": [
+      "Some stages remain idle while micro-batches fill or drain the pipeline",
+      "The model has too many output classes",
+      "The data is stored in a compressed format",
+      "All devices run exactly the same stage simultaneously"
+    ],
+    "correctAnswer": 0,
+    "explanation": "Pipeline bubbles are idle periods caused by pipeline warm-up, drain or insufficient micro-batch scheduling.",
+    "hint": "Look for periods when a stage has no micro-batch to process."
+  },
+  {
+    "id": "DL-X-062",
+    "subjectId": "deep-learning",
+    "topic": "Beyond Syllabus: Distributed Training & Systems",
+    "difficulty": "Expert",
+    "type": "mcq",
+    "question": "What does activation checkpointing trade to reduce memory usage during training?",
+    "options": [
+      "Recompute selected forward activations during backpropagation instead of storing all of them",
+      "Store all intermediate activations twice",
+      "Remove the backward pass",
+      "Quantize target labels to one bit"
+    ],
+    "correctAnswer": 0,
+    "explanation": "Checkpointing saves memory by discarding some activations and recomputing them when required for gradients, at additional compute cost.",
+    "hint": "The saved memory is exchanged for extra forward computation."
+  },
+  {
+    "id": "DL-X-063",
+    "subjectId": "deep-learning",
+    "topic": "Beyond Syllabus: Distributed Training & Systems",
+    "difficulty": "Expert",
+    "type": "mcq",
+    "question": "What is gradient accumulation useful for when a desired effective batch is too large for available accelerator memory?",
+    "options": [
+      "Compute gradients over several smaller micro-batches before applying one optimizer update",
+      "Update weights after every token and then average final weights",
+      "Replace the optimizer with a loss function",
+      "Make BatchNorm use the full dataset automatically"
+    ],
+    "correctAnswer": 0,
+    "explanation": "Accumulating properly scaled gradients across micro-batches approximates an update using a larger effective batch.",
+    "hint": "Several forward/backward passes contribute to one parameter update."
+  },
+  {
+    "id": "DL-X-064",
+    "subjectId": "deep-learning",
+    "topic": "Beyond Syllabus: Distributed Training & Systems",
+    "difficulty": "Expert",
+    "type": "mcq",
+    "question": "Why must gradient scaling be undone before an optimizer update in mixed-precision training?",
+    "options": [
+      "Otherwise the optimizer would apply updates using artificially magnified gradients",
+      "It converts all FP16 weights to class labels",
+      "It guarantees exact arithmetic",
+      "It removes the need for gradient clipping"
+    ],
+    "correctAnswer": 0,
+    "explanation": "Loss scaling multiplies gradients to avoid underflow; unscaling restores the true gradient magnitude before checking or updating parameters.",
+    "hint": "The scale is a numerical aid, not part of the intended gradient."
+  },
+  {
+    "id": "DL-X-065",
+    "subjectId": "deep-learning",
+    "topic": "Beyond Syllabus: Distributed Training & Systems",
+    "difficulty": "Expert",
+    "type": "mcq",
+    "question": "A distributed data-parallel run becomes slower after adding many GPUs despite each GPU having a smaller data shard. What is a likely bottleneck?",
+    "options": [
+      "Communication and synchronization overhead relative to useful computation",
+      "The model’s class count becoming zero",
+      "The activation function changing type",
+      "The test set being too small"
+    ],
+    "correctAnswer": 0,
+    "explanation": "Scaling can become communication-bound when gradient synchronization, data loading or launch overhead outweighs parallel compute gains.",
+    "hint": "More workers introduce coordination cost."
+  },
+  {
+    "id": "DL-X-066",
+    "subjectId": "deep-learning",
+    "topic": "Beyond Syllabus: Distributed Training & Systems",
+    "difficulty": "Expert",
+    "type": "mcq",
+    "question": "What is a purpose of sharded optimizer states in large-model training systems?",
+    "options": [
+      "Distribute optimizer states across devices to reduce per-device memory requirements",
+      "Duplicate every optimizer tensor on every device",
+      "Convert optimizer states into input labels",
+      "Make the model independent of training data"
+    ],
+    "correctAnswer": 0,
+    "explanation": "Optimizer-state sharding partitions states such as momentum and variance estimates across workers, reducing memory per device.",
+    "hint": "Large optimizers store additional tensors beyond model weights."
+  },
+  {
+    "id": "DL-X-067",
+    "subjectId": "deep-learning",
+    "topic": "Beyond Syllabus: Distributed Training & Systems",
+    "difficulty": "Expert",
+    "type": "mcq",
+    "question": "Why can non-deterministic floating-point reduction order create small run-to-run differences in distributed training?",
+    "options": [
+      "Floating-point addition is not perfectly associative, so different summation orders can round differently",
+      "All floating-point additions are exact",
+      "Data parallelism removes all randomness",
+      "The model architecture changes after each reduction"
+    ],
+    "correctAnswer": 0,
+    "explanation": "Floating-point summation can yield slightly different rounded results depending on operation order, and these differences can compound during optimization.",
+    "hint": "Compare (a+b)+c with a+(b+c) under finite precision."
+  },
+  {
+    "id": "DL-X-068",
+    "subjectId": "deep-learning",
+    "topic": "Beyond Syllabus: Distributed Training & Systems",
+    "difficulty": "Expert",
+    "type": "mcq",
+    "question": "A large embedding table is distributed by vocabulary rows across devices. Which parallelism strategy is most directly represented?",
+    "options": [
+      "Parameter or table sharding",
+      "Pipeline stage interleaving only",
+      "Image data augmentation",
+      "Gradient clipping by value"
+    ],
+    "correctAnswer": 0,
+    "explanation": "Sharding divides a large parameter table across devices so each stores only a partition; lookups and updates require coordination.",
+    "hint": "The parameters themselves are distributed by rows."
+  },
+  {
+    "id": "DL-X-069",
+    "subjectId": "deep-learning",
+    "topic": "Beyond Syllabus: Robustness, Calibration & Trustworthy Models",
+    "difficulty": "Expert",
+    "type": "mcq",
+    "question": "A classifier has 95% accuracy but predicts probabilities near 0.99 for many incorrect examples. Which property is poor?",
+    "options": [
+      "Calibration",
+      "Recall by definition",
+      "Training throughput",
+      "Embedding dimension"
+    ],
+    "correctAnswer": 0,
+    "explanation": "Calibration concerns whether predicted probabilities correspond to empirical frequencies; high confidence on errors indicates overconfidence.",
+    "hint": "Compare stated confidence with observed correctness frequency."
+  },
+  {
+    "id": "DL-X-070",
+    "subjectId": "deep-learning",
+    "topic": "Beyond Syllabus: Robustness, Calibration & Trustworthy Models",
+    "difficulty": "Expert",
+    "type": "mcq",
+    "question": "What does temperature scaling typically change when calibrating a classifier?",
+    "options": [
+      "The sharpness of logits after dividing them by a learned scalar temperature",
+      "The convolution kernel size",
+      "The model’s training labels",
+      "The number of output classes"
+    ],
+    "correctAnswer": 0,
+    "explanation": "Temperature scaling divides logits by a scalar before softmax, adjusting confidence without changing the argmax class for positive temperature.",
+    "hint": "It rescales logits rather than retraining feature representations."
+  },
+  {
+    "id": "DL-X-071",
+    "subjectId": "deep-learning",
+    "topic": "Beyond Syllabus: Robustness, Calibration & Trustworthy Models",
+    "difficulty": "Expert",
+    "type": "mcq",
+    "question": "Expected Calibration Error (ECE) is commonly estimated by:",
+    "options": [
+      "Comparing average confidence and empirical accuracy within confidence bins",
+      "Subtracting training loss from test loss",
+      "Counting parameters in each hidden layer",
+      "Computing the Frobenius norm of activations"
+    ],
+    "correctAnswer": 0,
+    "explanation": "ECE aggregates the absolute gap between average confidence and accuracy across probability bins, weighted by bin size.",
+    "hint": "Group predictions by confidence and compare confidence with correctness."
+  },
+  {
+    "id": "DL-X-072",
+    "subjectId": "deep-learning",
+    "topic": "Beyond Syllabus: Robustness, Calibration & Trustworthy Models",
+    "difficulty": "Expert",
+    "type": "mcq",
+    "question": "What is an out-of-distribution (OOD) input?",
+    "options": [
+      "An input whose generating distribution differs from the data distribution represented in training",
+      "A training example with a correct label",
+      "A batch with exactly the same examples in a new order",
+      "Any example that has a high-confidence prediction"
+    ],
+    "correctAnswer": 0,
+    "explanation": "OOD inputs come from a distribution not adequately represented by the training data; high confidence can still occur on such inputs.",
+    "hint": "Think about a shift in the source distribution, not prediction confidence."
+  },
+  {
+    "id": "DL-X-073",
+    "subjectId": "deep-learning",
+    "topic": "Beyond Syllabus: Robustness, Calibration & Trustworthy Models",
+    "difficulty": "Expert",
+    "type": "mcq",
+    "question": "Why does a high softmax maximum not reliably prove that an input belongs to a known class?",
+    "options": [
+      "Softmax normalizes scores across known classes even for inputs far outside the training distribution",
+      "Softmax always returns a calibrated probability",
+      "Softmax checks whether a sample is in the training set",
+      "Softmax detects causal features automatically"
+    ],
+    "correctAnswer": 0,
+    "explanation": "Softmax always produces a normalized distribution over supplied classes, but that normalization does not establish that the input is in-distribution or correctly classified.",
+    "hint": "A forced choice among known classes is not open-set detection."
+  },
+  {
+    "id": "DL-X-074",
+    "subjectId": "deep-learning",
+    "topic": "Beyond Syllabus: Robustness, Calibration & Trustworthy Models",
+    "difficulty": "Expert",
+    "type": "mcq",
+    "question": "What is Monte Carlo Dropout used for at inference in uncertainty estimation?",
+    "options": [
+      "Run multiple stochastic dropout forward passes and examine prediction variation",
+      "Run dropout exactly once and treat its result as a certainty",
+      "Replace the model with a nearest-neighbor index",
+      "Delete the dropout layers before evaluating"
+    ],
+    "correctAnswer": 0,
+    "explanation": "Repeated stochastic passes can approximate a predictive distribution and provide an estimate of model uncertainty under assumptions.",
+    "hint": "Repeated predictions reveal sensitivity to stochastic subnetworks."
+  },
+  {
+    "id": "DL-X-075",
+    "subjectId": "deep-learning",
+    "topic": "Beyond Syllabus: Robustness, Calibration & Trustworthy Models",
+    "difficulty": "Expert",
+    "type": "mcq",
+    "question": "An ensemble of independently trained neural networks produces diverse predictions. What uncertainty can their disagreement help estimate?",
+    "options": [
+      "Epistemic uncertainty related to model uncertainty",
+      "The exact irreducible measurement noise only",
+      "The optimizer’s learning rate",
+      "The number of true classes in the universe"
+    ],
+    "correctAnswer": 0,
+    "explanation": "Disagreement among models trained on the same task can indicate epistemic uncertainty due to limited knowledge or data coverage.",
+    "hint": "Model disagreement is different from irreducible randomness in observations."
+  },
+  {
+    "id": "DL-X-076",
+    "subjectId": "deep-learning",
+    "topic": "Beyond Syllabus: Robustness, Calibration & Trustworthy Models",
+    "difficulty": "Expert",
+    "type": "mcq",
+    "question": "What is a common goal of adversarial training?",
+    "options": [
+      "Improve robustness by training on deliberately perturbed inputs within a specified threat model",
+      "Make the model memorize random noise",
+      "Increase the number of output neurons",
+      "Remove all normalization layers"
+    ],
+    "correctAnswer": 0,
+    "explanation": "Adversarial training includes adversarially generated examples in the training objective to improve resistance to perturbations under the chosen threat model.",
+    "hint": "The model trains on challenging perturbed examples."
+  },
+  {
+    "id": "DL-X-077",
+    "subjectId": "deep-learning",
+    "topic": "Beyond Syllabus: Robustness, Calibration & Trustworthy Models",
+    "difficulty": "Expert",
+    "type": "mcq",
+    "question": "Why should an adversarial robustness claim specify a threat model?",
+    "options": [
+      "Robustness depends on allowed perturbations, norm bounds, attacker knowledge and attack procedure",
+      "Every model is robust to all possible changes if accuracy is high",
+      "Threat models determine the programming language",
+      "A threat model is the same as a train/test split"
+    ],
+    "correctAnswer": 0,
+    "explanation": "Robustness is conditional on the perturbation set and attacker capabilities; without them the claim is not meaningful.",
+    "hint": "State what an attacker is allowed to change and know."
+  },
+  {
+    "id": "DL-X-078",
+    "subjectId": "deep-learning",
+    "topic": "Beyond Syllabus: Robustness, Calibration & Trustworthy Models",
+    "difficulty": "Expert",
+    "type": "mcq",
+    "question": "Differentially private SGD commonly clips per-example gradients before adding what?",
+    "options": [
+      "Calibrated random noise",
+      "A random class label",
+      "An additional convolution layer",
+      "A vector database index"
+    ],
+    "correctAnswer": 0,
+    "explanation": "DP-SGD clips individual gradients to bound sensitivity and adds calibrated noise to the aggregated update to provide a privacy guarantee.",
+    "hint": "Bound one example’s influence, then perturb the aggregate."
+  },
+  {
+    "id": "DL-X-079",
+    "subjectId": "deep-learning",
+    "topic": "Beyond Syllabus: Robustness, Calibration & Trustworthy Models",
+    "difficulty": "Expert",
+    "type": "mcq",
+    "question": "What is a membership-inference attack trying to determine?",
+    "options": [
+      "Whether a particular record was used to train a model",
+      "Which optimizer was selected for the next run",
+      "The number of filters in a CNN",
+      "Whether a vector database uses cosine distance"
+    ],
+    "correctAnswer": 0,
+    "explanation": "Membership inference uses model outputs or other signals to infer whether a queried sample was part of the training data.",
+    "hint": "The attack concerns training-set membership, not class prediction."
+  },
+  {
+    "id": "DL-X-080",
+    "subjectId": "deep-learning",
+    "topic": "Beyond Syllabus: Robustness, Calibration & Trustworthy Models",
+    "difficulty": "Expert",
+    "type": "mcq",
+    "question": "A model’s SHAP plot identifies correlated features as important. Why should this not be interpreted as a causal statement?",
+    "options": [
+      "Attribution explains model-output associations under assumptions, not the effect of intervening on a real-world variable",
+      "SHAP values are always random",
+      "Correlated features cannot appear in a neural network",
+      "Causal effects are identical to feature gradients"
+    ],
+    "correctAnswer": 0,
+    "explanation": "Feature attribution explains how a model output is allocated among inputs under a chosen reference and dependence model; causality requires additional assumptions and design.",
+    "hint": "A model explanation is not an intervention study."
+  },
+  {
+    "id": "DL-X-081",
+    "subjectId": "deep-learning",
+    "topic": "Beyond Syllabus: Robustness, Calibration & Trustworthy Models",
+    "difficulty": "Expert",
+    "type": "mcq",
+    "question": "What is selective prediction in a classifier?",
+    "options": [
+      "The model can abstain on uncertain inputs and answer only when a confidence or risk criterion is met",
+      "The model always predicts the most frequent class",
+      "The training set is selectively shuffled",
+      "The model changes labels during inference"
+    ],
+    "correctAnswer": 0,
+    "explanation": "Selective prediction introduces a reject option so the model trades coverage for lower error among accepted predictions.",
+    "hint": "The system is allowed to say it is not confident enough to answer."
+  },
+  {
+    "id": "DL-X-082",
+    "subjectId": "deep-learning",
+    "topic": "Beyond Syllabus: Robustness, Calibration & Trustworthy Models",
+    "difficulty": "Expert",
+    "type": "mcq",
+    "question": "What does a conformal prediction set provide under its exchangeability assumptions?",
+    "options": [
+      "A set of candidate labels with a target marginal coverage guarantee",
+      "A causal graph for the input features",
+      "A guarantee of perfect accuracy for every sample",
+      "A replacement for training data"
+    ],
+    "correctAnswer": 0,
+    "explanation": "Conformal prediction constructs sets or intervals with finite-sample marginal coverage under exchangeability and the chosen calibration procedure.",
+    "hint": "It provides coverage guarantees, not necessarily a single correct answer."
+  },
+  {
+    "id": "DL-X-083",
+    "subjectId": "deep-learning",
+    "topic": "Beyond Syllabus: Advanced Retrieval & Graph Learning",
+    "difficulty": "Expert",
+    "type": "mcq",
+    "question": "Why can hybrid retrieval combining BM25 and dense-vector search outperform either alone?",
+    "options": [
+      "Sparse lexical matching and dense semantic similarity capture complementary relevance signals",
+      "BM25 and dense search always return identical rankings",
+      "Hybrid retrieval removes the need for document indexing",
+      "It forces all queries to contain exact document phrases"
+    ],
+    "correctAnswer": 0,
+    "explanation": "BM25 can capture exact terms and rare tokens, while dense retrieval captures semantic similarity; fusion can leverage both.",
+    "hint": "One method focuses on lexical overlap, the other on embedding proximity."
+  },
+  {
+    "id": "DL-X-084",
+    "subjectId": "deep-learning",
+    "topic": "Beyond Syllabus: Advanced Retrieval & Graph Learning",
+    "difficulty": "Expert",
+    "type": "mcq",
+    "question": "What is the purpose of a cross-encoder reranker in a retrieval pipeline?",
+    "options": [
+      "Jointly score each query-document pair to reorder a smaller retrieved candidate set",
+      "Create the original document embeddings without reading text",
+      "Replace the language model with a database index",
+      "Perform vector quantization of the query"
+    ],
+    "correctAnswer": 0,
+    "explanation": "A cross-encoder processes query and candidate passage together and can provide more precise relevance scores, usually at higher per-candidate cost than bi-encoder retrieval.",
+    "hint": "It jointly attends to the query and one candidate passage."
+  },
+  {
+    "id": "DL-X-085",
+    "subjectId": "deep-learning",
+    "topic": "Beyond Syllabus: Advanced Retrieval & Graph Learning",
+    "difficulty": "Expert",
+    "type": "mcq",
+    "question": "What is Recall@k in information retrieval?",
+    "options": [
+      "The fraction of relevant items found among the top k retrieved items relative to all relevant items",
+      "The fraction of top k documents that contain no repeated tokens",
+      "The mean cosine similarity of all documents",
+      "The accuracy of the language model’s next-token prediction"
+    ],
+    "correctAnswer": 0,
+    "explanation": "Recall@k measures the proportion of all relevant documents retrieved within the top k results.",
+    "hint": "The denominator is the total number of relevant items."
+  },
+  {
+    "id": "DL-X-086",
+    "subjectId": "deep-learning",
+    "topic": "Beyond Syllabus: Advanced Retrieval & Graph Learning",
+    "difficulty": "Expert",
+    "type": "mcq",
+    "question": "What does Mean Reciprocal Rank (MRR) emphasize?",
+    "options": [
+      "The rank position of the first relevant result for each query",
+      "The number of unique documents in the corpus",
+      "The average length of a generated answer",
+      "The training loss of an embedding model"
+    ],
+    "correctAnswer": 0,
+    "explanation": "MRR averages the reciprocal rank of the first relevant result, rewarding systems that place a relevant item near the top.",
+    "hint": "A first relevant result at rank one contributes more than one at rank five."
+  },
+  {
+    "id": "DL-X-087",
+    "subjectId": "deep-learning",
+    "topic": "Beyond Syllabus: Advanced Retrieval & Graph Learning",
+    "difficulty": "Expert",
+    "type": "mcq",
+    "question": "In approximate nearest-neighbor retrieval, what is the central trade-off?",
+    "options": [
+      "Search speed and memory versus exact nearest-neighbor recall",
+      "Number of classes versus output activation",
+      "Training epochs versus image dimensions",
+      "Batch size versus label encoding only"
+    ],
+    "correctAnswer": 0,
+    "explanation": "ANN indexes use structures or quantization to accelerate search, generally trading some exactness or memory for latency and throughput.",
+    "hint": "Approximation makes search faster but may miss exact neighbors."
+  },
+  {
+    "id": "DL-X-088",
+    "subjectId": "deep-learning",
+    "topic": "Beyond Syllabus: Advanced Retrieval & Graph Learning",
+    "difficulty": "Expert",
+    "type": "mcq",
+    "question": "What is a graph neural network’s message-passing step designed to do?",
+    "options": [
+      "Aggregate information from neighboring nodes to update each node representation",
+      "Sort all nodes by their original file names",
+      "Replace adjacency relations with random labels",
+      "Apply the same output class to every node"
+    ],
+    "correctAnswer": 0,
+    "explanation": "Message passing updates node states using aggregated messages from graph neighbors and often the node’s own previous state.",
+    "hint": "A node representation incorporates its neighborhood."
+  },
+  {
+    "id": "DL-X-089",
+    "subjectId": "deep-learning",
+    "topic": "Beyond Syllabus: Advanced Retrieval & Graph Learning",
+    "difficulty": "Expert",
+    "type": "mcq",
+    "question": "A graph neural network over-smooths after many layers. What is a common symptom?",
+    "options": [
+      "Node embeddings become increasingly similar, reducing class separability",
+      "Every node receives a unique random label",
+      "The adjacency matrix becomes a softmax output",
+      "The model stops using any graph edges"
+    ],
+    "correctAnswer": 0,
+    "explanation": "Repeated neighborhood aggregation can make node representations converge toward similar values, harming discrimination across nodes.",
+    "hint": "Look at how repeated averaging affects node features."
+  },
+  {
+    "id": "DL-X-090",
+    "subjectId": "deep-learning",
+    "topic": "Beyond Syllabus: Advanced Retrieval & Graph Learning",
+    "difficulty": "Expert",
+    "type": "mcq",
+    "question": "Why can retrieval over a knowledge graph complement vector search in enterprise RAG?",
+    "options": [
+      "Graph relations support structured multi-hop connections that may not be expressed in a single text chunk",
+      "Graph search always replaces embeddings",
+      "A graph database stores no entity relationships",
+      "Vector search cannot retrieve any text"
+    ],
+    "correctAnswer": 0,
+    "explanation": "Graph retrieval can traverse explicit entities and relations, supporting structured questions that require linking multiple facts.",
+    "hint": "Some questions require following relationships, not just finding similar passages."
+  },
+  {
+    "id": "DL-X-091",
+    "subjectId": "deep-learning",
+    "topic": "Beyond Syllabus: Advanced Retrieval & Graph Learning",
+    "difficulty": "Expert",
+    "type": "mcq",
+    "question": "A RAG retriever returns many near-identical chunks in its top results, leaving little room for complementary evidence. Which reranking strategy can improve relevance while encouraging diversity?",
+    "options": [
+      "Maximal Marginal Relevance (MMR)",
+      "Sort all results by document ID",
+      "Increase embedding dimension without changing the index",
+      "Remove query-document relevance scores"
+    ],
+    "correctAnswer": 0,
+    "explanation": "MMR balances relevance to the query with novelty relative to already selected passages, helping reduce redundant results while retaining useful evidence.",
+    "hint": "Look for a reranking method that balances similarity and diversity."
+  },
+  {
+    "id": "DL-X-092",
+    "subjectId": "deep-learning",
+    "topic": "Beyond Syllabus: Advanced Optimization & Continual Learning",
+    "difficulty": "Expert",
+    "type": "mcq",
+    "question": "What distinguishes AdamW from the common coupled L2-regularization implementation inside Adam?",
+    "options": [
+      "AdamW applies weight decay separately from the adaptive gradient update",
+      "AdamW removes first-moment estimates",
+      "AdamW is a loss function rather than an optimizer",
+      "AdamW sets every bias to zero after training"
+    ],
+    "correctAnswer": 0,
+    "explanation": "AdamW decouples weight decay from the adaptive gradient update, avoiding the same interaction as adding an L2 penalty to the loss under adaptive preconditioning.",
+    "hint": "The decay term is not simply fed through Adam’s adaptive gradient scaling."
+  },
+  {
+    "id": "DL-X-093",
+    "subjectId": "deep-learning",
+    "topic": "Beyond Syllabus: Advanced Optimization & Continual Learning",
+    "difficulty": "Expert",
+    "type": "mcq",
+    "question": "What is catastrophic forgetting in continual learning?",
+    "options": [
+      "A model loses performance on previously learned tasks while adapting to new tasks",
+      "A model forgets the validation set during one epoch",
+      "A model automatically removes duplicate images",
+      "A model’s optimizer state is always too large"
+    ],
+    "correctAnswer": 0,
+    "explanation": "Sequential adaptation can overwrite parameters important to prior tasks, degrading previously acquired capabilities.",
+    "hint": "Performance on earlier tasks falls after learning a new task."
+  },
+  {
+    "id": "DL-X-094",
+    "subjectId": "deep-learning",
+    "topic": "Beyond Syllabus: Advanced Optimization & Continual Learning",
+    "difficulty": "Expert",
+    "type": "mcq",
+    "question": "Elastic Weight Consolidation (EWC) is designed to reduce catastrophic forgetting by:",
+    "options": [
+      "Penalizing changes to parameters estimated to be important for previously learned tasks",
+      "Reinitializing all model parameters at every task",
+      "Removing every old training example from memory",
+      "Applying max pooling to model gradients"
+    ],
+    "correctAnswer": 0,
+    "explanation": "EWC uses an importance estimate, often based on a Fisher information approximation, to constrain changes to parameters important for earlier tasks.",
+    "hint": "Important parameters receive stronger resistance to movement."
+  },
+  {
+    "id": "DL-X-095",
+    "subjectId": "deep-learning",
+    "topic": "Beyond Syllabus: Advanced Optimization & Continual Learning",
+    "difficulty": "Expert",
+    "type": "mcq",
+    "question": "When is focal loss especially relevant?",
+    "options": [
+      "Dense or imbalanced classification where easy negatives can dominate the loss",
+      "Regression with no labels",
+      "Model compression after training",
+      "Sequence padding in RNN inputs"
+    ],
+    "correctAnswer": 0,
+    "explanation": "Focal loss down-weights well-classified examples, focusing training on hard examples; it is often used in class-imbalanced dense detection.",
+    "hint": "It reduces the contribution from already easy examples."
+  },
+  {
+    "id": "DL-X-096",
+    "subjectId": "deep-learning",
+    "topic": "Beyond Syllabus: Advanced Optimization & Continual Learning",
+    "difficulty": "Expert",
+    "type": "mcq",
+    "question": "What is the main effect of initializing weights identically for all neurons in the same layer?",
+    "options": [
+      "It creates symmetry so neurons can learn identical representations and fail to diversify",
+      "It guarantees optimal convergence",
+      "It removes the need for backpropagation",
+      "It makes the network equivalent to a random forest"
+    ],
+    "correctAnswer": 0,
+    "explanation": "Identical initialization gives units identical gradients and updates in symmetric conditions, preventing them from learning distinct features.",
+    "hint": "Different neurons need different initial weights to break symmetry."
+  },
+  {
+    "id": "DL-X-097",
+    "subjectId": "deep-learning",
+    "topic": "Beyond Syllabus: Advanced Optimization & Continual Learning",
+    "difficulty": "Expert",
+    "type": "mcq",
+    "question": "Why can orthogonal initialization be useful for recurrent weight matrices?",
+    "options": [
+      "It can help preserve vector norms through repeated recurrent transformations",
+      "It guarantees that the recurrent state becomes a one-hot vector",
+      "It removes the need for a hidden state",
+      "It makes the recurrent matrix contain only positive values"
+    ],
+    "correctAnswer": 0,
+    "explanation": "An orthogonal matrix preserves Euclidean norms under multiplication in the ideal linear case. This can help stabilize signal propagation through recurrent transformations, although nonlinearities and training dynamics still matter.",
+    "hint": "Consider the norm of a vector after multiplication by an orthogonal matrix."
+  },
+  {
+    "id": "DL-X-098",
+    "subjectId": "deep-learning",
+    "topic": "Beyond Syllabus: Advanced Optimization & Continual Learning",
+    "difficulty": "Expert",
+    "type": "mcq",
+    "question": "What is a saddle point in a high-dimensional loss surface?",
+    "options": [
+      "A stationary point that is a minimum along some directions and a maximum along others",
+      "A point where every direction strictly decreases loss",
+      "A point where every model parameter equals zero",
+      "A global minimum for every possible dataset"
+    ],
+    "correctAnswer": 0,
+    "explanation": "At a saddle point, the gradient can be zero while curvature is positive in some directions and negative in others.",
+    "hint": "A stationary point need not be a local minimum."
+  },
+  {
+    "id": "DL-X-099",
+    "subjectId": "deep-learning",
+    "topic": "Beyond Syllabus: Advanced Optimization & Continual Learning",
+    "difficulty": "Expert",
+    "type": "mcq",
+    "question": "Why can adaptive optimizers still require careful learning-rate tuning?",
+    "options": [
+      "Their global learning-rate scale controls the size of preconditioned updates and can still cause instability",
+      "They compute exact global minima automatically",
+      "They do not use gradients",
+      "They make training independent of batch size and architecture"
+    ],
+    "correctAnswer": 0,
+    "explanation": "Adaptive per-parameter scaling does not remove the global step-size choice; too large a base learning rate can still overshoot or diverge.",
+    "hint": "Adaptive scaling does not make the learning rate irrelevant."
+  },
+  {
+    "id": "DL-X-100",
+    "subjectId": "deep-learning",
+    "topic": "Beyond Syllabus: Advanced Optimization & Continual Learning",
+    "difficulty": "Expert",
+    "type": "mcq",
+    "question": "A model is fine-tuned on a new domain and loses general-purpose capabilities. Which evaluation design best detects this?",
+    "options": [
+      "Evaluate both the new target task and a retained suite of prior-domain tasks",
+      "Evaluate only training loss on the new domain",
+      "Measure only model file size",
+      "Compare the number of new labels with the old vocabulary"
+    ],
+    "correctAnswer": 0,
+    "explanation": "A multi-task regression suite reveals whether target-task gains came at the cost of regressions on previously supported tasks.",
+    "hint": "Continual learning must measure old and new capabilities."
+  }
+]

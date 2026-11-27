@@ -1,0 +1,39 @@
+{
+  "similarity": {
+    "stemThreshold": 0.91,
+    "optionThreshold": 0.9
+  },
+  "patterns": {
+    "warningCount": 15
+  },
+  "difficultyTargets": {
+    "default": { "Basic": 20, "Medium": 40, "Hard": 30, "Expert": 10 },
+    "deep-learning": { "Basic": 13.3333, "Medium": 33.3333, "Hard": 26.6667, "Expert": 26.6667 },
+    "minSampleSize": 50,
+    "tolerancePercentagePoints": 1.2
+  },
+  "topicCoverage": {
+    "deep-learning": {
+      "minimumQuestionCount": 600,
+      "requiredTopicPrefixes": [
+        "Neural Network",
+        "Activation",
+        "TensorFlow",
+        "Regularization",
+        "Vanishing/Exploding",
+        "Normalization",
+        "Optimization",
+        "Sequential",
+        "Convolutional",
+        "Inception",
+        "Explainable AI",
+        "Generative Adversarial",
+        "Deep Learning Model Tuning",
+        "Autoencoders",
+        "RAG",
+        "Whale Identification",
+        "Beyond Syllabus:"
+      ]
+    }
+  }
+}

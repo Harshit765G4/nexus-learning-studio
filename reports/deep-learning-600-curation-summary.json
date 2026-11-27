@@ -1,0 +1,70 @@
+{
+  "subjectId": "deep-learning",
+  "targetTotal": 600,
+  "sections": {
+    "coreSyllabusConcepts": {
+      "count": 300,
+      "types": {
+        "mcq": 300
+      },
+      "difficulty": {
+        "Basic": 60,
+        "Medium": 120,
+        "Hard": 90,
+        "Expert": 30
+      }
+    },
+    "practicalSyllabus": {
+      "count": 200,
+      "types": {
+        "code": 114,
+        "mcq": 86
+      },
+      "difficulty": {
+        "Medium": 80,
+        "Hard": 70,
+        "Expert": 30,
+        "Basic": 20
+      },
+      "pythonAstPassed": 114,
+      "pythonAstFailed": 0
+    },
+    "beyondSyllabusExpert": {
+      "count": 100,
+      "types": {
+        "mcq": 100
+      },
+      "difficulty": {
+        "Expert": 100
+      }
+    }
+  },
+  "integratedProject": {
+    "subjectCount": 5,
+    "questionCount": 640,
+    "existingNonDeepLearningQuestionCount": 40,
+    "preservedQuestionIds": [
+      "DL-001"
+    ]
+  },
+  "idRanges": {
+    "core": "DL-001 and DL-C-002..DL-C-300",
+    "practical": "DL-P-001..DL-P-200",
+    "beyondSyllabus": "DL-X-001..DL-X-100"
+  },
+  "structuralChecks": {
+    "uniqueIds": true,
+    "fourOptionsEach": true,
+    "validAnswerIndexes": true,
+    "allExplanationsPresent": true,
+    "allHintsPresent": true,
+    "allQuestionsMcqAssessment": true
+  },
+  "coverageTotals": {
+    "core": 300,
+    "practical": 200,
+    "syllabus": 500,
+    "beyondSyllabus": 100
+  },
+  "limitation": "Python AST confirms syntax parsing only; it does not execute framework code or prove semantic uniqueness/factual correctness."
+}
