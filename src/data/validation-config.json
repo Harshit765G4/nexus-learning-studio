@@ -1,0 +1,101 @@
+{
+  "similarity": {
+    "stemThreshold": 0.91,
+    "optionThreshold": 0.90
+  },
+  "patterns": {
+    "warningCount": 15
+  },
+  "subjectOverrides": {
+    "deep-learning": {
+      "similarity": {
+        "stemThreshold": 0.91,
+        "optionThreshold": 0.90
+      },
+      "patterns": {
+        "warningCount": 15
+      },
+      "difficultyTolerance": 1.2
+    },
+    "nlp-computer-vision": {
+      "similarity": {
+        "stemThreshold": 0.95,
+        "optionThreshold": 0.98
+      },
+      "patterns": {
+        "warningCount": 25
+      },
+      "difficultyTolerance": 0.3
+    }
+  },
+  "difficultyTargets": {
+    "default": {
+      "Basic": 20,
+      "Medium": 40,
+      "Hard": 30,
+      "Expert": 10
+    },
+    "deep-learning": {
+      "Basic": 13.3333,
+      "Medium": 33.3333,
+      "Hard": 26.6667,
+      "Expert": 26.6667
+    },
+    "nlp-computer-vision": {
+      "Basic": 13.3333,
+      "Medium": 33.3333,
+      "Hard": 26.6667,
+      "Expert": 26.6667
+    },
+    "minSampleSize": 50,
+    "tolerancePercentagePoints": 1.2
+  },
+  "topicCoverage": {
+    "deep-learning": {
+      "minimumQuestionCount": 600,
+      "requiredTopicPrefixes": [
+        "Neural Network",
+        "Activation",
+        "TensorFlow",
+        "Regularization",
+        "Vanishing/Exploding",
+        "Normalization",
+        "Optimization",
+        "Sequential",
+        "Convolutional",
+        "Inception",
+        "Explainable AI",
+        "Generative Adversarial",
+        "Deep Learning Model Tuning",
+        "Autoencoders",
+        "RAG",
+        "Whale Identification",
+        "Beyond Syllabus:"
+      ]
+    },
+    "nlp-computer-vision": {
+      "minimumQuestionCount": 600,
+      "requiredTopicPrefixes": [
+        "Language, Cognition & Symbolic Systems",
+        "Linguistic Analysis & Computational Linguistics",
+        "Shallow Parsing & NLP Tools",
+        "Deep Parsing, Semantics & Discourse",
+        "Statistical NLP: Probability, Markov Models & Entropy",
+        "Text Categorization, SVM & Centroid Methods",
+        "ML/DL for NLP, Preprocessing & Recurrent Models",
+        "Word Representation: One-Hot, Word2Vec & GloVe",
+        "Seq2Seq, Attention & Transformer Architecture",
+        "BERT, Pretraining & NLP Model Deployment",
+        "Speech Processing, Phonetics, ASR & TTS",
+        "NLP Applications & Language Technologies",
+        "Computer Vision Foundations & the Three Rs",
+        "Image Representation & Basic Image Processing",
+        "Edge Detection, Interest Points & Corners",
+        "Image Classification, Recognition & Bag of Features",
+        "Transfer Learning, ImageNet, AlexNet & ResNet",
+        "Vision Transformers & Patch Representations",
+        "Object Detection: YOLO & R-CNN Family"
+      ]
+    }
+  }
+}

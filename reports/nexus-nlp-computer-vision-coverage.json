@@ -1,0 +1,323 @@
+{
+  "subjectId": "nlp-computer-vision",
+  "subjectName": "Natural Language Processing & Computer Vision",
+  "syllabus": "PGCP-AI August 2026 — Natural Language Processing & Computer Vision",
+  "targets": {
+    "coreSyllabus": 300,
+    "practicalSyllabus": 200,
+    "beyondSyllabusExpert": 100,
+    "total": 600
+  },
+  "sectionDifficultyTargets": {
+    "core": {
+      "Basic": 60,
+      "Medium": 120,
+      "Hard": 90,
+      "Expert": 30
+    },
+    "practical": {
+      "Basic": 20,
+      "Medium": 80,
+      "Hard": 70,
+      "Expert": 30
+    },
+    "expert": {
+      "Basic": 0,
+      "Medium": 0,
+      "Hard": 0,
+      "Expert": 100
+    }
+  },
+  "sectionDifficultyActual": {
+    "core": {
+      "Medium": 120,
+      "Basic": 60,
+      "Hard": 90,
+      "Expert": 30
+    },
+    "practical": {
+      "Basic": 20,
+      "Hard": 70,
+      "Medium": 80,
+      "Expert": 30
+    },
+    "expert": {
+      "Expert": 100
+    }
+  },
+  "sectionTopicCounts": {
+    "core": {
+      "Language, Cognition & Symbolic Systems": 20,
+      "Linguistic Analysis & Computational Linguistics": 20,
+      "Shallow Parsing & NLP Tools": 21,
+      "Deep Parsing, Semantics & Discourse": 20,
+      "Statistical NLP: Probability, Markov Models & Entropy": 20,
+      "Text Categorization, SVM & Centroid Methods": 14,
+      "ML/DL for NLP, Preprocessing & Recurrent Models": 14,
+      "Word Representation: One-Hot, Word2Vec & GloVe": 15,
+      "Seq2Seq, Attention & Transformer Architecture": 15,
+      "BERT, Pretraining & NLP Model Deployment": 11,
+      "Speech Processing, Phonetics, ASR & TTS": 27,
+      "NLP Applications & Language Technologies": 11,
+      "Computer Vision Foundations & the Three Rs": 10,
+      "Image Representation & Basic Image Processing": 16,
+      "Edge Detection, Interest Points & Corners": 11,
+      "Image Classification, Recognition & Bag of Features": 10,
+      "Transfer Learning, ImageNet, AlexNet & ResNet": 16,
+      "Vision Transformers & Patch Representations": 10,
+      "Object Detection: YOLO & R-CNN Family": 19
+    },
+    "practical": {
+      "Practical NLP: Tokenization, Morphology & POS Tagging": 39,
+      "Practical NLP: NER, Chunking, Parsing & Extraction": 17,
+      "Practical NLP: Statistical Models & Text Classification": 15,
+      "Practical NLP: LSTM, GRU, LLM & Text Applications": 14,
+      "Practical NLP: Word Embeddings & Sequence Models": 15,
+      "Practical NLP: BERT, ASR, TTS & Applications": 13,
+      "Practical Computer Vision: OpenCV Image Processing": 15,
+      "Practical Computer Vision: Edge Detection & Local Features": 12,
+      "Practical Computer Vision: Classification, Transfer Learning & Features": 10,
+      "Practical Computer Vision: ViT, ImageNet & Model Evaluation": 6,
+      "Practical Computer Vision: Object Detection & Applications": 12,
+      "Practical NLP: Recurrent Training, LLM Inference & Prompting": 20,
+      "Practical NLP: Translation, Retrieval & Dialogue": 7,
+      "Practical Computer Vision: Image Matching & Geometric Mapping": 2,
+      "Practical Computer Vision: Classification & Bag of Features": 1,
+      "Practical Computer Vision: Transfer Learning & ImageNet": 1,
+      "Practical Computer Vision: Image Reconstruction & Restoration": 1
+    },
+    "expert": {
+      "Beyond Syllabus NLP: Tokenization, Multilinguality & Morphology": 9,
+      "Beyond Syllabus NLP: LLM Inference, Adaptation & Efficient Training": 17,
+      "Beyond Syllabus NLP: Embedding Geometry & Cross-Lingual Representation": 7,
+      "Beyond Syllabus NLP: Advanced Retrieval, RAG & Grounded Generation": 18,
+      "Beyond Syllabus NLP: Advanced Speech & Spoken Language Systems": 15,
+      "Beyond Syllabus CV: Advanced Detection & Localization": 15,
+      "Beyond Syllabus CV: Robustness, Adaptation & Generative Vision": 6,
+      "Beyond Syllabus CV: Self-Supervised & Vision-Language Models": 5,
+      "Beyond Syllabus CV: Segmentation & Pixel-Level Understanding": 3,
+      "Beyond Syllabus CV: 3D Vision, Video & Tracking": 5
+    }
+  },
+  "sessionCoverage": [
+    {
+      "sessions": "1",
+      "area": "Language in Cognitive Science",
+      "coreTopics": [
+        "Language, Cognition & Symbolic Systems"
+      ],
+      "practicalTopics": [],
+      "focus": "Definitions of language; natural versus artificial/formal languages; linguistics as scientific study.",
+      "coreQuestionCount": 20,
+      "practicalQuestionCount": 0
+    },
+    {
+      "sessions": "2",
+      "area": "Language Analysis and Computational Linguistics",
+      "coreTopics": [
+        "Linguistic Analysis & Computational Linguistics"
+      ],
+      "practicalTopics": [],
+      "focus": "Paradigmatic/syntagmatic relations; form, function and meaning; linguistic levels; AI subdisciplines; NLU, NLG and NLI.",
+      "coreQuestionCount": 20,
+      "practicalQuestionCount": 0
+    },
+    {
+      "sessions": "3",
+      "area": "Shallow Parsing and Tools for NLP",
+      "coreTopics": [
+        "Shallow Parsing & NLP Tools"
+      ],
+      "practicalTopics": [
+        "Practical NLP: Tokenization, Morphology & POS Tagging"
+      ],
+      "focus": "Morphology, tokenization, POS, chunking, MWE, NER, stemming, lemmatization, synthesis, WSD and UNL.",
+      "coreQuestionCount": 21,
+      "practicalQuestionCount": 39
+    },
+    {
+      "sessions": "4",
+      "area": "Deep Parsing and Tools for NLP",
+      "coreTopics": [
+        "Deep Parsing, Semantics & Discourse"
+      ],
+      "practicalTopics": [
+        "Practical NLP: NER, Chunking, Parsing & Extraction"
+      ],
+      "focus": "Syntactic/semantic parsing, information extraction, summarization, anaphora, pragmatics, discourse, ontology and semantic web.",
+      "coreQuestionCount": 20,
+      "practicalQuestionCount": 17
+    },
+    {
+      "sessions": "5",
+      "area": "Statistical Approaches",
+      "coreTopics": [
+        "Statistical NLP: Probability, Markov Models & Entropy",
+        "Text Categorization, SVM & Centroid Methods"
+      ],
+      "practicalTopics": [
+        "Practical NLP: Statistical Models & Text Classification"
+      ],
+      "focus": "Probability, discrete-time and Markov models, entropy, statistical parsing, text categorization, clustering, SVM and centroid classification.",
+      "coreQuestionCount": 34,
+      "practicalQuestionCount": 15
+    },
+    {
+      "sessions": "6–7",
+      "area": "NLP with Machine Learning and Deep Learning; ML/DL algorithms and preprocessing",
+      "coreTopics": [
+        "ML/DL for NLP, Preprocessing & Recurrent Models"
+      ],
+      "practicalTopics": [
+        "Practical NLP: LSTM, GRU, LLM & Text Applications",
+        "Practical NLP: Recurrent Training, LLM Inference & Prompting"
+      ],
+      "focus": "ML versus DL, linear algebra, LSTM, data preprocessing, NLTK, spaCy and Python scripts.",
+      "coreQuestionCount": 14,
+      "practicalQuestionCount": 34
+    },
+    {
+      "sessions": "8–9",
+      "area": "Gates, GRU/LSTM, LLMs, word representation and prompt engineering",
+      "coreTopics": [
+        "ML/DL for NLP, Preprocessing & Recurrent Models"
+      ],
+      "practicalTopics": [
+        "Practical NLP: LSTM, GRU, LLM & Text Applications",
+        "Practical NLP: Recurrent Training, LLM Inference & Prompting"
+      ],
+      "focus": "GRU/LSTM gates, LLM limitations/hallucinations, embeddings, sentiment classification and effective prompts.",
+      "coreQuestionCount": 14,
+      "practicalQuestionCount": 34
+    },
+    {
+      "sessions": "10",
+      "area": "Word2Vec, GloVe, Seq2Seq and Transformers",
+      "coreTopics": [
+        "Word Representation: One-Hot, Word2Vec & GloVe",
+        "Seq2Seq, Attention & Transformer Architecture"
+      ],
+      "practicalTopics": [
+        "Practical NLP: Word Embeddings & Sequence Models"
+      ],
+      "focus": "CBOW, Skip-gram, GloVe, one-hot vectors, seq2seq, self-attention, Transformer limitations and Transformer-XL.",
+      "coreQuestionCount": 30,
+      "practicalQuestionCount": 15
+    },
+    {
+      "sessions": "11",
+      "area": "BERT and NLP model deployment",
+      "coreTopics": [
+        "BERT, Pretraining & NLP Model Deployment"
+      ],
+      "practicalTopics": [
+        "Practical NLP: BERT, ASR, TTS & Applications"
+      ],
+      "focus": "BERT architecture, pretraining tasks and Flask deployment.",
+      "coreQuestionCount": 11,
+      "practicalQuestionCount": 13
+    },
+    {
+      "sessions": "12–13",
+      "area": "Speech Processing and NLP Applications",
+      "coreTopics": [
+        "Speech Processing, Phonetics, ASR & TTS",
+        "NLP Applications & Language Technologies"
+      ],
+      "practicalTopics": [
+        "Practical NLP: BERT, ASR, TTS & Applications",
+        "Practical NLP: Translation, Retrieval & Dialogue"
+      ],
+      "focus": "Phonetics, phonology, digital signal processing, ASR/TTS, spell/grammar checking, transliteration, MT, retrieval, dialogue, OCR, handwriting and Indian scripts.",
+      "coreQuestionCount": 38,
+      "practicalQuestionCount": 20
+    },
+    {
+      "sessions": "14–15",
+      "area": "Computer Vision foundations and image processing",
+      "coreTopics": [
+        "Computer Vision Foundations & the Three Rs",
+        "Image Representation & Basic Image Processing"
+      ],
+      "practicalTopics": [
+        "Practical Computer Vision: OpenCV Image Processing"
+      ],
+      "focus": "CV/NLP relationship, Three R’s, low/mid/high-level vision and OpenCV image loading and processing.",
+      "coreQuestionCount": 26,
+      "practicalQuestionCount": 15
+    },
+    {
+      "sessions": "16–17",
+      "area": "Edges, interest points, classification, recognition, Bag of Features and transfer learning",
+      "coreTopics": [
+        "Edge Detection, Interest Points & Corners",
+        "Image Classification, Recognition & Bag of Features",
+        "Transfer Learning, ImageNet, AlexNet & ResNet"
+      ],
+      "practicalTopics": [
+        "Practical Computer Vision: Edge Detection & Local Features",
+        "Practical Computer Vision: Classification, Transfer Learning & Features",
+        "Practical Computer Vision: Image Matching & Geometric Mapping",
+        "Practical Computer Vision: Classification & Bag of Features",
+        "Practical Computer Vision: Transfer Learning & ImageNet"
+      ],
+      "focus": "Edge/corner detection, feature matching, image recognition, visual words and transfer learning.",
+      "coreQuestionCount": 37,
+      "practicalQuestionCount": 26
+    },
+    {
+      "sessions": "18",
+      "area": "AlexNet, ResNet, ImageNet and Vision Transformers",
+      "coreTopics": [
+        "Transfer Learning, ImageNet, AlexNet & ResNet",
+        "Vision Transformers & Patch Representations"
+      ],
+      "practicalTopics": [
+        "Practical Computer Vision: ViT, ImageNet & Model Evaluation"
+      ],
+      "focus": "CNN architectures, residual learning, ImageNet and ViT patch embeddings/self-attention.",
+      "coreQuestionCount": 26,
+      "practicalQuestionCount": 6
+    },
+    {
+      "sessions": "19–20",
+      "area": "Object detection and Computer Vision applications",
+      "coreTopics": [
+        "Object Detection: YOLO & R-CNN Family"
+      ],
+      "practicalTopics": [
+        "Practical Computer Vision: Object Detection & Applications",
+        "Practical Computer Vision: Image Reconstruction & Restoration"
+      ],
+      "focus": "YOLO, R-CNN, Fast/Faster R-CNN, Mask R-CNN, face/object recognition, image mapping and image recreation.",
+      "coreQuestionCount": 19,
+      "practicalQuestionCount": 13
+    }
+  ],
+  "expertCoverage": {
+    "Beyond Syllabus NLP: Tokenization, Multilinguality & Morphology": 9,
+    "Beyond Syllabus NLP: LLM Inference, Adaptation & Efficient Training": 17,
+    "Beyond Syllabus NLP: Embedding Geometry & Cross-Lingual Representation": 7,
+    "Beyond Syllabus NLP: Advanced Retrieval, RAG & Grounded Generation": 18,
+    "Beyond Syllabus NLP: Advanced Speech & Spoken Language Systems": 15,
+    "Beyond Syllabus CV: Advanced Detection & Localization": 15,
+    "Beyond Syllabus CV: Robustness, Adaptation & Generative Vision": 6,
+    "Beyond Syllabus CV: Self-Supervised & Vision-Language Models": 5,
+    "Beyond Syllabus CV: Segmentation & Pixel-Level Understanding": 3,
+    "Beyond Syllabus CV: 3D Vision, Video & Tracking": 5
+  },
+  "typeCounts": {
+    "core": {
+      "mcq": 300
+    },
+    "practical": {
+      "code": 31,
+      "mcq": 169
+    },
+    "expert": {
+      "mcq": 100
+    }
+  },
+  "codeQuestionCount": 31,
+  "note": "Topic totals describe the actual exported bank. Session ranges can share integrated topics because some learning objectives span multiple sessions."
+}

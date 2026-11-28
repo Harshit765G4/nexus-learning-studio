@@ -4,11 +4,13 @@
   "version": "1.2.0",
   "type": "module",
   "scripts": {
-    "dev": "vite --host 0.0.0.0",
-    "build": "vite build",
-    "preview": "vite preview --host 0.0.0.0",
-    "validate": "node scripts/validate-seed.mjs"
-  },
+  "dev": "vite --host 0.0.0.0",
+  "build": "vite build",
+  "preview": "vite preview --host 0.0.0.0",
+  "validate": "node scripts/validate-seed.mjs",
+  "validate:seed": "node scripts/validate-seed.mjs",
+  "validate:full": "node scripts/validate-question-bank.mjs"
+},
   "devDependencies": {
     "vite": "^6.0.0"
   }

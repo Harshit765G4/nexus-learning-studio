@@ -1,0 +1,43 @@
+{
+  "summary": {
+    "newQuestions": 600,
+    "exactDuplicateStemsWithinNewBank": 0,
+    "exactDuplicateStemsAgainstExistingBank": 0,
+    "duplicateNormalizedCodeSnippets": 0,
+    "automatedHighSimilarityCandidates": 0,
+    "intentionalContrastPairsReviewed": 3
+  },
+  "baseline": {
+    "questions": 640,
+    "subjects": 5,
+    "source": "Latest available integrated NEXUS seed from the previous project work; no newer project archive was attached in this turn."
+  },
+  "crossSubjectOverlap": "The existing Deep Learning bank already contains general LSTM, Transformer, attention, BERT, embeddings, CNN and ViT material. New questions were compared against that complete 600-question Deep Learning set. Exact stem matches were not found after excluding two draft items; some broad architectural concepts are necessarily common to both subjects, but the new bank emphasizes NLP/CV course-specific objectives and applications.",
+  "intentionalContrastPairs": [
+    {
+      "section": "core",
+      "questionIds": [
+        "NCV-C-232",
+        "NCV-C-233"
+      ],
+      "reason": "Morphological opening and closing are complementary but distinct operations (erosion followed by dilation versus dilation followed by erosion)."
+    },
+    {
+      "section": "core",
+      "questionIds": [
+        "NCV-C-021",
+        "NCV-C-022"
+      ],
+      "reason": "Syntagmatic relations concern combination/linear co-occurrence; paradigmatic relations concern substitution/choice. The similar stems are a deliberate contrast check."
+    },
+    {
+      "section": "practical",
+      "questionIds": [
+        "NCV-P-073",
+        "NCV-P-074"
+      ],
+      "reason": "The first vector pair is orthogonal (cosine 0); the second is collinear (cosine 1). The repeated calculation format tests different outcomes and interpretation."
+    }
+  ],
+  "limitations": "Lexical comparison cannot prove semantic uniqueness. This review includes manual inspection of the closest wording pairs and cross-subject concept families. A human instructor should still review domain-specific answer keys before a high-stakes examination."
+}

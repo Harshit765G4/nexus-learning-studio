@@ -1,0 +1,80 @@
+{
+  "subject": {
+    "id": "nlp-computer-vision",
+    "name": "Natural Language Processing & Computer Vision",
+    "description": "Language understanding, computational linguistics, speech technologies, image processing and visual recognition",
+    "accent": "#8C9FB7",
+    "icon": "NCV"
+  },
+  "syllabus": "PGCP-AI August 2026",
+  "requestedTotal": 600,
+  "generatedTotal": 600,
+  "acceptedTotal": 600,
+  "sectionCounts": {
+    "coreSyllabus": 300,
+    "practicalSyllabus": 200,
+    "beyondSyllabusExpert": 100
+  },
+  "difficultyCounts": {
+    "core": {
+      "Medium": 120,
+      "Basic": 60,
+      "Hard": 90,
+      "Expert": 30
+    },
+    "practical": {
+      "Basic": 20,
+      "Hard": 70,
+      "Medium": 80,
+      "Expert": 30
+    },
+    "expert": {
+      "Expert": 100
+    }
+  },
+  "subjectDifficultyCounts": {
+    "Medium": 200,
+    "Basic": 80,
+    "Hard": 160,
+    "Expert": 160
+  },
+  "typeCounts": {
+    "core": {
+      "mcq": 300
+    },
+    "practical": {
+      "code": 31,
+      "mcq": 169
+    },
+    "expert": {
+      "mcq": 100
+    }
+  },
+  "codeQuestionCount": 31,
+  "codeSyntax": "PASS — 31 Python snippets parsed with Python AST; this confirms syntax only, not third-party runtime behavior.",
+  "exactDuplicateStemsWithinNewBank": 0,
+  "exactDuplicateStemsAgainstBaseline": 0,
+  "duplicateCodeSnippets": 0,
+  "crossSubjectSemanticReview": "Completed as a documented editorial review; shared general concepts across Deep Learning and NLP/CV are called out where relevant.",
+  "baselineSubjects": 5,
+  "baselineQuestions": 640,
+  "integratedSubjects": 6,
+  "integratedQuestions": 1240,
+  "existingQuestionRecordsPreserved": true,
+  "rejectedDrafts": 2,
+  "reason": "Two core draft questions (teacher forcing and cosine-similarity interpretation) were excluded because the same learning objectives already exist in the prior Deep Learning bank.",
+  "rewrittenOverlapCandidates": 4,
+  "buildStatus": "Question-bank JSON generation completed; integrated Node.js validator passed with 1,240 questions, 6 subjects, 0 structural errors, 0 warnings and 0 lexical duplicate candidates.",
+  "applicationBuildStatus": "Not run: package.json and a complete current project archive were not attached, so npm run build and browser-level integration checks could not be performed.",
+  "validation": {
+    "validator": "scripts/validate-question-bank.mjs",
+    "integratedQuestionCount": 1240,
+    "integratedSubjectCount": 6,
+    "errors": 0,
+    "warnings": 0,
+    "lexicalDuplicateCandidates": 0,
+    "configuredStemSimilarityThreshold": 0.95,
+    "configuredOptionSimilarityThreshold": 0.98,
+    "codeSyntax": "31 Python snippets passed AST parsing; runtime execution with third-party libraries was not performed."
+  }
+}

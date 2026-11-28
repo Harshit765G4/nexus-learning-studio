@@ -1,247 +1,190 @@
 {
-  "reportVersion": 1,
-  "generatedAt": "2026-11-27T18:44:57.550Z",
-  "input": "/mnt/data/nexus-deep-learning-600-project-update/src/data/seed.json",
-  "readOnly": true,
+  "generatedAt": "2026-11-28T21:25:44.527Z",
+  "input": "C:\\Users\\Hey_Nerd\\Downloads\\nexus-learning-studio\\src\\data\\seed.json",
+  "config": "C:\\Users\\Hey_Nerd\\Downloads\\nexus-learning-studio\\src\\data\\validation-config.json",
   "summary": {
-    "schemaVersion": 1,
-    "subjectCount": 5,
-    "questionCount": 640,
-    "totalByDifficulty": {
-      "Basic": 89,
-      "Medium": 220,
-      "Hard": 171,
-      "Expert": 160
-    },
-    "validQuestionObjects": 640,
-    "duplicateCandidateCount": 0,
-    "errorCount": 0,
-    "warningCount": 0
-  },
-  "thresholds": {
-    "stemSimilarity": 0.91,
-    "optionSimilarity": 0.9
+    "subjects": 6,
+    "questions": 1240,
+    "errors": 0,
+    "warnings": 5
   },
   "subjectStats": {
+    "python": 10,
+    "java": 10,
+    "data-analytics": 10,
+    "machine-learning": 10,
+    "deep-learning": 600,
+    "nlp-computer-vision": 600
+  },
+  "errors": [],
+  "warnings": [
+    {
+      "code": "REPEATED_STEM_PATTERN",
+      "message": "Opening phrase \"what is the main\" occurs 16 times.",
+      "questionId": "DL-C-004"
+    },
+    {
+      "code": "SMALL_DIFFICULTY_SAMPLE",
+      "message": "python has only 10 questions; difficulty distribution check skipped.",
+      "questionId": null
+    },
+    {
+      "code": "SMALL_DIFFICULTY_SAMPLE",
+      "message": "java has only 10 questions; difficulty distribution check skipped.",
+      "questionId": null
+    },
+    {
+      "code": "SMALL_DIFFICULTY_SAMPLE",
+      "message": "data-analytics has only 10 questions; difficulty distribution check skipped.",
+      "questionId": null
+    },
+    {
+      "code": "SMALL_DIFFICULTY_SAMPLE",
+      "message": "machine-learning has only 10 questions; difficulty distribution check skipped.",
+      "questionId": null
+    }
+  ],
+  "duplicateCandidates": [],
+  "difficultyDistribution": {
     "python": {
-      "name": "Python",
-      "questionCount": 10,
-      "difficultyCounts": {
+      "total": 10,
+      "counts": {
         "Basic": 2,
         "Medium": 5,
         "Hard": 3,
         "Expert": 0
       },
-      "typeCounts": {
-        "mcq": 8,
-        "code": 2
-      },
-      "topicCounts": {
-        "Python Fundamentals": 1,
-        "Data Types": 1,
-        "Collections": 1,
-        "Functions": 1,
-        "OOP": 1,
-        "Exceptions": 1,
-        "NumPy": 1,
-        "Pandas": 1,
-        "Iterators": 1,
-        "Complexity": 1
-      },
-      "difficultyPercentages": {
+      "percentages": {
         "Basic": 20,
         "Medium": 50,
         "Hard": 30,
         "Expert": 0
       },
-      "topicCount": 10,
-      "codeQuestionCount": 2
+      "targets": {
+        "Basic": 20,
+        "Medium": 40,
+        "Hard": 30,
+        "Expert": 10
+      }
     },
     "java": {
-      "name": "Java",
-      "questionCount": 10,
-      "difficultyCounts": {
+      "total": 10,
+      "counts": {
         "Basic": 2,
         "Medium": 5,
         "Hard": 3,
         "Expert": 0
       },
-      "typeCounts": {
-        "mcq": 9,
-        "code": 1
-      },
-      "topicCounts": {
-        "Java Fundamentals": 1,
-        "Data Types": 1,
-        "OOP": 2,
-        "Strings": 1,
-        "Collections": 1,
-        "Exceptions": 1,
-        "Generics": 1,
-        "Streams": 1,
-        "Concurrency": 1
-      },
-      "difficultyPercentages": {
+      "percentages": {
         "Basic": 20,
         "Medium": 50,
         "Hard": 30,
         "Expert": 0
       },
-      "topicCount": 9,
-      "codeQuestionCount": 1
+      "targets": {
+        "Basic": 20,
+        "Medium": 40,
+        "Hard": 30,
+        "Expert": 10
+      }
     },
     "data-analytics": {
-      "name": "Data Analytics",
-      "questionCount": 10,
-      "difficultyCounts": {
+      "total": 10,
+      "counts": {
         "Basic": 2,
         "Medium": 6,
         "Hard": 2,
         "Expert": 0
       },
-      "typeCounts": {
-        "mcq": 10,
-        "code": 0
-      },
-      "topicCounts": {
-        "Analytics Foundations": 1,
-        "Descriptive Statistics": 1,
-        "Data Cleaning": 1,
-        "Probability": 1,
-        "Correlation": 1,
-        "Hypothesis Testing": 1,
-        "Visualisation": 1,
-        "Regression": 1,
-        "Sampling": 1,
-        "SQL Analytics": 1
-      },
-      "difficultyPercentages": {
+      "percentages": {
         "Basic": 20,
         "Medium": 60,
         "Hard": 20,
         "Expert": 0
       },
-      "topicCount": 10,
-      "codeQuestionCount": 0
+      "targets": {
+        "Basic": 20,
+        "Medium": 40,
+        "Hard": 30,
+        "Expert": 10
+      }
     },
     "machine-learning": {
-      "name": "Machine Learning",
-      "questionCount": 10,
-      "difficultyCounts": {
+      "total": 10,
+      "counts": {
         "Basic": 3,
         "Medium": 4,
         "Hard": 3,
         "Expert": 0
       },
-      "typeCounts": {
-        "mcq": 10,
-        "code": 0
-      },
-      "topicCounts": {
-        "ML Fundamentals": 1,
-        "Model Evaluation": 1,
-        "Overfitting": 1,
-        "Train Test Split": 1,
-        "Algorithms": 1,
-        "Gradient Descent": 1,
-        "Evaluation Metrics": 1,
-        "Feature Engineering": 1,
-        "Unsupervised Learning": 1,
-        "Neural Networks": 1
-      },
-      "difficultyPercentages": {
+      "percentages": {
         "Basic": 30,
         "Medium": 40,
         "Hard": 30,
         "Expert": 0
       },
-      "topicCount": 10,
-      "codeQuestionCount": 0
+      "targets": {
+        "Basic": 20,
+        "Medium": 40,
+        "Hard": 30,
+        "Expert": 10
+      }
     },
     "deep-learning": {
-      "name": "Deep Learning",
-      "questionCount": 600,
-      "difficultyCounts": {
+      "total": 600,
+      "counts": {
+        "Basic": 81,
+        "Medium": 199,
+        "Hard": 160,
+        "Expert": 160
+      },
+      "percentages": {
+        "Basic": 13.5,
+        "Medium": 33.17,
+        "Hard": 26.67,
+        "Expert": 26.67
+      },
+      "targets": {
+        "Basic": 13.3333,
+        "Medium": 33.3333,
+        "Hard": 26.6667,
+        "Expert": 26.6667
+      }
+    },
+    "nlp-computer-vision": {
+      "total": 600,
+      "counts": {
         "Basic": 80,
         "Medium": 200,
         "Hard": 160,
         "Expert": 160
       },
-      "typeCounts": {
-        "mcq": 486,
-        "code": 114
-      },
-      "topicCounts": {
-        "Neural Network Fundamentals": 1,
-        "Neural Network Foundations & Shallow Networks": 51,
-        "Activation Functions & Sigmoid Classification": 25,
-        "Optimization Algorithms & Gradient Descent": 35,
-        "Regularization, Dropout & Data Augmentation": 26,
-        "Vanishing/Exploding Gradients & Gradient Checking": 19,
-        "Normalization & Batch Normalization": 12,
-        "Sequential Models, RNN, LSTM & Language Models": 21,
-        "Convolutional Neural Networks & Tensor Shapes": 24,
-        "Inception, Transfer Learning & Image Augmentation": 13,
-        "Explainable AI, Grad-CAM & SHAP": 13,
-        "Generative Adversarial Networks & Diffusion Models": 15,
-        "Deep Learning Model Tuning & Evaluation": 14,
-        "Autoencoders, Reservoir Computing & Extreme Learning": 9,
-        "RAG, Embeddings & Vector Databases": 9,
-        "Whale Identification Case Study & Large-Class Recognition": 5,
-        "TensorFlow, PyTorch & Implementation Workflow": 8,
-        "Practical: Neural Network Foundations & Shallow Networks": 6,
-        "Practical: Activation Functions & Sigmoid Classification": 3,
-        "Practical: TensorFlow, PyTorch & Implementation Workflow": 10,
-        "Practical: Optimization Algorithms & Gradient Descent": 7,
-        "Practical: Regularization, Dropout & Data Augmentation": 7,
-        "Practical: Vanishing/Exploding Gradients & Gradient Checking": 4,
-        "Practical: Normalization & Batch Normalization": 3,
-        "Practical: Sequential Models, RNN, LSTM & Language Models": 6,
-        "Practical: Convolutional Neural Networks & Tensor Shapes": 13,
-        "Practical: Inception, Transfer Learning & Image Augmentation": 4,
-        "Practical: Explainable AI, Grad-CAM & SHAP": 4,
-        "Practical: Generative Adversarial Networks & Diffusion Models": 4,
-        "Practical: Autoencoders, Reservoir Computing & Extreme Learning": 2,
-        "Practical: RAG, Embeddings & Vector Databases": 5,
-        "Practical: Whale Identification Case Study & Large-Class Recognition": 4,
-        "Practical: Neuron & Backpropagation": 15,
-        "Practical: Sigmoid Classification & Metrics": 10,
-        "Practical: Shallow Neural Network Implementation": 13,
-        "Practical: TensorFlow & PyTorch": 10,
-        "Practical: Regularization & Augmentation": 13,
-        "Practical: Gradient Diagnostics": 8,
-        "Practical: Normalization": 7,
-        "Practical: Optimizers & Training Diagnostics": 10,
-        "Practical: RNN & LSTM": 9,
-        "Practical: CNN & ASL Image Classification": 11,
-        "Practical: Grad-CAM & SHAP": 4,
-        "Practical: GAN & Diffusion": 3,
-        "Practical: Deep Learning Model Tuning": 2,
-        "Practical: Autoencoders": 1,
-        "Practical: RAG & Vector Retrieval": 1,
-        "Practical: Whale Identification Case Study": 1,
-        "Beyond Syllabus: Advanced Transformer Mechanics": 18,
-        "Beyond Syllabus: Fine-Tuning, Compression & Deployment": 15,
-        "Beyond Syllabus: Self-Supervised & Multimodal Learning": 12,
-        "Beyond Syllabus: Advanced Generative Modeling": 11,
-        "Beyond Syllabus: Distributed Training & Systems": 12,
-        "Beyond Syllabus: Robustness, Calibration & Trustworthy Models": 14,
-        "Beyond Syllabus: Advanced Retrieval & Graph Learning": 9,
-        "Beyond Syllabus: Advanced Optimization & Continual Learning": 9
-      },
-      "difficultyPercentages": {
+      "percentages": {
         "Basic": 13.33,
         "Medium": 33.33,
         "Hard": 26.67,
         "Expert": 26.67
       },
-      "topicCount": 56,
-      "codeQuestionCount": 114
+      "targets": {
+        "Basic": 13.3333,
+        "Medium": 33.3333,
+        "Hard": 26.6667,
+        "Expert": 26.6667
+      }
     }
   },
-  "errors": [],
-  "warnings": [],
-  "duplicateCandidates": [],
-  "limitation": "Automated lexical similarity does not prove semantic uniqueness or factual correctness. Use a separate semantic review.",
-  "exitCode": 0
+  "topicCoverage": {
+    "deep-learning": {
+      "actualCount": 600,
+      "minimumQuestionCount": 600,
+      "missingTopics": [],
+      "passed": true
+    },
+    "nlp-computer-vision": {
+      "actualCount": 600,
+      "minimumQuestionCount": 600,
+      "missingTopics": [],
+      "passed": true
+    }
+  }
 }

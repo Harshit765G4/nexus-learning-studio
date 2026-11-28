@@ -1,0 +1,317 @@
+{
+  "reportVersion": 1,
+  "generatedAt": "2026-11-28T18:44:56.780Z",
+  "input": "/mnt/data/NEXUS-NLP-CV-600-Project-Update/src/data/seed.json",
+  "readOnly": true,
+  "summary": {
+    "schemaVersion": 1,
+    "subjectCount": 6,
+    "questionCount": 1240,
+    "totalByDifficulty": {
+      "Basic": 169,
+      "Medium": 420,
+      "Hard": 331,
+      "Expert": 320
+    },
+    "validQuestionObjects": 1240,
+    "duplicateCandidateCount": 0,
+    "errorCount": 0,
+    "warningCount": 0
+  },
+  "thresholds": {
+    "stemSimilarity": 0.95,
+    "optionSimilarity": 0.98
+  },
+  "subjectStats": {
+    "python": {
+      "name": "Python",
+      "questionCount": 10,
+      "difficultyCounts": {
+        "Basic": 2,
+        "Medium": 5,
+        "Hard": 3,
+        "Expert": 0
+      },
+      "typeCounts": {
+        "mcq": 8,
+        "code": 2
+      },
+      "topicCounts": {
+        "Python Fundamentals": 1,
+        "Data Types": 1,
+        "Collections": 1,
+        "Functions": 1,
+        "OOP": 1,
+        "Exceptions": 1,
+        "NumPy": 1,
+        "Pandas": 1,
+        "Iterators": 1,
+        "Complexity": 1
+      },
+      "difficultyPercentages": {
+        "Basic": 20,
+        "Medium": 50,
+        "Hard": 30,
+        "Expert": 0
+      },
+      "topicCount": 10,
+      "codeQuestionCount": 2
+    },
+    "java": {
+      "name": "Java",
+      "questionCount": 10,
+      "difficultyCounts": {
+        "Basic": 2,
+        "Medium": 5,
+        "Hard": 3,
+        "Expert": 0
+      },
+      "typeCounts": {
+        "mcq": 9,
+        "code": 1
+      },
+      "topicCounts": {
+        "Java Fundamentals": 1,
+        "Data Types": 1,
+        "OOP": 2,
+        "Strings": 1,
+        "Collections": 1,
+        "Exceptions": 1,
+        "Generics": 1,
+        "Streams": 1,
+        "Concurrency": 1
+      },
+      "difficultyPercentages": {
+        "Basic": 20,
+        "Medium": 50,
+        "Hard": 30,
+        "Expert": 0
+      },
+      "topicCount": 9,
+      "codeQuestionCount": 1
+    },
+    "data-analytics": {
+      "name": "Data Analytics",
+      "questionCount": 10,
+      "difficultyCounts": {
+        "Basic": 2,
+        "Medium": 6,
+        "Hard": 2,
+        "Expert": 0
+      },
+      "typeCounts": {
+        "mcq": 10,
+        "code": 0
+      },
+      "topicCounts": {
+        "Analytics Foundations": 1,
+        "Descriptive Statistics": 1,
+        "Data Cleaning": 1,
+        "Probability": 1,
+        "Correlation": 1,
+        "Hypothesis Testing": 1,
+        "Visualisation": 1,
+        "Regression": 1,
+        "Sampling": 1,
+        "SQL Analytics": 1
+      },
+      "difficultyPercentages": {
+        "Basic": 20,
+        "Medium": 60,
+        "Hard": 20,
+        "Expert": 0
+      },
+      "topicCount": 10,
+      "codeQuestionCount": 0
+    },
+    "machine-learning": {
+      "name": "Machine Learning",
+      "questionCount": 10,
+      "difficultyCounts": {
+        "Basic": 3,
+        "Medium": 4,
+        "Hard": 3,
+        "Expert": 0
+      },
+      "typeCounts": {
+        "mcq": 10,
+        "code": 0
+      },
+      "topicCounts": {
+        "ML Fundamentals": 1,
+        "Model Evaluation": 1,
+        "Overfitting": 1,
+        "Train Test Split": 1,
+        "Algorithms": 1,
+        "Gradient Descent": 1,
+        "Evaluation Metrics": 1,
+        "Feature Engineering": 1,
+        "Unsupervised Learning": 1,
+        "Neural Networks": 1
+      },
+      "difficultyPercentages": {
+        "Basic": 30,
+        "Medium": 40,
+        "Hard": 30,
+        "Expert": 0
+      },
+      "topicCount": 10,
+      "codeQuestionCount": 0
+    },
+    "deep-learning": {
+      "name": "Deep Learning",
+      "questionCount": 600,
+      "difficultyCounts": {
+        "Basic": 80,
+        "Medium": 200,
+        "Hard": 160,
+        "Expert": 160
+      },
+      "typeCounts": {
+        "mcq": 486,
+        "code": 114
+      },
+      "topicCounts": {
+        "Neural Network Fundamentals": 1,
+        "Neural Network Foundations & Shallow Networks": 51,
+        "Activation Functions & Sigmoid Classification": 25,
+        "Optimization Algorithms & Gradient Descent": 35,
+        "Regularization, Dropout & Data Augmentation": 26,
+        "Vanishing/Exploding Gradients & Gradient Checking": 19,
+        "Normalization & Batch Normalization": 12,
+        "Sequential Models, RNN, LSTM & Language Models": 21,
+        "Convolutional Neural Networks & Tensor Shapes": 24,
+        "Inception, Transfer Learning & Image Augmentation": 13,
+        "Explainable AI, Grad-CAM & SHAP": 13,
+        "Generative Adversarial Networks & Diffusion Models": 15,
+        "Deep Learning Model Tuning & Evaluation": 14,
+        "Autoencoders, Reservoir Computing & Extreme Learning": 9,
+        "RAG, Embeddings & Vector Databases": 9,
+        "Whale Identification Case Study & Large-Class Recognition": 5,
+        "TensorFlow, PyTorch & Implementation Workflow": 8,
+        "Practical: Neural Network Foundations & Shallow Networks": 6,
+        "Practical: Activation Functions & Sigmoid Classification": 3,
+        "Practical: TensorFlow, PyTorch & Implementation Workflow": 10,
+        "Practical: Optimization Algorithms & Gradient Descent": 7,
+        "Practical: Regularization, Dropout & Data Augmentation": 7,
+        "Practical: Vanishing/Exploding Gradients & Gradient Checking": 4,
+        "Practical: Normalization & Batch Normalization": 3,
+        "Practical: Sequential Models, RNN, LSTM & Language Models": 6,
+        "Practical: Convolutional Neural Networks & Tensor Shapes": 13,
+        "Practical: Inception, Transfer Learning & Image Augmentation": 4,
+        "Practical: Explainable AI, Grad-CAM & SHAP": 4,
+        "Practical: Generative Adversarial Networks & Diffusion Models": 4,
+        "Practical: Autoencoders, Reservoir Computing & Extreme Learning": 2,
+        "Practical: RAG, Embeddings & Vector Databases": 5,
+        "Practical: Whale Identification Case Study & Large-Class Recognition": 4,
+        "Practical: Neuron & Backpropagation": 15,
+        "Practical: Sigmoid Classification & Metrics": 10,
+        "Practical: Shallow Neural Network Implementation": 13,
+        "Practical: TensorFlow & PyTorch": 10,
+        "Practical: Regularization & Augmentation": 13,
+        "Practical: Gradient Diagnostics": 8,
+        "Practical: Normalization": 7,
+        "Practical: Optimizers & Training Diagnostics": 10,
+        "Practical: RNN & LSTM": 9,
+        "Practical: CNN & ASL Image Classification": 11,
+        "Practical: Grad-CAM & SHAP": 4,
+        "Practical: GAN & Diffusion": 3,
+        "Practical: Deep Learning Model Tuning": 2,
+        "Practical: Autoencoders": 1,
+        "Practical: RAG & Vector Retrieval": 1,
+        "Practical: Whale Identification Case Study": 1,
+        "Beyond Syllabus: Advanced Transformer Mechanics": 18,
+        "Beyond Syllabus: Fine-Tuning, Compression & Deployment": 15,
+        "Beyond Syllabus: Self-Supervised & Multimodal Learning": 12,
+        "Beyond Syllabus: Advanced Generative Modeling": 11,
+        "Beyond Syllabus: Distributed Training & Systems": 12,
+        "Beyond Syllabus: Robustness, Calibration & Trustworthy Models": 14,
+        "Beyond Syllabus: Advanced Retrieval & Graph Learning": 9,
+        "Beyond Syllabus: Advanced Optimization & Continual Learning": 9
+      },
+      "difficultyPercentages": {
+        "Basic": 13.33,
+        "Medium": 33.33,
+        "Hard": 26.67,
+        "Expert": 26.67
+      },
+      "topicCount": 56,
+      "codeQuestionCount": 114
+    },
+    "nlp-computer-vision": {
+      "name": "Natural Language Processing & Computer Vision",
+      "questionCount": 600,
+      "difficultyCounts": {
+        "Basic": 80,
+        "Medium": 200,
+        "Hard": 160,
+        "Expert": 160
+      },
+      "typeCounts": {
+        "mcq": 569,
+        "code": 31
+      },
+      "topicCounts": {
+        "Language, Cognition & Symbolic Systems": 20,
+        "Linguistic Analysis & Computational Linguistics": 20,
+        "Shallow Parsing & NLP Tools": 21,
+        "Deep Parsing, Semantics & Discourse": 20,
+        "Statistical NLP: Probability, Markov Models & Entropy": 20,
+        "Text Categorization, SVM & Centroid Methods": 14,
+        "ML/DL for NLP, Preprocessing & Recurrent Models": 14,
+        "Word Representation: One-Hot, Word2Vec & GloVe": 15,
+        "Seq2Seq, Attention & Transformer Architecture": 15,
+        "BERT, Pretraining & NLP Model Deployment": 11,
+        "Speech Processing, Phonetics, ASR & TTS": 27,
+        "NLP Applications & Language Technologies": 11,
+        "Computer Vision Foundations & the Three Rs": 10,
+        "Image Representation & Basic Image Processing": 16,
+        "Edge Detection, Interest Points & Corners": 11,
+        "Image Classification, Recognition & Bag of Features": 10,
+        "Transfer Learning, ImageNet, AlexNet & ResNet": 16,
+        "Vision Transformers & Patch Representations": 10,
+        "Object Detection: YOLO & R-CNN Family": 19,
+        "Practical NLP: Tokenization, Morphology & POS Tagging": 39,
+        "Practical NLP: NER, Chunking, Parsing & Extraction": 17,
+        "Practical NLP: Statistical Models & Text Classification": 15,
+        "Practical NLP: LSTM, GRU, LLM & Text Applications": 14,
+        "Practical NLP: Word Embeddings & Sequence Models": 15,
+        "Practical NLP: BERT, ASR, TTS & Applications": 13,
+        "Practical Computer Vision: OpenCV Image Processing": 15,
+        "Practical Computer Vision: Edge Detection & Local Features": 12,
+        "Practical Computer Vision: Classification, Transfer Learning & Features": 10,
+        "Practical Computer Vision: ViT, ImageNet & Model Evaluation": 6,
+        "Practical Computer Vision: Object Detection & Applications": 12,
+        "Practical NLP: Recurrent Training, LLM Inference & Prompting": 20,
+        "Practical NLP: Translation, Retrieval & Dialogue": 7,
+        "Practical Computer Vision: Image Matching & Geometric Mapping": 2,
+        "Practical Computer Vision: Classification & Bag of Features": 1,
+        "Practical Computer Vision: Transfer Learning & ImageNet": 1,
+        "Practical Computer Vision: Image Reconstruction & Restoration": 1,
+        "Beyond Syllabus NLP: Tokenization, Multilinguality & Morphology": 9,
+        "Beyond Syllabus NLP: LLM Inference, Adaptation & Efficient Training": 17,
+        "Beyond Syllabus NLP: Embedding Geometry & Cross-Lingual Representation": 7,
+        "Beyond Syllabus NLP: Advanced Retrieval, RAG & Grounded Generation": 18,
+        "Beyond Syllabus NLP: Advanced Speech & Spoken Language Systems": 15,
+        "Beyond Syllabus CV: Advanced Detection & Localization": 15,
+        "Beyond Syllabus CV: Robustness, Adaptation & Generative Vision": 6,
+        "Beyond Syllabus CV: Self-Supervised & Vision-Language Models": 5,
+        "Beyond Syllabus CV: Segmentation & Pixel-Level Understanding": 3,
+        "Beyond Syllabus CV: 3D Vision, Video & Tracking": 5
+      },
+      "difficultyPercentages": {
+        "Basic": 13.33,
+        "Medium": 33.33,
+        "Hard": 26.67,
+        "Expert": 26.67
+      },
+      "topicCount": 46,
+      "codeQuestionCount": 31
+    }
+  },
+  "errors": [],
+  "warnings": [],
+  "duplicateCandidates": [],
+  "limitation": "Automated lexical similarity does not prove semantic uniqueness or factual correctness. Use a separate semantic review.",
+  "exitCode": 0
+}

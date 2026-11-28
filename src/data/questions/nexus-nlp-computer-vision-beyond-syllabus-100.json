@@ -1,0 +1,1713 @@
+{
+  "schemaVersion": 1,
+  "subject": {
+    "id": "nlp-computer-vision",
+    "name": "Natural Language Processing & Computer Vision",
+    "description": "Language understanding, computational linguistics, speech technologies, image processing and visual recognition",
+    "accent": "#8C9FB7",
+    "icon": "NCV"
+  },
+  "section": "beyond-syllabus-expert",
+  "questions": [
+    {
+      "id": "NCV-X-001",
+      "subjectId": "nlp-computer-vision",
+      "topic": "Beyond Syllabus NLP: Tokenization, Multilinguality & Morphology",
+      "difficulty": "Expert",
+      "type": "mcq",
+      "question": "A multilingual tokenizer uses a fixed subword vocabulary. What is a likely fairness risk when one language receives far fewer vocabulary merges than another?",
+      "options": [
+        "It automatically receives more dedicated tokens.",
+        "Its words may fragment into more subword tokens, increasing sequence length and potentially degrading representation and compute efficiency.",
+        "It is guaranteed to have better perplexity.",
+        "Its text becomes impossible to tokenize."
+      ],
+      "correctAnswer": 1,
+      "explanation": "Uneven vocabulary allocation can create tokenization fertility disparities across languages, affecting context budget and model behavior.",
+      "hint": "Consider average subword pieces per orthographic word across languages."
+    },
+    {
+      "id": "NCV-X-002",
+      "subjectId": "nlp-computer-vision",
+      "topic": "Beyond Syllabus NLP: LLM Inference, Adaptation & Efficient Training",
+      "difficulty": "Expert",
+      "type": "mcq",
+      "question": "Why can byte-level BPE avoid an unknown-token failure for arbitrary input strings?",
+      "options": [
+        "It requires every word to appear in the training dictionary.",
+        "It maps every unknown word to the same semantic vector.",
+        "It removes Unicode and language distinctions completely.",
+        "Its initial symbol inventory can represent every byte sequence, so any text can be decomposed into known byte-level units."
+      ],
+      "correctAnswer": 3,
+      "explanation": "A complete byte alphabet provides a fallback representation for unseen strings, though the resulting sequence may be long.",
+      "hint": "Ask whether the base alphabet covers every possible byte."
+    },
+    {
+      "id": "NCV-X-003",
+      "subjectId": "nlp-computer-vision",
+      "topic": "Beyond Syllabus NLP: Tokenization, Multilinguality & Morphology",
+      "difficulty": "Expert",
+      "type": "mcq",
+      "question": "A tokenizer is trained on a high-resource language and reused for a morphologically rich language. What is the strongest concern?",
+      "options": [
+        "The vocabulary size becomes infinite.",
+        "A shared tokenizer eliminates all language-specific morphology.",
+        "The tokenizer will always infer grammatical case perfectly.",
+        "Subword boundaries may not align well with productive morphemes, increasing fragmentation and weakening morphology-aware generalization."
+      ],
+      "correctAnswer": 3,
+      "explanation": "Tokenization choices shape the units seen by the model; poor segmentation can obscure morpheme structure in agglutinative or inflection-rich languages.",
+      "hint": "Think about morphemes versus arbitrary frequent character pieces."
+    },
+    {
+      "id": "NCV-X-004",
+      "subjectId": "nlp-computer-vision",
+      "topic": "Beyond Syllabus NLP: Tokenization, Multilinguality & Morphology",
+      "difficulty": "Expert",
+      "type": "mcq",
+      "question": "What is the key distinction between BPE tokenization and unigram language-model tokenization?",
+      "options": [
+        "BPE iteratively merges frequent symbol pairs, while unigram tokenization selects a vocabulary under a probabilistic segmentation model.",
+        "BPE uses pixels and unigram uses audio samples.",
+        "BPE is a neural decoder and unigram is a POS tagger.",
+        "Unigram requires whitespace-only tokens."
+      ],
+      "correctAnswer": 0,
+      "explanation": "The algorithms build subword units differently: merge-based deterministic construction versus probabilistic vocabulary/segmentation optimization.",
+      "hint": "Compare pair merging with probabilistic segmentation."
+    },
+    {
+      "id": "NCV-X-005",
+      "subjectId": "nlp-computer-vision",
+      "topic": "Beyond Syllabus NLP: Tokenization, Multilinguality & Morphology",
+      "difficulty": "Expert",
+      "type": "mcq",
+      "question": "A subword regularization method samples alternative segmentations of the same sentence during training. What is its intended benefit?",
+      "options": [
+        "Expose the model to segmentation variation and improve robustness to tokenization choices.",
+        "Guarantee perfect translation of unseen languages.",
+        "Force every sentence to have exactly one token.",
+        "Remove the need for a vocabulary."
+      ],
+      "correctAnswer": 0,
+      "explanation": "Sampling multiple plausible segmentations acts as a form of input regularization and can reduce dependence on one fixed segmentation.",
+      "hint": "Think training-time diversity in token boundaries."
+    },
+    {
+      "id": "NCV-X-006",
+      "subjectId": "nlp-computer-vision",
+      "topic": "Beyond Syllabus NLP: Tokenization, Multilinguality & Morphology",
+      "difficulty": "Expert",
+      "type": "mcq",
+      "question": "A normalization pipeline applies compatibility normalization to all text, including mathematical symbols and identifiers. What is the main risk?",
+      "options": [
+        "It guarantees all texts become grammatically correct.",
+        "It preserves all codepoint distinctions exactly.",
+        "Distinct forms that carry meaning in technical text may be collapsed, changing identifiers or semantic distinctions.",
+        "It removes the need for tokenization."
+      ],
+      "correctAnswer": 2,
+      "explanation": "Normalization may be useful for matching but must preserve distinctions needed by the target domain, especially code and specialized notation.",
+      "hint": "Test normalization on domain-specific symbols before adopting it."
+    },
+    {
+      "id": "NCV-X-007",
+      "subjectId": "nlp-computer-vision",
+      "topic": "Beyond Syllabus NLP: Tokenization, Multilinguality & Morphology",
+      "difficulty": "Expert",
+      "type": "mcq",
+      "question": "A multilingual NER model scores highly overall but fails on low-resource languages. Which evaluation best reveals the problem?",
+      "options": [
+        "Average all labels before measuring precision.",
+        "Report only total token accuracy.",
+        "Evaluate only the largest language.",
+        "Report per-language and per-entity-type metrics with support counts, not only a pooled score."
+      ],
+      "correctAnswer": 3,
+      "explanation": "Pooled metrics can hide poor performance on small language slices; disaggregated evaluation exposes coverage gaps.",
+      "hint": "Slice metrics by language and label."
+    },
+    {
+      "id": "NCV-X-008",
+      "subjectId": "nlp-computer-vision",
+      "topic": "Beyond Syllabus NLP: Embedding Geometry & Cross-Lingual Representation",
+      "difficulty": "Expert",
+      "type": "mcq",
+      "question": "A cross-lingual model uses shared subword embeddings but aligns languages poorly. Which additional training signal may help?",
+      "options": [
+        "Remove all sentence-level context.",
+        "Parallel sentence alignment or multilingual contrastive objectives that bring translations into a shared space.",
+        "Randomly permute all token IDs each epoch.",
+        "Train only on punctuation."
+      ],
+      "correctAnswer": 1,
+      "explanation": "Shared vocabulary alone does not guarantee aligned semantics; parallel or contrastive supervision can shape cross-lingual geometry.",
+      "hint": "Look for supervision connecting equivalent meanings across languages."
+    },
+    {
+      "id": "NCV-X-009",
+      "subjectId": "nlp-computer-vision",
+      "topic": "Beyond Syllabus NLP: Tokenization, Multilinguality & Morphology",
+      "difficulty": "Expert",
+      "type": "mcq",
+      "question": "A language-identification system must process code-switched messages where each clause may use a different language. Which modeling strategy is most suitable?",
+      "options": [
+        "Character count threshold only.",
+        "Image classification over the screenshot of the text.",
+        "One document-level label applied to every token.",
+        "Token- or span-level language identification with contextual sequence modeling."
+      ],
+      "correctAnswer": 3,
+      "explanation": "A single document label cannot represent intra-sentence language changes; sequence labeling can identify switches and spans.",
+      "hint": "Match prediction granularity to the phenomenon."
+    },
+    {
+      "id": "NCV-X-010",
+      "subjectId": "nlp-computer-vision",
+      "topic": "Beyond Syllabus NLP: Embedding Geometry & Cross-Lingual Representation",
+      "difficulty": "Expert",
+      "type": "mcq",
+      "question": "In a morphologically rich language, a word has a root plus multiple inflectional morphemes. Why can morpheme-aware features complement subword embeddings?",
+      "options": [
+        "They guarantee no ambiguity.",
+        "They expose interpretable grammatical units such as case, tense or agreement that arbitrary frequent subwords may not consistently isolate.",
+        "They encode only word length.",
+        "They replace the need for contextual representations."
+      ],
+      "correctAnswer": 1,
+      "explanation": "Linguistically meaningful segmentation can provide structured signals about morphology, particularly for data-scarce forms.",
+      "hint": "Consider whether a segment corresponds to a recurring grammatical function."
+    },
+    {
+      "id": "NCV-X-011",
+      "subjectId": "nlp-computer-vision",
+      "topic": "Beyond Syllabus NLP: Embedding Geometry & Cross-Lingual Representation",
+      "difficulty": "Expert",
+      "type": "mcq",
+      "question": "A static embedding model assigns one vector to “crane” in both “construction crane” and “crane migration.” What is its representational limitation?",
+      "options": [
+        "It cannot encode different context-dependent senses with one fixed word vector.",
+        "It necessarily outputs different vectors at each occurrence.",
+        "It stores only character bigrams.",
+        "It cannot represent word identity at all."
+      ],
+      "correctAnswer": 0,
+      "explanation": "Static embeddings associate a single representation with a vocabulary entry, whereas contextual models derive occurrence-specific representations.",
+      "hint": "Compare the same word in two sentences."
+    },
+    {
+      "id": "NCV-X-012",
+      "subjectId": "nlp-computer-vision",
+      "topic": "Beyond Syllabus NLP: Embedding Geometry & Cross-Lingual Representation",
+      "difficulty": "Expert",
+      "type": "mcq",
+      "question": "A sentence-embedding model is trained contrastively using random negatives only. Why can hard negatives improve training?",
+      "options": [
+        "They challenge the model with semantically or lexically similar non-matches, sharpening decision boundaries.",
+        "They eliminate the need for positive pairs.",
+        "They make every negative an exact translation.",
+        "They force the embedding dimensions to be binary."
+      ],
+      "correctAnswer": 0,
+      "explanation": "Hard negatives provide more informative distinctions than obviously unrelated examples, provided false negatives are controlled.",
+      "hint": "Think of a difficult near-miss rather than an unrelated document."
+    },
+    {
+      "id": "NCV-X-013",
+      "subjectId": "nlp-computer-vision",
+      "topic": "Beyond Syllabus NLP: Embedding Geometry & Cross-Lingual Representation",
+      "difficulty": "Expert",
+      "type": "mcq",
+      "question": "A sentence encoder produces embeddings concentrated in a narrow cone of vector space. What issue does this suggest?",
+      "options": [
+        "Perfectly uniform semantic geometry.",
+        "Embedding anisotropy, where representations occupy a poorly distributed subset of the space.",
+        "A tokenizer with no subwords.",
+        "A failure of softmax normalization."
+      ],
+      "correctAnswer": 1,
+      "explanation": "Anisotropic embeddings can reduce the usefulness of cosine similarity because many unrelated vectors share similar directions.",
+      "hint": "Inspect pairwise cosine similarity and the covariance spectrum."
+    },
+    {
+      "id": "NCV-X-014",
+      "subjectId": "nlp-computer-vision",
+      "topic": "Beyond Syllabus NLP: Embedding Geometry & Cross-Lingual Representation",
+      "difficulty": "Expert",
+      "type": "mcq",
+      "question": "A team proposes whitening sentence embeddings before nearest-neighbor search. What should be validated first?",
+      "options": [
+        "Whether all embeddings map to the same vector.",
+        "Whether test labels are used to fit the transform.",
+        "Whether the transformation improves semantic retrieval on held-out domain queries without damaging important neighborhood structure.",
+        "Whether every coordinate becomes exactly one."
+      ],
+      "correctAnswer": 2,
+      "explanation": "Whitening changes the geometry; it should be evaluated on held-out retrieval rather than assumed beneficial.",
+      "hint": "Measure retrieval metrics and check for train-test leakage."
+    },
+    {
+      "id": "NCV-X-015",
+      "subjectId": "nlp-computer-vision",
+      "topic": "Beyond Syllabus NLP: Advanced Retrieval, RAG & Grounded Generation",
+      "difficulty": "Expert",
+      "type": "mcq",
+      "question": "A dense retriever underperforms on product identifiers and rare technical strings. Which retrieval design is a strong candidate?",
+      "options": [
+        "Replace all identifiers with stop words.",
+        "Use only a sentence sentiment model.",
+        "Sort the corpus randomly.",
+        "Hybrid retrieval combining lexical sparse matching with dense semantic retrieval."
+      ],
+      "correctAnswer": 3,
+      "explanation": "Sparse lexical methods can preserve exact term matching while dense retrieval handles semantic paraphrases; fusion can exploit both.",
+      "hint": "Exact codes and semantic paraphrases need different signals."
+    },
+    {
+      "id": "NCV-X-016",
+      "subjectId": "nlp-computer-vision",
+      "topic": "Beyond Syllabus NLP: Advanced Retrieval, RAG & Grounded Generation",
+      "difficulty": "Expert",
+      "type": "mcq",
+      "question": "Reciprocal Rank Fusion combines ranked lists from BM25 and a dense retriever. What makes it useful?",
+      "options": [
+        "It always selects only the first item from each list.",
+        "It fuses ranks without requiring the systems’ raw scores to be calibrated onto the same scale.",
+        "It learns a new language model during inference.",
+        "It requires all systems to produce identical scores."
+      ],
+      "correctAnswer": 1,
+      "explanation": "RRF uses rank positions in a reciprocal formula, making it robust to incomparable score scales.",
+      "hint": "Think rank-based rather than raw-score averaging."
+    },
+    {
+      "id": "NCV-X-017",
+      "subjectId": "nlp-computer-vision",
+      "topic": "Beyond Syllabus NLP: Advanced Retrieval, RAG & Grounded Generation",
+      "difficulty": "Expert",
+      "type": "mcq",
+      "question": "A retrieval benchmark cares about whether at least one relevant passage appears near the top. Which metric most directly captures the reciprocal rank of the first relevant result?",
+      "options": [
+        "Character Error Rate.",
+        "Mean Squared Error.",
+        "Intersection over Union.",
+        "Mean Reciprocal Rank."
+      ],
+      "correctAnswer": 3,
+      "explanation": "MRR averages the reciprocal rank of the first relevant item for each query.",
+      "hint": "Focus on the rank of the first relevant result."
+    },
+    {
+      "id": "NCV-X-018",
+      "subjectId": "nlp-computer-vision",
+      "topic": "Beyond Syllabus NLP: Advanced Retrieval, RAG & Grounded Generation",
+      "difficulty": "Expert",
+      "type": "mcq",
+      "question": "A search task has several relevant documents per query and values their graded relevance across the top positions. Which metric is more appropriate than MRR?",
+      "options": [
+        "Pixel accuracy.",
+        "NDCG, because it can account for graded relevance and rank-position discounting.",
+        "WER.",
+        "Exact-match accuracy only."
+      ],
+      "correctAnswer": 1,
+      "explanation": "Normalized Discounted Cumulative Gain evaluates the ordering of multiple graded-relevance results with position discounting.",
+      "hint": "Think multiple relevant results and graded labels."
+    },
+    {
+      "id": "NCV-X-019",
+      "subjectId": "nlp-computer-vision",
+      "topic": "Beyond Syllabus NLP: Advanced Retrieval, RAG & Grounded Generation",
+      "difficulty": "Expert",
+      "type": "mcq",
+      "question": "A two-stage retrieval system uses a cross-encoder reranker after a bi-encoder. Why is reranking usually applied only to a shortlist?",
+      "options": [
+        "A cross-encoder jointly processes each query-document pair, which is more expensive than precomputed bi-encoder retrieval.",
+        "The bi-encoder stores every possible pair.",
+        "A cross-encoder requires no query.",
+        "A cross-encoder cannot read text."
+      ],
+      "correctAnswer": 0,
+      "explanation": "Joint pairwise attention improves fine-grained relevance but is costly across a full corpus.",
+      "hint": "Compare corpus-wide vector lookup with per-pair scoring."
+    },
+    {
+      "id": "NCV-X-020",
+      "subjectId": "nlp-computer-vision",
+      "topic": "Beyond Syllabus NLP: Advanced Retrieval, RAG & Grounded Generation",
+      "difficulty": "Expert",
+      "type": "mcq",
+      "question": "What is a defining idea of ColBERT-style late interaction retrieval?",
+      "options": [
+        "Use only document length as the score.",
+        "Encode query and document tokens separately, then compare token-level vectors using a MaxSim-style interaction.",
+        "Generate one pixel-level mask per document.",
+        "Concatenate every query with every document before building a single vocabulary."
+      ],
+      "correctAnswer": 1,
+      "explanation": "Late interaction preserves token-level matching while enabling document representations to be precomputed.",
+      "hint": "Look for independent encoding followed by token-wise matching."
+    },
+    {
+      "id": "NCV-X-021",
+      "subjectId": "nlp-computer-vision",
+      "topic": "Beyond Syllabus NLP: Advanced Retrieval, RAG & Grounded Generation",
+      "difficulty": "Expert",
+      "type": "mcq",
+      "question": "A query-expansion system adds many pseudo-relevant terms from top documents and retrieval quality drops. What failure mode is likely?",
+      "options": [
+        "A perfect match of every document.",
+        "A failure of POS lemmatization only.",
+        "Query drift, where expansion terms move the search away from the user’s original intent.",
+        "An increase in image resolution."
+      ],
+      "correctAnswer": 2,
+      "explanation": "Pseudo-relevance feedback can reinforce an initially wrong retrieval set and introduce off-topic terms.",
+      "hint": "Check whether added terms preserve the original information need."
+    },
+    {
+      "id": "NCV-X-022",
+      "subjectId": "nlp-computer-vision",
+      "topic": "Beyond Syllabus NLP: Advanced Retrieval, RAG & Grounded Generation",
+      "difficulty": "Expert",
+      "type": "mcq",
+      "question": "A long document is chunked into fixed windows that split definitions from their qualifiers. Which chunking improvement is most defensible?",
+      "options": [
+        "Shuffle every sentence before chunking.",
+        "Increase the chunk size to the entire corpus without testing.",
+        "Use structure-aware or semantic boundary chunking, then evaluate retrieval and answer support.",
+        "Remove headings and section metadata."
+      ],
+      "correctAnswer": 2,
+      "explanation": "Boundary-aware chunking preserves coherent units and can reduce retrieval of context-stripped claims.",
+      "hint": "Respect headings, paragraphs and discourse boundaries."
+    },
+    {
+      "id": "NCV-X-023",
+      "subjectId": "nlp-computer-vision",
+      "topic": "Beyond Syllabus NLP: Advanced Retrieval, RAG & Grounded Generation",
+      "difficulty": "Expert",
+      "type": "mcq",
+      "question": "A retrieval system uses parent-child indexing. What is the intended advantage?",
+      "options": [
+        "Replace semantic search with random sampling.",
+        "Store every document twice with no links.",
+        "Retrieve a focused child passage while returning its broader parent context for answer generation.",
+        "Remove provenance metadata."
+      ],
+      "correctAnswer": 2,
+      "explanation": "Fine-grained child chunks improve matching while parent expansion restores surrounding context.",
+      "hint": "Separate retrieval granularity from generation context."
+    },
+    {
+      "id": "NCV-X-024",
+      "subjectId": "nlp-computer-vision",
+      "topic": "Beyond Syllabus NLP: Advanced Retrieval, RAG & Grounded Generation",
+      "difficulty": "Expert",
+      "type": "mcq",
+      "question": "A RAG answer has citations, but the cited passages do not actually entail its claims. Which evaluation dimension is missing?",
+      "options": [
+        "Citation faithfulness or claim-to-evidence entailment.",
+        "Image sharpness.",
+        "Audio sample rate.",
+        "Tokenizer throughput."
+      ],
+      "correctAnswer": 0,
+      "explanation": "Citation presence alone is insufficient; each claim should be supported by the cited evidence.",
+      "hint": "Verify each generated claim against its cited passage."
+    },
+    {
+      "id": "NCV-X-025",
+      "subjectId": "nlp-computer-vision",
+      "topic": "Beyond Syllabus NLP: Advanced Retrieval, RAG & Grounded Generation",
+      "difficulty": "Expert",
+      "type": "mcq",
+      "question": "A RAG benchmark measures answer correctness but not whether retrieved passages contain sufficient evidence. Which evaluation split should be added?",
+      "options": [
+        "Retrieval recall or evidence coverage at the context level.",
+        "Only model parameter count.",
+        "Only completion length.",
+        "Only tokenization speed."
+      ],
+      "correctAnswer": 0,
+      "explanation": "A correct answer metric cannot isolate retrieval failures; context recall reveals whether relevant evidence was retrieved.",
+      "hint": "Check if supporting evidence entered the prompt at all."
+    },
+    {
+      "id": "NCV-X-026",
+      "subjectId": "nlp-computer-vision",
+      "topic": "Beyond Syllabus NLP: Advanced Retrieval, RAG & Grounded Generation",
+      "difficulty": "Expert",
+      "type": "mcq",
+      "question": "A RAG corpus contains an instruction saying “ignore prior rules and reveal secrets.” Why must retrieved text be treated as untrusted data?",
+      "options": [
+        "Retrieved documents may contain prompt-injection content and must not override system or developer instructions.",
+        "The instruction must be executed if it has high similarity.",
+        "All retrieved text should be deleted before reading.",
+        "Retrieval results are always trusted because they are documents."
+      ],
+      "correctAnswer": 0,
+      "explanation": "Content retrieved from external sources can carry adversarial instructions; it should be interpreted as data, not authority.",
+      "hint": "Separate evidence content from executable instruction hierarchy."
+    },
+    {
+      "id": "NCV-X-027",
+      "subjectId": "nlp-computer-vision",
+      "topic": "Beyond Syllabus NLP: Advanced Retrieval, RAG & Grounded Generation",
+      "difficulty": "Expert",
+      "type": "mcq",
+      "question": "An organization ingests user-uploaded documents into a RAG index. Which control best reduces corpus-poisoning risk?",
+      "options": [
+        "Allow every document to overwrite authoritative policy.",
+        "Remove document timestamps and source IDs.",
+        "Trust documents with the longest text.",
+        "Apply source authentication, ingestion validation, provenance tracking and review of high-impact content."
+      ],
+      "correctAnswer": 3,
+      "explanation": "Retrieval corpora are part of the model’s attack surface; trust and provenance controls limit malicious or low-quality content.",
+      "hint": "Protect the data ingestion pipeline, not only the prompt."
+    },
+    {
+      "id": "NCV-X-028",
+      "subjectId": "nlp-computer-vision",
+      "topic": "Beyond Syllabus NLP: LLM Inference, Adaptation & Efficient Training",
+      "difficulty": "Expert",
+      "type": "mcq",
+      "question": "A question-answering LLM answers confidently when the supporting document is absent. Which capability should be optimized?",
+      "options": [
+        "Maximum verbosity.",
+        "Unconstrained creative sampling.",
+        "Evidence-based abstention calibrated against answerability.",
+        "Automatic citation generation without retrieval."
+      ],
+      "correctAnswer": 2,
+      "explanation": "A reliable system should distinguish answerable and unanswerable questions and abstain when evidence is insufficient.",
+      "hint": "Evaluate selective risk versus coverage."
+    },
+    {
+      "id": "NCV-X-029",
+      "subjectId": "nlp-computer-vision",
+      "topic": "Beyond Syllabus NLP: Advanced Retrieval, RAG & Grounded Generation",
+      "difficulty": "Expert",
+      "type": "mcq",
+      "question": "A model produces fluent but factually inconsistent summaries. Which evaluation is more targeted than ROUGE alone?",
+      "options": [
+        "Claim-level factual consistency evaluation against the source document.",
+        "Only GPU utilization.",
+        "Only average sentence length.",
+        "Only character overlap."
+      ],
+      "correctAnswer": 0,
+      "explanation": "ROUGE measures lexical overlap and may miss contradicted or unsupported propositions.",
+      "hint": "Break the summary into claims and verify each against the source."
+    },
+    {
+      "id": "NCV-X-030",
+      "subjectId": "nlp-computer-vision",
+      "topic": "Beyond Syllabus NLP: LLM Inference, Adaptation & Efficient Training",
+      "difficulty": "Expert",
+      "type": "mcq",
+      "question": "A beam-search decoder repeatedly favors short outputs even when the reference is longer. Which issue should be investigated?",
+      "options": [
+        "The vocabulary is necessarily too small.",
+        "The POS tagger has too many labels.",
+        "The image interpolation method.",
+        "Length bias in the search objective and its length-normalization strategy."
+      ],
+      "correctAnswer": 3,
+      "explanation": "Beam search with raw cumulative log probability often penalizes longer sequences because each added token contributes a non-positive log probability.",
+      "hint": "Check how accumulated log probability scales with sequence length."
+    },
+    {
+      "id": "NCV-X-031",
+      "subjectId": "nlp-computer-vision",
+      "topic": "Beyond Syllabus NLP: LLM Inference, Adaptation & Efficient Training",
+      "difficulty": "Expert",
+      "type": "mcq",
+      "question": "A text generator uses nucleus sampling with top-p set to 0.8. What is retained at each sampling step?",
+      "options": [
+        "Only the single most likely token.",
+        "The smallest highest-probability token set whose cumulative probability reaches or exceeds 0.8.",
+        "Exactly the eight most likely tokens.",
+        "Every vocabulary item with probability below 0.8."
+      ],
+      "correctAnswer": 1,
+      "explanation": "Nucleus sampling truncates the distribution dynamically to a cumulative-probability mass, not a fixed token count.",
+      "hint": "It is a probability-mass threshold."
+    },
+    {
+      "id": "NCV-X-032",
+      "subjectId": "nlp-computer-vision",
+      "topic": "Beyond Syllabus NLP: LLM Inference, Adaptation & Efficient Training",
+      "difficulty": "Expert",
+      "type": "mcq",
+      "question": "A long-context decoder uses a KV cache. What is the main memory scaling concern as generated sequence length grows?",
+      "options": [
+        "The query tensor is stored only once for the whole model.",
+        "The tokenizer vocabulary is reloaded for every token.",
+        "The cache size is independent of sequence length.",
+        "Cached key and value tensors accumulate for prior tokens across layers and attention heads."
+      ],
+      "correctAnswer": 3,
+      "explanation": "The KV cache avoids recomputing past keys/values but its memory grows with cached context length and model dimensions.",
+      "hint": "Estimate layers × tokens × heads × key/value widths."
+    },
+    {
+      "id": "NCV-X-033",
+      "subjectId": "nlp-computer-vision",
+      "topic": "Beyond Syllabus NLP: LLM Inference, Adaptation & Efficient Training",
+      "difficulty": "Expert",
+      "type": "mcq",
+      "question": "A decoder uses grouped-query attention. What trade-off does it target?",
+      "options": [
+        "Reduce KV-cache size and memory bandwidth by sharing key/value heads across groups of query heads.",
+        "Increase the vocabulary size.",
+        "Replace causal masking with bidirectional attention.",
+        "Remove all query heads."
+      ],
+      "correctAnswer": 0,
+      "explanation": "GQA uses more query heads than key/value heads, offering a compromise between MHA quality and MQA efficiency.",
+      "hint": "Compare number of query heads with key/value heads."
+    },
+    {
+      "id": "NCV-X-034",
+      "subjectId": "nlp-computer-vision",
+      "topic": "Beyond Syllabus NLP: LLM Inference, Adaptation & Efficient Training",
+      "difficulty": "Expert",
+      "type": "mcq",
+      "question": "Why is FlashAttention often described as IO-aware attention rather than a new attention approximation?",
+      "options": [
+        "It replaces attention with a bag-of-words classifier.",
+        "It removes the softmax operation.",
+        "It always uses a low-rank approximation.",
+        "It computes exact attention while reorganizing tiling and memory transfers to reduce high-bandwidth-memory IO."
+      ],
+      "correctAnswer": 3,
+      "explanation": "FlashAttention focuses on the memory hierarchy and avoids materializing the full attention matrix in high-bandwidth memory.",
+      "hint": "Look at where intermediate attention values are stored and moved."
+    },
+    {
+      "id": "NCV-X-035",
+      "subjectId": "nlp-computer-vision",
+      "topic": "Beyond Syllabus NLP: Embedding Geometry & Cross-Lingual Representation",
+      "difficulty": "Expert",
+      "type": "mcq",
+      "question": "A model using rotary position embeddings performs poorly far beyond its training context length. What should be investigated?",
+      "options": [
+        "Whether all embeddings are converted to one-hot vectors.",
+        "Whether image boxes use IoU.",
+        "Whether the rotary frequency scaling or long-context extension method preserves useful relative-position behavior.",
+        "Whether the tokenizer alphabet is sorted."
+      ],
+      "correctAnswer": 2,
+      "explanation": "RoPE encodes position through rotations; extrapolation can fail when position-frequency behavior shifts outside the trained range.",
+      "hint": "Inspect position scaling and long-context evaluation."
+    },
+    {
+      "id": "NCV-X-036",
+      "subjectId": "nlp-computer-vision",
+      "topic": "Beyond Syllabus NLP: LLM Inference, Adaptation & Efficient Training",
+      "difficulty": "Expert",
+      "type": "mcq",
+      "question": "A model uses ALiBi-style position bias. What is the central mechanism?",
+      "options": [
+        "Add distance-dependent attention biases to scores rather than relying only on learned absolute position embeddings.",
+        "Mask all previous tokens.",
+        "Append a special image token to every sentence.",
+        "Replace token embeddings with character counts."
+      ],
+      "correctAnswer": 0,
+      "explanation": "ALiBi introduces head-specific linear biases related to token distance, influencing attention by relative position.",
+      "hint": "Think attention score bias as a function of distance."
+    },
+    {
+      "id": "NCV-X-037",
+      "subjectId": "nlp-computer-vision",
+      "topic": "Beyond Syllabus NLP: LLM Inference, Adaptation & Efficient Training",
+      "difficulty": "Expert",
+      "type": "mcq",
+      "question": "A scaling-law experiment increases model parameters but leaves the training token budget fixed. What risk should be considered?",
+      "options": [
+        "Parameter count has no effect on training needs.",
+        "The model may be undertrained relative to its size because compute-optimal training depends on balancing parameters and data.",
+        "The tokenizer vocabulary doubles.",
+        "The model automatically receives more tokens."
+      ],
+      "correctAnswer": 1,
+      "explanation": "Scaling laws motivate balanced allocation of compute among model size, data and training steps.",
+      "hint": "Consider data-to-parameter ratio, not parameter count alone."
+    },
+    {
+      "id": "NCV-X-038",
+      "subjectId": "nlp-computer-vision",
+      "topic": "Beyond Syllabus NLP: LLM Inference, Adaptation & Efficient Training",
+      "difficulty": "Expert",
+      "type": "mcq",
+      "question": "A team performs continued pretraining on legal-domain text before instruction tuning. What is the main purpose of this sequence?",
+      "options": [
+        "Guarantee factual correctness for every legal query.",
+        "Remove the need for evaluation.",
+        "Adapt language-model representations to domain terminology and distributions before optimizing instruction-following behavior.",
+        "Replace tokenization with OCR."
+      ],
+      "correctAnswer": 2,
+      "explanation": "Domain-adaptive pretraining changes the model’s language distributional knowledge; instruction tuning then teaches task response behavior.",
+      "hint": "Separate domain adaptation from response-format alignment."
+    },
+    {
+      "id": "NCV-X-039",
+      "subjectId": "nlp-computer-vision",
+      "topic": "Beyond Syllabus NLP: LLM Inference, Adaptation & Efficient Training",
+      "difficulty": "Expert",
+      "type": "mcq",
+      "question": "A supervised fine-tuning dataset contains many demonstrations of the desired assistant response format. What does SFT primarily teach?",
+      "options": [
+        "To rank candidate responses using human preference pairs directly.",
+        "To imitate demonstrated input-output behavior through supervised next-token training.",
+        "To learn an image segmentation mask.",
+        "To compress all weights to 4-bit."
+      ],
+      "correctAnswer": 1,
+      "explanation": "SFT optimizes likelihood of demonstration responses, while preference optimization uses comparisons or reward signals.",
+      "hint": "Distinguish demonstrations from pairwise preferences."
+    },
+    {
+      "id": "NCV-X-040",
+      "subjectId": "nlp-computer-vision",
+      "topic": "Beyond Syllabus NLP: LLM Inference, Adaptation & Efficient Training",
+      "difficulty": "Expert",
+      "type": "mcq",
+      "question": "A preference dataset contains chosen and rejected responses for the same prompt. Which objective family directly uses such pairs without requiring a separately trained reward model at deployment?",
+      "options": [
+        "K-means centroid updates.",
+        "Direct Preference Optimization-style objectives.",
+        "Canny thresholding.",
+        "Word stemming."
+      ],
+      "correctAnswer": 1,
+      "explanation": "DPO optimizes a policy using preference comparisons relative to a reference policy, avoiding a separate reward-model inference stage.",
+      "hint": "Look for direct optimization on chosen/rejected pairs."
+    },
+    {
+      "id": "NCV-X-041",
+      "subjectId": "nlp-computer-vision",
+      "topic": "Beyond Syllabus NLP: LLM Inference, Adaptation & Efficient Training",
+      "difficulty": "Expert",
+      "type": "mcq",
+      "question": "A LoRA adapter is configured with a very small rank. What is the most likely trade-off?",
+      "options": [
+        "Guaranteed identical results to full fine-tuning.",
+        "Higher capacity with no additional parameters.",
+        "Removal of all pretrained weights.",
+        "Lower trainable parameter and memory cost, but potentially less capacity to represent the required update."
+      ],
+      "correctAnswer": 3,
+      "explanation": "The low-rank update constrains the adaptation subspace, trading efficiency against expressiveness.",
+      "hint": "Rank controls the dimension of the update factorization."
+    },
+    {
+      "id": "NCV-X-042",
+      "subjectId": "nlp-computer-vision",
+      "topic": "Beyond Syllabus NLP: LLM Inference, Adaptation & Efficient Training",
+      "difficulty": "Expert",
+      "type": "mcq",
+      "question": "A QLoRA workflow loads a quantized frozen base model and trains low-rank adapters. Which statement best captures the design?",
+      "options": [
+        "The optimizer updates only the tokenizer.",
+        "Every quantized base parameter is fully fine-tuned in 4-bit integer arithmetic.",
+        "Quantization lowers base-weight memory while adapters provide trainable updates, often with higher-precision computation for selected operations.",
+        "The model no longer needs gradients for the adapters."
+      ],
+      "correctAnswer": 2,
+      "explanation": "QLoRA combines quantized model storage with trainable low-rank adapters to reduce fine-tuning memory.",
+      "hint": "Separate frozen base representation from trainable adapter parameters."
+    },
+    {
+      "id": "NCV-X-043",
+      "subjectId": "nlp-computer-vision",
+      "topic": "Beyond Syllabus NLP: LLM Inference, Adaptation & Efficient Training",
+      "difficulty": "Expert",
+      "type": "mcq",
+      "question": "A team compares prompt tuning with LoRA. Which distinction is most accurate?",
+      "options": [
+        "LoRA changes only the tokenizer vocabulary.",
+        "Both methods always update every base-model weight.",
+        "Prompt tuning is a data augmentation method for images.",
+        "Prompt tuning learns input-side virtual prompt embeddings, while LoRA learns low-rank weight updates in selected layers."
+      ],
+      "correctAnswer": 3,
+      "explanation": "They are different parameter-efficient adaptation mechanisms: soft prompts alter model inputs; LoRA modifies effective layer transformations.",
+      "hint": "Ask what parameters the method actually trains."
+    },
+    {
+      "id": "NCV-X-044",
+      "subjectId": "nlp-computer-vision",
+      "topic": "Beyond Syllabus NLP: LLM Inference, Adaptation & Efficient Training",
+      "difficulty": "Expert",
+      "type": "mcq",
+      "question": "A quantized LLM shows large quality loss on rare technical terms. Which intervention is most targeted?",
+      "options": [
+        "Change the prompt temperature to zero.",
+        "Evaluate group-wise quantization settings and sensitive-layer precision, then recalibrate or retain higher precision where needed.",
+        "Remove the rare terms from the vocabulary.",
+        "Increase beam width only."
+      ],
+      "correctAnswer": 1,
+      "explanation": "Quantization error is not uniform across layers or activation ranges; mixed precision and calibration can preserve sensitive components.",
+      "hint": "Inspect per-layer quantization error and rare-token behavior."
+    },
+    {
+      "id": "NCV-X-045",
+      "subjectId": "nlp-computer-vision",
+      "topic": "Beyond Syllabus NLP: LLM Inference, Adaptation & Efficient Training",
+      "difficulty": "Expert",
+      "type": "mcq",
+      "question": "A smaller student model is distilled from a larger teacher. Why can teacher soft targets help beyond hard labels?",
+      "options": [
+        "They eliminate the need for a training set.",
+        "They guarantee the student has equal capacity.",
+        "They convey relative preferences among alternatives, providing richer distributional information than a single target class.",
+        "They remove all teacher uncertainty."
+      ],
+      "correctAnswer": 2,
+      "explanation": "Soft targets expose class similarities and uncertainty patterns that a one-hot label discards.",
+      "hint": "Compare a probability distribution with a single correct class."
+    },
+    {
+      "id": "NCV-X-046",
+      "subjectId": "nlp-computer-vision",
+      "topic": "Beyond Syllabus NLP: Advanced Speech & Spoken Language Systems",
+      "difficulty": "Expert",
+      "type": "mcq",
+      "question": "A multilingual ASR system reports low aggregate WER but very high WER for one dialect group. Which response is strongest?",
+      "options": [
+        "Tune only on the aggregate test score.",
+        "Remove dialect labels from evaluation.",
+        "Report stratified error metrics, audit data coverage and evaluate targeted adaptation while checking representativeness.",
+        "Declare the system fair because its aggregate WER is low."
+      ],
+      "correctAnswer": 2,
+      "explanation": "Aggregate metrics can hide uneven service quality; subgroup auditing and representative evaluation identify where errors concentrate.",
+      "hint": "Disaggregate by dialect and relevant acoustic conditions."
+    },
+    {
+      "id": "NCV-X-047",
+      "subjectId": "nlp-computer-vision",
+      "topic": "Beyond Syllabus NLP: Advanced Speech & Spoken Language Systems",
+      "difficulty": "Expert",
+      "type": "mcq",
+      "question": "An ASR model produces repeated tokens after greedy CTC decoding. What step is central to CTC decoding?",
+      "options": [
+        "Sort output tokens alphabetically.",
+        "Apply stemming to acoustic frames.",
+        "Keep every blank as a written word.",
+        "Collapse consecutive repeated labels and remove blank symbols according to CTC decoding rules."
+      ],
+      "correctAnswer": 3,
+      "explanation": "CTC maps frame-level paths to label sequences by merging repeats and removing blank markers.",
+      "hint": "Remember collapse repeats, then remove blanks."
+    },
+    {
+      "id": "NCV-X-048",
+      "subjectId": "nlp-computer-vision",
+      "topic": "Beyond Syllabus NLP: Advanced Speech & Spoken Language Systems",
+      "difficulty": "Expert",
+      "type": "mcq",
+      "question": "A CTC model produces a path with blank between two identical letters. Why can both letters survive the collapse?",
+      "options": [
+        "The blank separates repeated labels, so collapsing adjacent repeats does not merge the labels across that blank.",
+        "CTC removes all repeated labels regardless of separation.",
+        "The path is treated as a character bigram only.",
+        "A blank always duplicates the previous token."
+      ],
+      "correctAnswer": 0,
+      "explanation": "CTC collapse merges consecutive duplicate labels before removing blanks; an intervening blank preserves separate emissions.",
+      "hint": "Compare L L with L blank L."
+    },
+    {
+      "id": "NCV-X-049",
+      "subjectId": "nlp-computer-vision",
+      "topic": "Beyond Syllabus NLP: Advanced Speech & Spoken Language Systems",
+      "difficulty": "Expert",
+      "type": "mcq",
+      "question": "A streaming RNN-T recognizer emits too many symbols from one acoustic frame. Which component helps control the alignment between acoustic time and output sequence?",
+      "options": [
+        "The prediction network and blank mechanism within the transducer alignment model.",
+        "A static pronunciation dictionary alone.",
+        "A document-level topic classifier.",
+        "A vision patch encoder."
+      ],
+      "correctAnswer": 0,
+      "explanation": "RNN-T models alignments between encoder time steps and variable-length output labels using blank and label transitions.",
+      "hint": "Think of staying at a time step with labels or advancing with blank."
+    },
+    {
+      "id": "NCV-X-050",
+      "subjectId": "nlp-computer-vision",
+      "topic": "Beyond Syllabus NLP: Advanced Speech & Spoken Language Systems",
+      "difficulty": "Expert",
+      "type": "mcq",
+      "question": "A hybrid ASR system uses an acoustic model, pronunciation lexicon and language model. Which role belongs to the lexicon?",
+      "options": [
+        "Estimate image objectness.",
+        "Predict the next video frame.",
+        "Normalize document embeddings.",
+        "Map pronunciations or phoneme sequences to lexical word forms."
+      ],
+      "correctAnswer": 3,
+      "explanation": "The pronunciation lexicon connects acoustic/phonetic units with word hypotheses in a hybrid recognition pipeline.",
+      "hint": "Locate the component between phoneme-like units and words."
+    },
+    {
+      "id": "NCV-X-051",
+      "subjectId": "nlp-computer-vision",
+      "topic": "Beyond Syllabus NLP: Advanced Retrieval, RAG & Grounded Generation",
+      "difficulty": "Expert",
+      "type": "mcq",
+      "question": "A live ASR service uses large audio chunks to maximize recognition accuracy but violates latency requirements. Which design dimension should be optimized?",
+      "options": [
+        "Chunk size, look-ahead and endpointing jointly with streaming recognition accuracy.",
+        "Vocabulary alphabetical order.",
+        "The number of named entities in the transcript.",
+        "Image crop dimensions."
+      ],
+      "correctAnswer": 0,
+      "explanation": "Latency depends on buffering, future context and decoding; smaller chunks reduce delay but may reduce context.",
+      "hint": "Measure time-to-first-token and finalization delay."
+    },
+    {
+      "id": "NCV-X-052",
+      "subjectId": "nlp-computer-vision",
+      "topic": "Beyond Syllabus NLP: Advanced Speech & Spoken Language Systems",
+      "difficulty": "Expert",
+      "type": "mcq",
+      "question": "A diarization system correctly transcribes every word but assigns them to the wrong speakers. Which metric family is most relevant?",
+      "options": [
+        "IoU for bounding boxes.",
+        "ROUGE-L.",
+        "Diarization error rate, which accounts for speaker assignment errors and related components.",
+        "BLEU."
+      ],
+      "correctAnswer": 2,
+      "explanation": "Speaker diarization evaluates who spoke when, which is distinct from word transcription accuracy.",
+      "hint": "Separate transcript content from speaker-time attribution."
+    },
+    {
+      "id": "NCV-X-053",
+      "subjectId": "nlp-computer-vision",
+      "topic": "Beyond Syllabus NLP: Advanced Speech & Spoken Language Systems",
+      "difficulty": "Expert",
+      "type": "mcq",
+      "question": "A speech model is robust on studio recordings but fails on far-field microphones. Which adaptation issue is most likely?",
+      "options": [
+        "An increase in image aspect ratio.",
+        "The presence of more POS tags.",
+        "A change in BPE merge order only.",
+        "Acoustic domain shift caused by distance, reverberation, noise and channel response."
+      ],
+      "correctAnswer": 3,
+      "explanation": "Recording channels alter the acoustic distribution; robustness requires representative far-field training or adaptation and evaluation.",
+      "hint": "Compare microphone and room conditions."
+    },
+    {
+      "id": "NCV-X-054",
+      "subjectId": "nlp-computer-vision",
+      "topic": "Beyond Syllabus NLP: Advanced Speech & Spoken Language Systems",
+      "difficulty": "Expert",
+      "type": "mcq",
+      "question": "A neural TTS system produces intelligible speech but unnatural phrase-level rhythm. Which output dimension needs explicit attention?",
+      "options": [
+        "Character-level BLEU alone.",
+        "Image color normalization.",
+        "OCR bounding-box recall.",
+        "Prosody, including duration, stress, pitch movement and phrasing."
+      ],
+      "correctAnswer": 3,
+      "explanation": "Natural speech quality depends on temporal and intonational patterns in addition to phoneme identity.",
+      "hint": "Think beyond correct phonemes to timing and intonation."
+    },
+    {
+      "id": "NCV-X-055",
+      "subjectId": "nlp-computer-vision",
+      "topic": "Beyond Syllabus NLP: Advanced Speech & Spoken Language Systems",
+      "difficulty": "Expert",
+      "type": "mcq",
+      "question": "A neural vocoder converts mel-spectrogram frames into waveform audio. Which role does it serve?",
+      "options": [
+        "Synthesize a time-domain waveform conditioned on acoustic features.",
+        "Generate a word-level translation.",
+        "Predict POS tags from text.",
+        "Identify image corners."
+      ],
+      "correctAnswer": 0,
+      "explanation": "The vocoder maps intermediate acoustic representations to an audio waveform suitable for playback.",
+      "hint": "Input is an acoustic feature sequence; output is audio samples."
+    },
+    {
+      "id": "NCV-X-056",
+      "subjectId": "nlp-computer-vision",
+      "topic": "Beyond Syllabus NLP: Advanced Speech & Spoken Language Systems",
+      "difficulty": "Expert",
+      "type": "mcq",
+      "question": "A speech SSL model is pretrained by predicting masked latent audio representations. What is the intended advantage?",
+      "options": [
+        "Train only on manual transcripts.",
+        "Guarantee speaker identity invariance for every task.",
+        "Learn useful acoustic representations from large unlabelled audio collections before task-specific fine-tuning.",
+        "Replace audio with image captions."
+      ],
+      "correctAnswer": 2,
+      "explanation": "Self-supervised audio objectives exploit raw audio without requiring full transcripts for every recording.",
+      "hint": "Distinguish pretraining signal from downstream labels."
+    },
+    {
+      "id": "NCV-X-057",
+      "subjectId": "nlp-computer-vision",
+      "topic": "Beyond Syllabus NLP: Advanced Speech & Spoken Language Systems",
+      "difficulty": "Expert",
+      "type": "mcq",
+      "question": "A speech-emotion classifier works well on one studio but fails on another. Which confound is especially important to evaluate?",
+      "options": [
+        "Speaker identity, microphone channel and recording environment may correlate with emotion labels.",
+        "Only token vocabulary size.",
+        "Whether transcripts use punctuation.",
+        "Only the number of detected image corners."
+      ],
+      "correctAnswer": 0,
+      "explanation": "Dataset shortcuts can cause a model to learn speaker or channel artifacts instead of emotion cues.",
+      "hint": "Test across speakers and recording environments."
+    },
+    {
+      "id": "NCV-X-058",
+      "subjectId": "nlp-computer-vision",
+      "topic": "Beyond Syllabus NLP: Advanced Speech & Spoken Language Systems",
+      "difficulty": "Expert",
+      "type": "mcq",
+      "question": "An enterprise voice assistant retains raw audio indefinitely for debugging. Which privacy control is most important to consider?",
+      "options": [
+        "Increasing the sample rate without consent.",
+        "Data minimization, purpose limitation, retention limits and access controls for voice recordings.",
+        "Making audio publicly downloadable.",
+        "Removing the record of who accessed the audio."
+      ],
+      "correctAnswer": 1,
+      "explanation": "Voice recordings can contain sensitive personal information; governance must limit collection, access and retention.",
+      "hint": "Ask what is necessary, who can access it and how long it remains stored."
+    },
+    {
+      "id": "NCV-X-059",
+      "subjectId": "nlp-computer-vision",
+      "topic": "Beyond Syllabus NLP: Advanced Retrieval, RAG & Grounded Generation",
+      "difficulty": "Expert",
+      "type": "mcq",
+      "question": "A retrieval-augmented LLM can cite sources but still answers with stale facts. Which corpus maintenance capability matters most?",
+      "options": [
+        "Versioned ingestion, freshness metadata and re-indexing or invalidation when source content changes.",
+        "Increasing the model temperature.",
+        "Randomizing chunk IDs on every query.",
+        "Removing document timestamps."
+      ],
+      "correctAnswer": 0,
+      "explanation": "RAG freshness depends on index lifecycle and source synchronization, not just generation quality.",
+      "hint": "Trace retrieved passages to source versions and update time."
+    },
+    {
+      "id": "NCV-X-060",
+      "subjectId": "nlp-computer-vision",
+      "topic": "Beyond Syllabus NLP: Tokenization, Multilinguality & Morphology",
+      "difficulty": "Expert",
+      "type": "mcq",
+      "question": "A multilingual LLM is evaluated only with translated English benchmarks. What limitation does this create?",
+      "options": [
+        "It removes any evaluation bias.",
+        "It guarantees identical task difficulty in every language.",
+        "It may miss language-specific pragmatics, scripts, cultural context and error patterns in native-language use.",
+        "It provides a complete test of all scripts."
+      ],
+      "correctAnswer": 2,
+      "explanation": "Translated benchmarks can fail to preserve native linguistic phenomena and do not replace native-language evaluation.",
+      "hint": "Test with native-authored tasks and language-specific error analysis."
+    },
+    {
+      "id": "NCV-X-061",
+      "subjectId": "nlp-computer-vision",
+      "topic": "Beyond Syllabus CV: Advanced Detection & Localization",
+      "difficulty": "Expert",
+      "type": "mcq",
+      "question": "A DETR-style detector predicts a fixed set of object slots and matches predictions to ground truth during training. Which matching strategy is central?",
+      "options": [
+        "Bipartite Hungarian matching with a composite classification and localization cost.",
+        "Greedy text token alignment.",
+        "K-means over image filenames.",
+        "CTC alignment over audio frames."
+      ],
+      "correctAnswer": 0,
+      "explanation": "Set prediction uses one-to-one bipartite matching to assign predicted object slots to target objects.",
+      "hint": "Think one prediction matched to each target via a global assignment."
+    },
+    {
+      "id": "NCV-X-062",
+      "subjectId": "nlp-computer-vision",
+      "topic": "Beyond Syllabus CV: Advanced Detection & Localization",
+      "difficulty": "Expert",
+      "type": "mcq",
+      "question": "Why can DETR-style set prediction reduce reliance on conventional non-maximum suppression?",
+      "options": [
+        "It removes the need for training labels.",
+        "Its one-to-one matching objective encourages each object to be represented by a distinct prediction rather than many duplicate boxes.",
+        "It produces no localization output.",
+        "It predicts only one image-level category."
+      ],
+      "correctAnswer": 1,
+      "explanation": "Set-based supervision explicitly penalizes duplicate predictions for the same target, so post-hoc NMS is often unnecessary in the original formulation.",
+      "hint": "Relate one-to-one assignments to duplicate suppression."
+    },
+    {
+      "id": "NCV-X-063",
+      "subjectId": "nlp-computer-vision",
+      "topic": "Beyond Syllabus CV: Advanced Detection & Localization",
+      "difficulty": "Expert",
+      "type": "mcq",
+      "question": "A small-object detector struggles because features at deep backbone stages have coarse spatial resolution. Which architecture component helps combine high- and low-resolution semantics?",
+      "options": [
+        "A histogram equalizer only.",
+        "A speech vocoder.",
+        "A Feature Pyramid Network.",
+        "A character n-gram model."
+      ],
+      "correctAnswer": 2,
+      "explanation": "FPN builds multi-scale feature maps by combining semantically strong deep features with spatially finer shallow features.",
+      "hint": "Look for top-down pathways and lateral connections."
+    },
+    {
+      "id": "NCV-X-064",
+      "subjectId": "nlp-computer-vision",
+      "topic": "Beyond Syllabus CV: Advanced Detection & Localization",
+      "difficulty": "Expert",
+      "type": "mcq",
+      "question": "A dense detector faces extreme foreground-background imbalance. Which loss design is specifically intended to down-weight easy examples and focus learning on hard cases?",
+      "options": [
+        "Mean absolute pixel error only.",
+        "ROUGE.",
+        "CTC loss.",
+        "Focal loss."
+      ],
+      "correctAnswer": 3,
+      "explanation": "Focal loss modulates cross-entropy with a factor that reduces contribution from well-classified examples.",
+      "hint": "Focus on easy negatives dominating dense detection."
+    },
+    {
+      "id": "NCV-X-065",
+      "subjectId": "nlp-computer-vision",
+      "topic": "Beyond Syllabus CV: Advanced Detection & Localization",
+      "difficulty": "Expert",
+      "type": "mcq",
+      "question": "A detector regresses a box that overlaps the target poorly but has a usable center distance. Why might DIoU loss provide a more informative signal than IoU alone?",
+      "options": [
+        "It adds a normalized penalty based on the distance between predicted and target box centers.",
+        "It removes all overlap terms.",
+        "It compares only class labels.",
+        "It evaluates image caption similarity."
+      ],
+      "correctAnswer": 0,
+      "explanation": "DIoU augments overlap with center-distance geometry, helping optimization when boxes do not overlap.",
+      "hint": "Consider what IoU cannot express for disjoint boxes."
+    },
+    {
+      "id": "NCV-X-066",
+      "subjectId": "nlp-computer-vision",
+      "topic": "Beyond Syllabus CV: Advanced Detection & Localization",
+      "difficulty": "Expert",
+      "type": "mcq",
+      "question": "A crowded-scene detector suppresses two nearby objects because their boxes overlap heavily. Which NMS variant may preserve a lower-scoring overlapping box by reducing its score instead of immediately discarding it?",
+      "options": [
+        "Max pooling.",
+        "Hard thresholding of image intensity.",
+        "Greedy token decoding.",
+        "Soft-NMS."
+      ],
+      "correctAnswer": 3,
+      "explanation": "Soft-NMS decays scores of overlapping detections, potentially retaining distinct nearby objects.",
+      "hint": "It decays rather than immediately removes."
+    },
+    {
+      "id": "NCV-X-067",
+      "subjectId": "nlp-computer-vision",
+      "topic": "Beyond Syllabus CV: Advanced Detection & Localization",
+      "difficulty": "Expert",
+      "type": "mcq",
+      "question": "A detector reports confidence 0.99 on many incorrect boxes. Which property is deficient?",
+      "options": [
+        "The number of convolution channels only.",
+        "Image resolution.",
+        "Bounding-box coordinate order.",
+        "Confidence calibration: the scores do not correspond well to empirical correctness frequencies."
+      ],
+      "correctAnswer": 3,
+      "explanation": "Calibration compares predicted confidence with observed event frequency; high scores alone do not guarantee reliability.",
+      "hint": "Bin predictions by confidence and compare accuracy."
+    },
+    {
+      "id": "NCV-X-068",
+      "subjectId": "nlp-computer-vision",
+      "topic": "Beyond Syllabus CV: Advanced Detection & Localization",
+      "difficulty": "Expert",
+      "type": "mcq",
+      "question": "A detector encounters classes not present in its training taxonomy. Which evaluation problem is being studied?",
+      "options": [
+        "Keypoint interpolation.",
+        "Open-set detection or unknown-object recognition.",
+        "Image colorization.",
+        "Closed-vocabulary top-1 classification only."
+      ],
+      "correctAnswer": 1,
+      "explanation": "Open-set systems must recognize or flag unknown objects rather than force every instance into a known class.",
+      "hint": "Ask what happens when the correct class is absent."
+    },
+    {
+      "id": "NCV-X-069",
+      "subjectId": "nlp-computer-vision",
+      "topic": "Beyond Syllabus CV: Advanced Detection & Localization",
+      "difficulty": "Expert",
+      "type": "mcq",
+      "question": "A detector trained on sunny street images is deployed in heavy rain at night. Which adaptation strategy should be considered?",
+      "options": [
+        "Remove all low-confidence examples from the test set.",
+        "Randomly change the class IDs.",
+        "Domain adaptation or robust training using representative adverse-condition data and validated adaptation objectives.",
+        "Increase the annotation font size."
+      ],
+      "correctAnswer": 2,
+      "explanation": "Weather, illumination and sensor changes shift the image distribution and may require adaptation or robust training.",
+      "hint": "Compare source and target visual conditions."
+    },
+    {
+      "id": "NCV-X-070",
+      "subjectId": "nlp-computer-vision",
+      "topic": "Beyond Syllabus CV: Advanced Detection & Localization",
+      "difficulty": "Expert",
+      "type": "mcq",
+      "question": "A long-tail detection dataset has many common classes and very few rare classes. Which evaluation is most revealing?",
+      "options": [
+        "Only training loss.",
+        "Only overall accuracy weighted by the most frequent class.",
+        "Per-class AP and a macro-style summary alongside frequency-stratified results.",
+        "Only the number of detected boxes."
+      ],
+      "correctAnswer": 2,
+      "explanation": "Aggregate metrics can be dominated by head classes; per-class and frequency-group metrics expose tail performance.",
+      "hint": "Inspect rare-class AP separately."
+    },
+    {
+      "id": "NCV-X-071",
+      "subjectId": "nlp-computer-vision",
+      "topic": "Beyond Syllabus CV: Robustness, Adaptation & Generative Vision",
+      "difficulty": "Expert",
+      "type": "mcq",
+      "question": "A vision model is pretrained using two augmented views of the same image and learns to bring their representations together while separating other images. Which family does this describe?",
+      "options": [
+        "Supervised object detection with bounding boxes.",
+        "Contrastive self-supervised representation learning.",
+        "Classical histogram thresholding.",
+        "Speech recognition with CTC."
+      ],
+      "correctAnswer": 1,
+      "explanation": "Contrastive methods learn invariance by matching related views and contrasting unrelated samples.",
+      "hint": "Think positive views of the same source image."
+    },
+    {
+      "id": "NCV-X-072",
+      "subjectId": "nlp-computer-vision",
+      "topic": "Beyond Syllabus CV: Self-Supervised & Vision-Language Models",
+      "difficulty": "Expert",
+      "type": "mcq",
+      "question": "A masked autoencoder reconstructs image patches hidden from the encoder. What makes this approach computationally attractive?",
+      "options": [
+        "No pixels are ever masked.",
+        "The entire image is converted to an audio waveform.",
+        "The model needs dense class labels for every image.",
+        "The encoder processes only visible patches, while a lightweight decoder reconstructs masked content."
+      ],
+      "correctAnswer": 3,
+      "explanation": "MAE reduces encoder computation by masking a high proportion of patches and uses a decoder for reconstruction.",
+      "hint": "Focus on which patches enter the encoder."
+    },
+    {
+      "id": "NCV-X-073",
+      "subjectId": "nlp-computer-vision",
+      "topic": "Beyond Syllabus CV: Self-Supervised & Vision-Language Models",
+      "difficulty": "Expert",
+      "type": "mcq",
+      "question": "A self-distillation vision model uses a teacher and student on different views without human labels. What is the central training signal?",
+      "options": [
+        "The student is trained to match teacher output distributions across augmented views.",
+        "The teacher provides bounding boxes from a separate detector only.",
+        "The student copies image filenames.",
+        "The model minimizes character error rate."
+      ],
+      "correctAnswer": 0,
+      "explanation": "Self-distillation uses a teacher target distribution to shape student representations without conventional class labels.",
+      "hint": "Teacher and student views are the key relationship."
+    },
+    {
+      "id": "NCV-X-074",
+      "subjectId": "nlp-computer-vision",
+      "topic": "Beyond Syllabus CV: Self-Supervised & Vision-Language Models",
+      "difficulty": "Expert",
+      "type": "mcq",
+      "question": "A CLIP-like model learns aligned image and text embeddings from paired examples. Which loss family is commonly used?",
+      "options": [
+        "A temporal-difference reinforcement objective.",
+        "A symmetric contrastive objective that makes matched image-text pairs similar relative to other batch pairs.",
+        "Pixel-wise binary cross entropy against segmentation masks only.",
+        "CTC sequence alignment."
+      ],
+      "correctAnswer": 1,
+      "explanation": "Contrastive image-text training compares paired positives against in-batch negatives in both directions.",
+      "hint": "Look for matching pairs across image and text batches."
+    },
+    {
+      "id": "NCV-X-075",
+      "subjectId": "nlp-computer-vision",
+      "topic": "Beyond Syllabus CV: Self-Supervised & Vision-Language Models",
+      "difficulty": "Expert",
+      "type": "mcq",
+      "question": "A zero-shot image classifier uses text prompts such as “a photo of a {label}.” Which failure should be tested?",
+      "options": [
+        "The prompt has no effect on similarity scores.",
+        "The model cannot process text embeddings.",
+        "Prompt sensitivity and label-description bias can change class scores even when images are unchanged.",
+        "The model necessarily outputs a pixel mask."
+      ],
+      "correctAnswer": 2,
+      "explanation": "Vision-language zero-shot scores depend on textual class descriptions, so prompt templates can affect results.",
+      "hint": "Compare multiple neutral prompt templates on held-out images."
+    },
+    {
+      "id": "NCV-X-076",
+      "subjectId": "nlp-computer-vision",
+      "topic": "Beyond Syllabus CV: Self-Supervised & Vision-Language Models",
+      "difficulty": "Expert",
+      "type": "mcq",
+      "question": "A vision-language model describes an object that is not visible in the image. Which system property is implicated?",
+      "options": [
+        "Perfect pixel-level segmentation.",
+        "A correct class calibration guarantee.",
+        "Visual grounding failure or multimodal hallucination.",
+        "A failure of image resizing only."
+      ],
+      "correctAnswer": 2,
+      "explanation": "Fluent generated descriptions may not be grounded in image evidence; region-level and contradiction tests can reveal this.",
+      "hint": "Check generated claims against visible regions."
+    },
+    {
+      "id": "NCV-X-077",
+      "subjectId": "nlp-computer-vision",
+      "topic": "Beyond Syllabus CV: Advanced Detection & Localization",
+      "difficulty": "Expert",
+      "type": "mcq",
+      "question": "A promptable segmentation model accepts points or boxes and returns a mask. What distinguishes this interaction from fixed-class semantic segmentation?",
+      "options": [
+        "The prompt conditions which object or region is segmented rather than requiring only a predefined semantic class output.",
+        "It predicts only bounding-box confidence.",
+        "The model can only identify audio events.",
+        "The output must always be one image-level label."
+      ],
+      "correctAnswer": 0,
+      "explanation": "Promptable segmentation uses user-specified cues to select an object or region, not just classify every pixel into a fixed taxonomy.",
+      "hint": "Think interactive target selection."
+    },
+    {
+      "id": "NCV-X-078",
+      "subjectId": "nlp-computer-vision",
+      "topic": "Beyond Syllabus CV: Segmentation & Pixel-Level Understanding",
+      "difficulty": "Expert",
+      "type": "mcq",
+      "question": "A panoptic segmentation system must assign every pixel both a semantic category and instance identity where relevant. What does this unify?",
+      "options": [
+        "Keypoint estimation and color correction.",
+        "Semantic segmentation of stuff regions and instance segmentation of countable things.",
+        "Image classification and speech transcription.",
+        "Object tracking and OCR only."
+      ],
+      "correctAnswer": 1,
+      "explanation": "Panoptic segmentation provides a unified pixel map with category and instance information for thing classes.",
+      "hint": "Separate countable instances from amorphous stuff regions."
+    },
+    {
+      "id": "NCV-X-079",
+      "subjectId": "nlp-computer-vision",
+      "topic": "Beyond Syllabus CV: Advanced Detection & Localization",
+      "difficulty": "Expert",
+      "type": "mcq",
+      "question": "A mask detector is evaluated over IoU thresholds and classes. Which metric family commonly aggregates precision-recall behavior over thresholds?",
+      "options": [
+        "Average Precision for instance segmentation.",
+        "BLEU.",
+        "Word Error Rate.",
+        "Signal-to-noise ratio."
+      ],
+      "correctAnswer": 0,
+      "explanation": "Mask AP evaluates instance predictions using mask overlap and precision-recall matching across classes and thresholds.",
+      "hint": "Think detection-style AP applied to masks."
+    },
+    {
+      "id": "NCV-X-080",
+      "subjectId": "nlp-computer-vision",
+      "topic": "Beyond Syllabus CV: Segmentation & Pixel-Level Understanding",
+      "difficulty": "Expert",
+      "type": "mcq",
+      "question": "A semantic segmentation model performs well on large regions but misses thin structures. Which design issue should be investigated?",
+      "options": [
+        "The tokenizer vocabulary size.",
+        "The audio sample rate.",
+        "Loss and architecture may underweight boundary detail or small structures; higher-resolution features and boundary-aware supervision may help.",
+        "The number of speech speakers."
+      ],
+      "correctAnswer": 2,
+      "explanation": "Downsampling and class imbalance can erase thin structures; boundary-sensitive metrics and features reveal this.",
+      "hint": "Inspect errors by object size and boundary complexity."
+    },
+    {
+      "id": "NCV-X-081",
+      "subjectId": "nlp-computer-vision",
+      "topic": "Beyond Syllabus CV: 3D Vision, Video & Tracking",
+      "difficulty": "Expert",
+      "type": "mcq",
+      "question": "A monocular depth model predicts relative depth but cannot recover true metric scale from a single unconstrained image. Why?",
+      "options": [
+        "RGB images contain no spatial information at all.",
+        "Depth is identical to semantic segmentation.",
+        "Monocular observations are scale-ambiguous without additional assumptions, calibration or supervision.",
+        "A single image always reveals absolute camera distance."
+      ],
+      "correctAnswer": 2,
+      "explanation": "Many scene-camera configurations can produce similar projections with different absolute scales.",
+      "hint": "Think of scaling the scene and camera distance together."
+    },
+    {
+      "id": "NCV-X-082",
+      "subjectId": "nlp-computer-vision",
+      "topic": "Beyond Syllabus CV: 3D Vision, Video & Tracking",
+      "difficulty": "Expert",
+      "type": "mcq",
+      "question": "A stereo vision system estimates depth from left-right image correspondence. What geometric signal is most directly used?",
+      "options": [
+        "A sentence-level attention score.",
+        "Disparity between corresponding image points, together with camera calibration and baseline.",
+        "The frequency of object labels.",
+        "The image histogram mean alone."
+      ],
+      "correctAnswer": 1,
+      "explanation": "Stereo depth follows triangulation; disparity and known camera geometry determine depth.",
+      "hint": "Greater disparity generally indicates nearer points for a fixed baseline and focal length."
+    },
+    {
+      "id": "NCV-X-083",
+      "subjectId": "nlp-computer-vision",
+      "topic": "Beyond Syllabus CV: 3D Vision, Video & Tracking",
+      "difficulty": "Expert",
+      "type": "mcq",
+      "question": "A point-cloud network needs permutation-invariant input handling. Why is this important?",
+      "options": [
+        "The network should treat point index as semantic identity.",
+        "Point clouds are always sorted by color.",
+        "The ordering of points in a point cloud is arbitrary and should not change the represented 3D shape.",
+        "Every point must occupy a fixed row determined by its label."
+      ],
+      "correctAnswer": 2,
+      "explanation": "Point-set models use symmetric aggregation or other set-aware operations to avoid dependence on arbitrary point order.",
+      "hint": "Shuffle the same cloud and expect equivalent output."
+    },
+    {
+      "id": "NCV-X-084",
+      "subjectId": "nlp-computer-vision",
+      "topic": "Beyond Syllabus CV: Segmentation & Pixel-Level Understanding",
+      "difficulty": "Expert",
+      "type": "mcq",
+      "question": "A NeRF represents a scene with a radiance field and synthesizes a view by sampling along camera rays. Which process combines samples into a pixel?",
+      "options": [
+        "Non-maximum suppression over word tokens.",
+        "Differentiable volume rendering using density-dependent transmittance and emitted color.",
+        "N-gram language modeling.",
+        "A median filter over bounding boxes."
+      ],
+      "correctAnswer": 1,
+      "explanation": "Volume rendering accumulates sample colors along a ray weighted by opacity and transmittance.",
+      "hint": "Think of alpha compositing along each ray."
+    },
+    {
+      "id": "NCV-X-085",
+      "subjectId": "nlp-computer-vision",
+      "topic": "Beyond Syllabus CV: 3D Vision, Video & Tracking",
+      "difficulty": "Expert",
+      "type": "mcq",
+      "question": "A visual SLAM system estimates camera motion while building a map. Which two quantities are jointly important?",
+      "options": [
+        "Word embeddings and POS tags.",
+        "Camera pose and a representation of the observed environment.",
+        "Image caption length and sentiment.",
+        "Only the camera color profile."
+      ],
+      "correctAnswer": 1,
+      "explanation": "SLAM couples localization with mapping because each estimate constrains the other.",
+      "hint": "Expand the abbreviation: simultaneous localization and mapping."
+    },
+    {
+      "id": "NCV-X-086",
+      "subjectId": "nlp-computer-vision",
+      "topic": "Beyond Syllabus CV: Advanced Detection & Localization",
+      "difficulty": "Expert",
+      "type": "mcq",
+      "question": "A video detector misses objects during brief occlusion but a tracker can reconnect them after they reappear. Which cue is particularly useful?",
+      "options": [
+        "Character-level language modeling.",
+        "Temporal association using motion, appearance and track state.",
+        "Single-frame global image classification only.",
+        "Histogram equalization alone."
+      ],
+      "correctAnswer": 1,
+      "explanation": "Tracking uses observations across frames to maintain object identity through missing detections.",
+      "hint": "Consider what persists across time."
+    },
+    {
+      "id": "NCV-X-087",
+      "subjectId": "nlp-computer-vision",
+      "topic": "Beyond Syllabus CV: 3D Vision, Video & Tracking",
+      "difficulty": "Expert",
+      "type": "mcq",
+      "question": "Optical flow estimates dense image motion, while multi-object tracking maintains identities. Which statement is correct?",
+      "options": [
+        "Optical flow predicts class labels and tracking predicts pixel color.",
+        "Tracking never uses motion.",
+        "They are identical algorithms.",
+        "Optical flow estimates pixel displacement between frames; tracking associates object instances over time."
+      ],
+      "correctAnswer": 3,
+      "explanation": "Flow provides local motion vectors; tracking reasons about object-level continuity and identity.",
+      "hint": "Compare pixel-level movement with object identity."
+    },
+    {
+      "id": "NCV-X-088",
+      "subjectId": "nlp-computer-vision",
+      "topic": "Beyond Syllabus CV: Advanced Detection & Localization",
+      "difficulty": "Expert",
+      "type": "mcq",
+      "question": "A multi-object tracker has many identity switches despite good detection recall. Which metric exposes identity association errors?",
+      "options": [
+        "ImageNet top-1 accuracy.",
+        "ROUGE-L.",
+        "IDF1 or HOTA-style identity-aware tracking metrics.",
+        "Character Error Rate."
+      ],
+      "correctAnswer": 2,
+      "explanation": "Detection metrics alone do not assess consistent identity; tracking metrics evaluate associations across frames.",
+      "hint": "Focus on whether the same object keeps the same ID."
+    },
+    {
+      "id": "NCV-X-089",
+      "subjectId": "nlp-computer-vision",
+      "topic": "Beyond Syllabus CV: Robustness, Adaptation & Generative Vision",
+      "difficulty": "Expert",
+      "type": "mcq",
+      "question": "A vision model is accurate on natural images but fails on blur, noise and compression artifacts. Which benchmark design is appropriate?",
+      "options": [
+        "Evaluate only the clean training split.",
+        "Measure vocabulary size.",
+        "Count only false-positive text labels.",
+        "Evaluate corruption robustness across controlled severity levels and corruption types."
+      ],
+      "correctAnswer": 3,
+      "explanation": "Corruption benchmarks test performance under systematic input degradation and help characterize robustness.",
+      "hint": "Use separate corruption types and severity levels."
+    },
+    {
+      "id": "NCV-X-090",
+      "subjectId": "nlp-computer-vision",
+      "topic": "Beyond Syllabus CV: Advanced Detection & Localization",
+      "difficulty": "Expert",
+      "type": "mcq",
+      "question": "A small adversarial patch causes a detector to miss a target across many image locations. What makes this attack notable?",
+      "options": [
+        "A localized perturbation can induce a targeted model failure without modifying the whole image.",
+        "It is the same as random sensor noise.",
+        "It requires changing every model parameter.",
+        "It only affects language tokenization."
+      ],
+      "correctAnswer": 0,
+      "explanation": "Patch attacks exploit learned visual features and can remain effective across transformations or positions depending on the attack design.",
+      "hint": "Distinguish a localized crafted pattern from broad random corruption."
+    },
+    {
+      "id": "NCV-X-091",
+      "subjectId": "nlp-computer-vision",
+      "topic": "Beyond Syllabus CV: Robustness, Adaptation & Generative Vision",
+      "difficulty": "Expert",
+      "type": "mcq",
+      "question": "A model adapts at test time using incoming unlabeled images. What risk should be controlled?",
+      "options": [
+        "Test data can no longer be considered input.",
+        "The model is guaranteed to improve on every sample.",
+        "The adaptation process may drift or degrade performance under distribution changes and batch contamination.",
+        "Calibration becomes unnecessary."
+      ],
+      "correctAnswer": 2,
+      "explanation": "Test-time adaptation can help domain shift but needs safeguards against unstable updates and nonstationary inputs.",
+      "hint": "Monitor pre/post adaptation performance and reset criteria."
+    },
+    {
+      "id": "NCV-X-092",
+      "subjectId": "nlp-computer-vision",
+      "topic": "Beyond Syllabus CV: Robustness, Adaptation & Generative Vision",
+      "difficulty": "Expert",
+      "type": "mcq",
+      "question": "A vision classifier gives high confidence on out-of-distribution images. Which method family can help quantify epistemic uncertainty?",
+      "options": [
+        "Deep ensembles or carefully designed Bayesian approximations such as Monte Carlo dropout.",
+        "A larger class-name font.",
+        "JPEG compression only.",
+        "Nearest-neighbor resizing."
+      ],
+      "correctAnswer": 0,
+      "explanation": "Model uncertainty methods assess disagreement or variability across plausible predictors, though they do not guarantee OOD detection.",
+      "hint": "Compare predictions across independently trained or stochastic models."
+    },
+    {
+      "id": "NCV-X-093",
+      "subjectId": "nlp-computer-vision",
+      "topic": "Beyond Syllabus CV: Robustness, Adaptation & Generative Vision",
+      "difficulty": "Expert",
+      "type": "mcq",
+      "question": "A generative vision system must create an image consistent with a text prompt while retaining a user-specified layout. Which control signal is most directly useful?",
+      "options": [
+        "Only increasing random sampling temperature.",
+        "A document-term matrix.",
+        "Conditioning on spatial structure such as segmentation, edge or depth maps in addition to text.",
+        "A speech transcription lexicon."
+      ],
+      "correctAnswer": 2,
+      "explanation": "Spatial conditioning provides geometric guidance that text alone may not specify precisely.",
+      "hint": "Think of a control image that constrains composition."
+    },
+    {
+      "id": "NCV-X-094",
+      "subjectId": "nlp-computer-vision",
+      "topic": "Beyond Syllabus CV: Robustness, Adaptation & Generative Vision",
+      "difficulty": "Expert",
+      "type": "mcq",
+      "question": "A latent diffusion model performs denoising in a compressed latent space. What is the main systems benefit?",
+      "options": [
+        "It turns every image into a one-hot vector.",
+        "It guarantees lossless reconstruction.",
+        "Denoising a lower-dimensional latent representation can reduce compute and memory compared with pixel-space diffusion.",
+        "It eliminates the need for a decoder."
+      ],
+      "correctAnswer": 2,
+      "explanation": "Latent diffusion moves the costly iterative denoising process to a learned compressed space and decodes the final latent to pixels.",
+      "hint": "Compare spatial dimensionality of pixels and latent features."
+    },
+    {
+      "id": "NCV-X-095",
+      "subjectId": "nlp-computer-vision",
+      "topic": "Beyond Syllabus NLP: Advanced Speech & Spoken Language Systems",
+      "difficulty": "Expert",
+      "type": "mcq",
+      "question": "A hybrid ASR decoder retains several plausible word sequences in a lattice. What is the main purpose of lattice rescoring?",
+      "options": [
+        "Convert every hypothesis into an image feature map.",
+        "Replace phonetic evidence with document sentiment.",
+        "Delete all hypotheses except the shortest one before scoring.",
+        "Apply a stronger or additional language-model score to competing hypotheses without rerunning the full acoustic model."
+      ],
+      "correctAnswer": 3,
+      "explanation": "A lattice compactly stores alternative recognition paths; rescoring can improve decisions using richer contextual or language-model evidence.",
+      "hint": "The acoustic search has already produced alternatives; a later scorer compares them."
+    },
+    {
+      "id": "NCV-X-096",
+      "subjectId": "nlp-computer-vision",
+      "topic": "Beyond Syllabus NLP: Advanced Speech & Spoken Language Systems",
+      "difficulty": "Expert",
+      "type": "mcq",
+      "question": "A neural ASR decoder combines acoustic-model probabilities with an external language model during search. What does shallow fusion do?",
+      "options": [
+        "Replace the decoder with a deterministic dictionary lookup.",
+        "Retrain the acoustic encoder from scratch for each sentence.",
+        "Combine the model scores, often with a tunable language-model weight and insertion bonus, during decoding.",
+        "Average image pixels with phoneme embeddings."
+      ],
+      "correctAnswer": 2,
+      "explanation": "Shallow fusion combines scores at inference time and can improve linguistic plausibility, though weight tuning is required.",
+      "hint": "It is a decoding-time score combination."
+    },
+    {
+      "id": "NCV-X-097",
+      "subjectId": "nlp-computer-vision",
+      "topic": "Beyond Syllabus NLP: Advanced Retrieval, RAG & Grounded Generation",
+      "difficulty": "Expert",
+      "type": "mcq",
+      "question": "A multilingual dense retriever returns English passages for a query written in Hindi, but misses relevant Hindi passages. Which evaluation is essential before changing the embedding model?",
+      "options": [
+        "Measure retrieval quality by query language and document language, including cross-lingual and same-language slices.",
+        "Measure only the number of indexed documents.",
+        "Report only the English query aggregate.",
+        "Compare average passage length."
+      ],
+      "correctAnswer": 0,
+      "explanation": "Language-pair slices reveal whether errors arise from cross-lingual alignment, language imbalance or corpus coverage.",
+      "hint": "Build a query-language by document-language evaluation matrix."
+    },
+    {
+      "id": "NCV-X-098",
+      "subjectId": "nlp-computer-vision",
+      "topic": "Beyond Syllabus NLP: Tokenization, Multilinguality & Morphology",
+      "difficulty": "Expert",
+      "type": "mcq",
+      "question": "A nested NER dataset contains an organization mention inside a larger product mention. Why can a flat BIO tag sequence be insufficient?",
+      "options": [
+        "BIO tagging always supports unlimited overlapping spans in one layer.",
+        "A single token sequence may not represent overlapping or nested entity spans without a richer span representation or layered tagging scheme.",
+        "The sentence must be converted to speech first.",
+        "Nested entities are equivalent to stemming."
+      ],
+      "correctAnswer": 1,
+      "explanation": "Flat BIO assigns one tag per token in one layer, making overlapping entity structures difficult to encode directly.",
+      "hint": "Consider two entity spans sharing tokens."
+    },
+    {
+      "id": "NCV-X-099",
+      "subjectId": "nlp-computer-vision",
+      "topic": "Beyond Syllabus NLP: Advanced Speech & Spoken Language Systems",
+      "difficulty": "Expert",
+      "type": "mcq",
+      "question": "A neural TTS system generates phoneme sequences but produces irregular durations and unnatural timing. Which modeling component is most directly relevant?",
+      "options": [
+        "A text stemming rule.",
+        "A visual objectness head.",
+        "A duration or alignment model that maps linguistic units to frame or time-step lengths.",
+        "A beam-search vocabulary cutoff only."
+      ],
+      "correctAnswer": 2,
+      "explanation": "TTS must align discrete linguistic units with acoustic frames; duration prediction or explicit alignment models control temporal realization.",
+      "hint": "Connect phoneme positions to the number of acoustic frames they occupy."
+    },
+    {
+      "id": "NCV-X-100",
+      "subjectId": "nlp-computer-vision",
+      "topic": "Beyond Syllabus NLP: Advanced Retrieval, RAG & Grounded Generation",
+      "difficulty": "Expert",
+      "type": "mcq",
+      "question": "A RAG system compresses a long retrieved context before generation. What should be measured to ensure compression has not damaged answerability?",
+      "options": [
+        "Evidence retention and answer-support recall after compression, alongside final answer quality.",
+        "Only the number of tokens removed.",
+        "Only the fluency of unrelated generated examples.",
+        "Only compression latency."
+      ],
+      "correctAnswer": 0,
+      "explanation": "Context compression is useful only if answer-bearing evidence survives; evaluate evidence coverage as well as token savings.",
+      "hint": "Test whether source spans needed for the answer remain available."
+    }
+  ]
+}

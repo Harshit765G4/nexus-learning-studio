@@ -1,562 +1,1454 @@
-#!/usr/bin/env node
-/**
- * NEXUS Question Bank Validator
- * - Read-only: never edits or deletes source questions.
- * - Validates schema/references, IDs, options, answer indices, code metadata,
- *   duplicate stems/code, lexical near-duplicates, option similarity, topic and
- *   difficulty coverage, and per-subject counts.
- * - Lexical similarity is a warning signal, not proof of semantic duplication.
- */
-import fs from 'node:fs';
-import path from 'node:path';
-import process from 'node:process';
-import { fileURLToPath } from 'node:url';
 
-const SCRIPT_DIR = path.dirname(fileURLToPath(import.meta.url));
-const PROJECT_ROOT = path.resolve(SCRIPT_DIR, '..');
-const DEFAULT_CONFIG = path.join(SCRIPT_DIR, 'validation-config.json');
+import fs from "node:fs";
+import path from "node:path";
 
-function parseArgs(argv) {
-  const args = {
-    input: path.join(PROJECT_ROOT, 'src', 'data', 'seed.json'),
-    outputDir: path.join(PROJECT_ROOT, 'reports'),
-    config: DEFAULT_CONFIG,
-    similarityThreshold: null,
-    optionSimilarityThreshold: null,
-  };
-  for (let i = 0; i < argv.length; i += 1) {
-    const token = argv[i];
-    const [key, inlineValue] = token.split('=', 2);
-    const next = inlineValue ?? argv[i + 1];
-    if (key === '--input') {
-      args.input = next;
-      if (inlineValue === undefined) i += 1;
-    } else if (key === '--output-dir') {
-      args.outputDir = next;
-      if (inlineValue === undefined) i += 1;
-    } else if (key === '--config') {
-      args.config = next;
-      if (inlineValue === undefined) i += 1;
-    } else if (key === '--similarity-threshold') {
-      args.similarityThreshold = Number(next);
-      if (inlineValue === undefined) i += 1;
-    } else if (key === '--option-similarity-threshold') {
-      args.optionSimilarityThreshold = Number(next);
-      if (inlineValue === undefined) i += 1;
-    } else if (token === '--help' || token === '-h') {
-      args.help = true;
-    } else {
-      throw new Error(`Unknown argument: ${token}`);
-    }
-  }
-  return args;
+const ROOT = process.cwd();
+
+// Usage:
+// node scripts/validate-question-bank.mjs [seed-file] [config-file]
+const INPUT = path.resolve(ROOT, process.argv[2] || "src/data/seed.json");
+const CONFIG_PATH = path.resolve(
+  ROOT,
+  process.argv[3] || "src/data/validation-config.json"
+);
+const REPORT_DIR = path.resolve(ROOT, "reports");
+
+const REQUIRED_FIELDS = [
+  "id",
+  "subjectId",
+  "topic",
+  "difficulty",
+  "type",
+  "question",
+  "options",
+  "correctAnswer",
+  "explanation",
+  "hint"
+];
+
+const VALID_DIFFICULTIES = ["Basic", "Medium", "Hard", "Expert"];
+const VALID_TYPES = ["mcq", "code"];
+
+const DEFAULT_SIMILARITY = {
+  stemThreshold: 0.91,
+  optionThreshold: 0.90
+};
+
+const DEFAULT_PATTERN_WARNING_COUNT = 15;
+const DEFAULT_DIFFICULTY_TOLERANCE = 1.2;
+const DEFAULT_MIN_SAMPLE_SIZE = 50;
+
+const duplicateCandidateKeys = new Set();
+
+const report = {
+  generatedAt: new Date().toISOString(),
+  input: INPUT,
+  config: CONFIG_PATH,
+  summary: {
+    subjects: 0,
+    questions: 0,
+    errors: 0,
+    warnings: 0
+  },
+  subjectStats: {},
+  errors: [],
+  warnings: [],
+  duplicateCandidates: [],
+  difficultyDistribution: {},
+  topicCoverage: {}
+};
+
+// ============================================================
+// REPORT HELPERS
+// ============================================================
+
+function addError(code, message, questionId = null) {
+  report.errors.push({ code, message, questionId });
 }
 
-function printHelp() {
-  console.log(`Usage: node scripts/validate-question-bank.mjs [options]
-
-Options:
-  --input PATH                       Seed JSON path (default: src/data/seed.json)
-  --output-dir PATH                  Report directory (default: reports)
-  --config PATH                      Validation config (default: scripts/validation-config.json)
-  --similarity-threshold NUMBER      Override near-duplicate threshold (0..1)
-  --option-similarity-threshold N    Override suspicious-option threshold (0..1)
-  --help                             Show this help
-`);
+function addWarning(code, message, questionId = null) {
+  report.warnings.push({ code, message, questionId });
 }
 
-function readJson(filePath, description) {
-  try {
-    return JSON.parse(fs.readFileSync(filePath, 'utf8'));
-  } catch (error) {
-    throw new Error(`Could not read ${description} at ${filePath}: ${error.message}`);
-  }
-}
+// ============================================================
+// TEXT NORMALIZATION
+// ============================================================
 
-function normalize(value) {
-  return String(value ?? '')
-    .normalize('NFKC')
-    .toLowerCase()
-    .replace(/```[\s\S]*?```/g, ' ')
-    .replace(/[`“”‘’]/g, ' ')
-    .replace(/[^\p{L}\p{N}]+/gu, ' ')
-    .replace(/\s+/g, ' ')
-    .trim();
-}
+// Exact option normalization.
+//
+// IMPORTANT:
+// Preserve numbers, operators, parentheses and punctuation.
+// Do not use normalizeText() for duplicate-option checking.
+//
+// For example, these must remain different:
+//   P(A) + P(B)
+//   P(A) × P(B)
+//   -0.6
+//   0.6
 
-const STEM_STOP_WORDS = new Set([
-  'a', 'an', 'and', 'are', 'as', 'at', 'be', 'been', 'being', 'by', 'can', 'could',
-  'did', 'do', 'does', 'for', 'from', 'given', 'has', 'have', 'how', 'in', 'into',
-  'is', 'it', 'its', 'of', 'on', 'or', 'that', 'the', 'their', 'then', 'this', 'to',
-  'under', 'using', 'was', 'what', 'when', 'which', 'while', 'with', 'would', 'you',
-  'following', 'below', 'code', 'snippet', 'printed', 'print', 'output', 'result',
-  'shown', 'statement', 'statements', 'correct', 'best', 'most', 'likely', 'expected',
-]);
-
-function tokens(value) {
-  return normalize(value).split(' ').filter(Boolean);
-}
-
-// Preserve mathematical operators when comparing answer choices. The former
-// punctuation-stripping normalizer made -1 identical to 1 and collapsed formulas.
 function normalizeOption(value) {
-  return String(value ?? '')
-    .normalize('NFKC')
+  return String(value ?? "")
+    .normalize("NFC")
     .toLowerCase()
-    .replace(/[−–—]/g, ' minus ')
-    .replace(/[+]/g, ' plus ')
-    .replace(/[×*]/g, ' times ')
-    .replace(/[÷/]/g, ' divided ')
-    .replace(/[=]/g, ' equals ')
-    .replace(/[<>]/g, ' ')
-    .replace(/[^\p{L}\p{N}]+/gu, ' ')
-    .replace(/\s+/g, ' ')
+    .replace(/[‐‑‒–—−﹣－]/gu, "-")
+    .replace(/[‘’]/gu, "'")
+    .replace(/[“”]/gu, '"')
+    .replace(/\s*([=<>≤≥≈≠+*/^×÷(),{}\[\]])\s*/gu, "$1")
+    .replace(/\s+/g, " ")
     .trim();
 }
 
-function normalizeCode(value) {
-  return String(value ?? '')
-    .normalize('NFKC')
-    .replace(/\r\n?/g, '\n')
-    .split('\n')
-    .map((line) => {
-      const withoutComment = line.replace(/\s+#.*$/, '').trimEnd();
-      if (!withoutComment.trim()) return '';
-      const indent = (withoutComment.match(/^[ \t]*/) ?? [''])[0].length;
-      const body = withoutComment.trim().replace(/\s+/g, ' ');
-      return `${indent}:${body}`;
-    })
-    .filter(Boolean)
-    .join('\n');
+// Natural-language normalization for question stems.
+// Numbers are retained, but punctuation is removed.
+
+function normalizeText(value) {
+  return String(value ?? "")
+    .normalize("NFC")
+    .toLowerCase()
+    .replace(/https?:\/\/\S+/g, " ")
+    .replace(/[^\p{L}\p{N}]+/gu, " ")
+    .trim()
+    .replace(/\s+/g, " ");
 }
 
-function informativeStemTokens(value) {
-  return new Set(tokens(value).filter(token => !STEM_STOP_WORDS.has(token)));
+function tokenizeText(value) {
+  const normalized = normalizeText(value);
+
+  return normalized
+    ? normalized.split(" ").filter(Boolean)
+    : [];
 }
 
-function jaccard(left, right) {
-  if (!left.size && !right.size) return 1;
-  if (!left.size || !right.size) return 0;
-  let intersection = 0;
-  for (const item of left) if (right.has(item)) intersection += 1;
-  return intersection / (left.size + right.size - intersection);
+// ============================================================
+// TEXT SIMILARITY
+// ============================================================
+
+function setJaccard(tokensA, tokensB) {
+  const A = new Set(tokensA);
+  const B = new Set(tokensB);
+
+  if (!A.size || !B.size) return 0;
+
+  const intersection = [...A].filter(token => B.has(token)).length;
+  const union = new Set([...A, ...B]).size;
+
+  return intersection / union;
 }
 
-function similarity(a, b) {
-  // Compare informative stem terms instead of generic question templates.
-  // This is intentionally a candidate generator, not a semantic classifier.
-  const left = informativeStemTokens(a);
-  const right = informativeStemTokens(b);
-  if (left.size < 2 || right.size < 2) return 0;
-  return jaccard(left, right);
+function ngramSimilarity(tokensA, tokensB, n = 2) {
+  function makeNgrams(tokens) {
+    const grams = new Set();
+
+    for (let i = 0; i <= tokens.length - n; i++) {
+      grams.add(tokens.slice(i, i + n).join(" "));
+    }
+
+    return grams;
+  }
+
+  const A = makeNgrams(tokensA);
+  const B = makeNgrams(tokensB);
+
+  // Handle short strings without considering two empty
+  // n-gram sets automatically identical.
+
+  if (!A.size || !B.size) {
+    return tokensA.join(" ") === tokensB.join(" ") ? 1 : 0;
+  }
+
+  const common = [...A].filter(gram => B.has(gram)).length;
+
+  return (2 * common) / (A.size + B.size);
+}
+
+function combinedTextSimilarity(a, b) {
+  const tokensA = tokenizeText(a);
+  const tokensB = tokenizeText(b);
+
+  if (!tokensA.length || !tokensB.length) return 0;
+
+  return (
+    setJaccard(tokensA, tokensB) * 0.6 +
+    ngramSimilarity(tokensA, tokensB, 2) * 0.4
+  );
+}
+
+// ============================================================
+// ANSWER OPTION SIMILARITY
+// ============================================================
+
+// Only ordinary prose is checked using natural-language similarity.
+//
+// Excluded:
+// - Numeric answers
+// - Mathematical expressions
+// - Code fragments
+// - Symbolic expressions
+// - Short answers
+
+function isComparableProseOption(value) {
+  if (typeof value !== "string") return false;
+
+  const text = value.trim();
+
+  if (!text) return false;
+
+  if (/[\d=<>≤≥≈≠+*/^×÷%\\()[\]{}]/u.test(text)) {
+    return false;
+  }
+
+  if (!/^[\p{L}\p{M}\s,.;:'’"!?-]+$/u.test(text)) {
+    return false;
+  }
+
+  const words = text.match(/[\p{L}\p{M}]+/gu) ?? [];
+
+  return words.length >= 4;
 }
 
 function optionSimilarity(a, b) {
-  // Symbolic/mathematical alternatives and clear antonym pairs should not be
-  // flagged merely because their sentence structure is almost identical.
-  if (/[=<>+\-×*÷/()[\]{}]/u.test(`${a} ${b}`)) return 0;
-  const leftTokens = new Set(normalizeOption(a).split(' ').filter(Boolean));
-  const rightTokens = new Set(normalizeOption(b).split(' ').filter(Boolean));
-  if (leftTokens.size < 4 || rightTokens.size < 4) return 0;
-  const opposites = [
-    ['positive', 'negative'], ['increase', 'decrease'], ['increases', 'decreases'],
-    ['higher', 'lower'], ['greater', 'lesser'], ['true', 'false'],
-    ['before', 'after'], ['enable', 'disable'], ['enabled', 'disabled'],
-    ['present', 'absent'], ['include', 'exclude'], ['included', 'excluded'],
-    ['future', 'past'], ['left', 'right'], ['above', 'below'],
-    ['from', 'to'],
-  ];
-  for (const [leftWord, rightWord] of opposites) {
-    if ((leftTokens.has(leftWord) && rightTokens.has(rightWord)) ||
-        (leftTokens.has(rightWord) && rightTokens.has(leftWord))) return 0;
-  }
-  return jaccard(leftTokens, rightTokens);
-}
+  const tokenize = value =>
+    String(value)
+      .normalize("NFC")
+      .toLowerCase()
+      .match(/[\p{L}\p{M}]+/gu) ?? [];
 
-function patternKey(question) {
-  return normalize(question)
-    .replace(/\b\d+(?:\.\d+)?\b/g, '<num>')
-    .replace(/\b[a-z]{1,2}\b/g, '<short>')
-    .replace(/\s+/g, ' ')
-    .trim();
-}
+  const tokensA = tokenize(a);
+  const tokensB = tokenize(b);
 
-function addIssue(collection, code, message, details = {}) {
-  collection.push({ code, message, ...details });
-}
+  if (!tokensA.length || !tokensB.length) return 0;
 
-function formatPct(value) {
-  return `${(value * 100).toFixed(1)}%`;
-}
+  const jaccard = setJaccard(tokensA, tokensB);
 
-function validate(data, config, overrides = {}) {
-  const errors = [];
-  const warnings = [];
-  const duplicateCandidates = [];
-  const subjectStats = {};
-  const validDifficulties = new Set(['Basic', 'Medium', 'Hard', 'Expert']);
-  const validTypes = new Set(['mcq', 'code']);
-  const requiredQuestionFields = [
-    'id', 'subjectId', 'topic', 'difficulty', 'type',
-    'question', 'options', 'correctAnswer', 'explanation', 'hint',
-  ];
+  function bigrams(items) {
+    const result = new Set();
 
-  if (!data || typeof data !== 'object' || Array.isArray(data)) {
-    addIssue(errors, 'INVALID_ROOT', 'Root JSON value must be an object.');
-    return { errors, warnings, duplicateCandidates, subjectStats };
-  }
-  if (data.schemaVersion !== 1) {
-    addIssue(errors, 'INVALID_SCHEMA_VERSION', 'schemaVersion must be 1.', { actual: data.schemaVersion });
-  }
-  if (!Array.isArray(data.subjects)) addIssue(errors, 'SUBJECTS_NOT_ARRAY', 'subjects must be an array.');
-  if (!Array.isArray(data.questions)) addIssue(errors, 'QUESTIONS_NOT_ARRAY', 'questions must be an array.');
-  if (!Array.isArray(data.subjects) || !Array.isArray(data.questions)) {
-    return { errors, warnings, duplicateCandidates, subjectStats };
+    for (let i = 0; i < items.length - 1; i++) {
+      result.add(`${items[i]} ${items[i + 1]}`);
+    }
+
+    return result;
   }
 
-  const subjectIds = new Set();
-  const subjectById = new Map();
-  for (let index = 0; index < data.subjects.length; index += 1) {
-    const subject = data.subjects[index];
-    if (!subject || typeof subject !== 'object' || Array.isArray(subject)) {
-      addIssue(errors, 'INVALID_SUBJECT', `subjects[${index}] must be an object.`);
+  const A = bigrams(tokensA);
+  const B = bigrams(tokensB);
+
+  let dice = 0;
+
+  if (A.size && B.size) {
+    const common = [...A].filter(gram => B.has(gram)).length;
+
+    dice = (2 * common) / (A.size + B.size);
+  } else if (tokensA.join(" ") === tokensB.join(" ")) {
+    dice = 1;
+  }
+
+  return 0.6 * jaccard + 0.4 * dice;
+}
+
+// ============================================================
+// CODE NORMALIZATION AND SIMILARITY
+// ============================================================
+
+// Tokenize code without discarding:
+// - Numeric literals
+// - Operators
+// - Identifiers
+// - String values
+//
+// Single-quoted and double-quoted strings with the same content
+// are normalized to the same token.
+
+function tokenizeCode(value) {
+  const source = String(value ?? "").replace(/\r\n?/g, "\n");
+
+  const pattern =
+    /"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|`(?:\\.|[^`\\])*`|[A-Za-z_$][\w$]*|\d+(?:\.\d+)?|===|!==|==|!=|<=|>=|\*\*|\/\/|->|=>|[^\s]/g;
+
+  const matches = source.match(pattern) ?? [];
+
+  return matches.map(token => {
+    const first = token[0];
+    const last = token[token.length - 1];
+
+    const isQuotedString =
+      (first === '"' && last === '"') ||
+      (first === "'" && last === "'") ||
+      (first === "`" && last === "`");
+
+    return isQuotedString
+      ? `STRING:${token.slice(1, -1)}`
+      : token;
+  });
+}
+
+function codeFingerprint(value) {
+  return tokenizeCode(value).join("\u241f");
+}
+
+function codeSimilarity(a, b) {
+  const tokensA = tokenizeCode(a);
+  const tokensB = tokenizeCode(b);
+
+  if (!tokensA.length || !tokensB.length) return 0;
+
+  return (
+    setJaccard(tokensA, tokensB) * 0.6 +
+    ngramSimilarity(tokensA, tokensB, 2) * 0.4
+  );
+}
+
+// ============================================================
+// SUBJECT-SPECIFIC CONFIGURATION
+// ============================================================
+
+function getSubjectConfig(config, subjectId) {
+  const override = config.subjectOverrides?.[subjectId] ?? {};
+
+  const baseSimilarity = config.similarity ?? {};
+  const overrideSimilarity = override.similarity ?? {};
+
+  const basePatterns = config.patterns ?? {};
+  const overridePatterns = override.patterns ?? {};
+
+  const stemThreshold = Number(
+    overrideSimilarity.stemThreshold ??
+    baseSimilarity.stemThreshold ??
+    DEFAULT_SIMILARITY.stemThreshold
+  );
+
+  const optionThreshold = Number(
+    overrideSimilarity.optionThreshold ??
+    baseSimilarity.optionThreshold ??
+    DEFAULT_SIMILARITY.optionThreshold
+  );
+
+  const warningCount = Number(
+    overridePatterns.warningCount ??
+    basePatterns.warningCount ??
+    DEFAULT_PATTERN_WARNING_COUNT
+  );
+
+  const difficultyTolerance = Number(
+    override.difficultyTolerance ??
+    config.difficultyTargets?.tolerancePercentagePoints ??
+    DEFAULT_DIFFICULTY_TOLERANCE
+  );
+
+  return {
+    similarity: {
+      stemThreshold: Number.isFinite(stemThreshold)
+        ? Math.min(1, Math.max(0, stemThreshold))
+        : DEFAULT_SIMILARITY.stemThreshold,
+
+      optionThreshold: Number.isFinite(optionThreshold)
+        ? Math.min(1, Math.max(0, optionThreshold))
+        : DEFAULT_SIMILARITY.optionThreshold
+    },
+
+    patterns: {
+      warningCount:
+        Number.isInteger(warningCount) && warningCount > 0
+          ? warningCount
+          : DEFAULT_PATTERN_WARNING_COUNT
+    },
+
+    difficultyTolerance:
+      Number.isFinite(difficultyTolerance) && difficultyTolerance >= 0
+        ? difficultyTolerance
+        : DEFAULT_DIFFICULTY_TOLERANCE
+  };
+}
+
+// ============================================================
+// STRUCTURE VALIDATION
+// ============================================================
+
+function validateStructure(data) {
+  if (
+    !data ||
+    typeof data !== "object" ||
+    Array.isArray(data)
+  ) {
+    addError("INVALID_ROOT", "Root must be a JSON object.");
+
+    return false;
+  }
+
+  if (!Array.isArray(data.subjects)) {
+    addError("INVALID_SUBJECTS", "subjects must be an array.");
+  }
+
+  if (!Array.isArray(data.questions)) {
+    addError("INVALID_QUESTIONS", "questions must be an array.");
+  }
+
+  return (
+    Array.isArray(data.subjects) &&
+    Array.isArray(data.questions)
+  );
+}
+
+// ============================================================
+// SUBJECT VALIDATION
+// ============================================================
+
+function validateSubjects(subjects) {
+  const ids = new Set();
+
+  for (const [index, subject] of subjects.entries()) {
+    if (
+      !subject ||
+      typeof subject !== "object" ||
+      Array.isArray(subject)
+    ) {
+      addError(
+        "INVALID_SUBJECT",
+        `Subject ${index + 1} must be an object.`
+      );
+
       continue;
     }
-    if (typeof subject.id !== 'string' || !subject.id.trim()) {
-      addIssue(errors, 'MISSING_SUBJECT_ID', `subjects[${index}] is missing a non-empty id.`);
+
+    if (
+      typeof subject.id !== "string" ||
+      !subject.id.trim()
+    ) {
+      addError(
+        "MISSING_SUBJECT_ID",
+        `Subject ${index + 1} is missing its ID.`
+      );
+
       continue;
     }
-    if (subjectIds.has(subject.id)) {
-      addIssue(errors, 'DUPLICATE_SUBJECT_ID', `Duplicate subject ID: ${subject.id}.`, { subjectId: subject.id });
+
+    if (ids.has(subject.id)) {
+      addError(
+        "DUPLICATE_SUBJECT_ID",
+        `Duplicate subject ID: ${subject.id}`
+      );
     }
-    subjectIds.add(subject.id);
-    subjectById.set(subject.id, subject);
-    if (typeof subject.name !== 'string' || !subject.name.trim()) {
-      addIssue(errors, 'MISSING_SUBJECT_NAME', `Subject ${subject.id} is missing a non-empty name.`, { subjectId: subject.id });
+
+    ids.add(subject.id);
+  }
+
+  report.summary.subjects = ids.size;
+
+  return ids;
+}
+
+// ============================================================
+// QUESTION FIELD VALIDATION
+// ============================================================
+
+function validateQuestionFields(q, subjectIds, index) {
+  const id =
+    typeof q?.id === "string" && q.id.trim()
+      ? q.id
+      : `Question ${index + 1}`;
+
+  if (
+    !q ||
+    typeof q !== "object" ||
+    Array.isArray(q)
+  ) {
+    addError(
+      "INVALID_QUESTION",
+      "Question must be an object.",
+      id
+    );
+
+    return;
+  }
+
+  for (const field of REQUIRED_FIELDS) {
+    const value = q[field];
+
+    if (
+      value === undefined ||
+      value === null ||
+      (typeof value === "string" && !value.trim())
+    ) {
+      addError(
+        "MISSING_FIELD",
+        `Missing required field: ${field}`,
+        id
+      );
     }
-    for (const field of ['description', 'accent', 'icon']) {
-      if (typeof subject[field] !== 'string' || !subject[field].trim()) {
-        addIssue(warnings, 'INCOMPLETE_SUBJECT_METADATA', `Subject ${subject.id} has missing or empty ${field}.`, { subjectId: subject.id, field });
+  }
+
+  if (
+    typeof q.id !== "string" ||
+    !q.id.trim()
+  ) {
+    addError(
+      "MISSING_QUESTION_ID",
+      "Question ID is missing or invalid.",
+      id
+    );
+  }
+
+  if (
+    typeof q.subjectId !== "string" ||
+    !subjectIds.has(q.subjectId)
+  ) {
+    addError(
+      "INVALID_SUBJECT_REFERENCE",
+      `Unknown or invalid subjectId: ${q.subjectId ?? "(missing)"}`,
+      id
+    );
+  }
+
+  if (
+    typeof q.topic !== "string" ||
+    !q.topic.trim()
+  ) {
+    addError(
+      "MISSING_TOPIC",
+      "A non-empty topic is required.",
+      id
+    );
+  }
+
+  if (
+    typeof q.question !== "string" ||
+    !q.question.trim()
+  ) {
+    addError(
+      "EMPTY_STEM",
+      "Question text is empty.",
+      id
+    );
+  }
+
+  if (!VALID_DIFFICULTIES.includes(q.difficulty)) {
+    addError(
+      "INVALID_DIFFICULTY",
+      `Invalid difficulty: ${q.difficulty}`,
+      id
+    );
+  }
+
+  if (!VALID_TYPES.includes(q.type)) {
+    addError(
+      "INVALID_TYPE",
+      `Invalid question type: ${q.type}`,
+      id
+    );
+  }
+
+  // Validate answer options.
+
+  if (
+    !Array.isArray(q.options) ||
+    q.options.length !== 4
+  ) {
+    addError(
+      "INVALID_OPTIONS",
+      "Every question must have exactly four options.",
+      id
+    );
+  } else {
+    const invalidOption = q.options.some(
+      option =>
+        typeof option !== "string" ||
+        !option.trim()
+    );
+
+    if (invalidOption) {
+      addError(
+        "EMPTY_OPTION",
+        "All four options must be non-empty strings.",
+        id
+      );
+    } else {
+      // IMPORTANT:
+      // Do not use normalizeText() here.
+      // It removes mathematical operators and punctuation.
+
+      const normalizedOptions = q.options.map(normalizeOption);
+
+      if (
+        new Set(normalizedOptions).size !==
+        normalizedOptions.length
+      ) {
+        addError(
+          "DUPLICATE_OPTIONS",
+          "Duplicate answer options detected.",
+          id
+        );
       }
     }
-    subjectStats[subject.id] = {
-      name: subject.name ?? subject.id,
-      questionCount: 0,
-      difficultyCounts: { Basic: 0, Medium: 0, Hard: 0, Expert: 0 },
-      typeCounts: { mcq: 0, code: 0 },
-      topicCounts: {},
-    };
   }
 
-  const ids = new Map();
-  const stemFirstSeen = new Map();
-  const codeFirstSeen = new Map();
-  const patternGroups = new Map();
-  const validQuestions = [];
+  // Validate correct answer index.
 
-  for (let index = 0; index < data.questions.length; index += 1) {
-    const q = data.questions[index];
-    if (!q || typeof q !== 'object' || Array.isArray(q)) {
-      addIssue(errors, 'INVALID_QUESTION', `questions[${index}] must be an object.`);
+  if (
+    !Number.isInteger(q.correctAnswer) ||
+    q.correctAnswer < 0 ||
+    q.correctAnswer > 3
+  ) {
+    addError(
+      "INVALID_ANSWER_INDEX",
+      "correctAnswer must be an integer from 0 to 3.",
+      id
+    );
+  }
+
+  // Validate explanation.
+
+  if (
+    typeof q.explanation !== "string" ||
+    !q.explanation.trim()
+  ) {
+    addError(
+      "MISSING_EXPLANATION",
+      "Explanation is missing.",
+      id
+    );
+  }
+
+  // Validate hint.
+
+  if (
+    typeof q.hint !== "string" ||
+    !q.hint.trim()
+  ) {
+    addError(
+      "MISSING_HINT",
+      "Hint is missing.",
+      id
+    );
+  }
+
+  // Code question validation.
+
+  if (
+    q.type === "code" &&
+    (
+      typeof q.code !== "string" ||
+      !q.code.trim()
+    )
+  ) {
+    addError(
+      "MISSING_CODE",
+      "Code question has no code snippet.",
+      id
+    );
+  }
+
+  if (
+    q.type === "mcq" &&
+    q.code !== undefined
+  ) {
+    addWarning(
+      "INCONSISTENT_CODE",
+      "MCQ question contains a code field. Check its intended type.",
+      id
+    );
+  }
+}
+
+// ============================================================
+// DUPLICATE QUESTION ID VALIDATION
+// ============================================================
+
+function validateDuplicateIds(questions) {
+  const ids = new Set();
+
+  for (const q of questions) {
+    if (
+      !q ||
+      typeof q !== "object" ||
+      !q.id
+    ) {
       continue;
     }
-    const qid = typeof q.id === 'string' && q.id.trim() ? q.id : `questions[${index}]`;
-    for (const field of requiredQuestionFields) {
-      if (!(field in q)) addIssue(errors, 'MISSING_REQUIRED_FIELD', `${qid} is missing required field ${field}.`, { questionId: qid, field });
+
+    if (ids.has(q.id)) {
+      addError(
+        "DUPLICATE_QUESTION_ID",
+        `Question ID already exists: ${q.id}`,
+        q.id
+      );
     }
 
-    if (typeof q.id !== 'string' || !q.id.trim()) {
-      addIssue(errors, 'EMPTY_QUESTION_ID', `${qid} has an empty or invalid ID.`, { questionId: qid });
-    } else if (ids.has(q.id)) {
-      addIssue(errors, 'DUPLICATE_QUESTION_ID', `Question ID ${q.id} is duplicated.`, { questionId: q.id, firstIndex: ids.get(q.id), duplicateIndex: index });
-    } else {
-      ids.set(q.id, index);
-    }
+    ids.add(q.id);
+  }
+}
 
-    if (typeof q.subjectId !== 'string' || !subjectIds.has(q.subjectId)) {
-      addIssue(errors, 'INVALID_SUBJECT_REFERENCE', `${qid} references unknown subjectId ${String(q.subjectId)}.`, { questionId: qid, subjectId: q.subjectId });
-    } else if (subjectStats[q.subjectId]) {
-      subjectStats[q.subjectId].questionCount += 1;
-    }
+// ============================================================
+// DUPLICATE CANDIDATE REPORTING
+// ============================================================
 
-    if (typeof q.topic !== 'string' || !q.topic.trim()) {
-      addIssue(errors, 'EMPTY_TOPIC', `${qid} has an empty topic.`, { questionId: qid });
-    } else if (subjectStats[q.subjectId]) {
-      subjectStats[q.subjectId].topicCounts[q.topic] = (subjectStats[q.subjectId].topicCounts[q.topic] ?? 0) + 1;
-    }
-    if (typeof q.question !== 'string' || !q.question.trim()) {
-      addIssue(errors, 'EMPTY_QUESTION_TEXT', `${qid} has empty question text.`, { questionId: qid });
-    }
-    if (!validDifficulties.has(q.difficulty)) {
-      addIssue(errors, 'INVALID_DIFFICULTY', `${qid} has invalid difficulty ${String(q.difficulty)}.`, { questionId: qid, difficulty: q.difficulty });
-    } else if (subjectStats[q.subjectId]) {
-      subjectStats[q.subjectId].difficultyCounts[q.difficulty] += 1;
-    }
-    if (!validTypes.has(q.type)) {
-      addIssue(errors, 'INVALID_QUESTION_TYPE', `${qid} has invalid type ${String(q.type)}.`, { questionId: qid, type: q.type });
-    } else if (subjectStats[q.subjectId]) {
-      subjectStats[q.subjectId].typeCounts[q.type] += 1;
-    }
+function addDuplicateCandidate(
+  type,
+  questionIds,
+  similarityScore,
+  extra = {}
+) {
+  const sortedIds = [...questionIds]
+    .map(String)
+    .sort();
 
-    if (!Array.isArray(q.options)) {
-      addIssue(errors, 'OPTIONS_NOT_ARRAY', `${qid} options must be an array.`, { questionId: qid });
-    } else {
-      if (q.options.length !== 4) addIssue(errors, 'OPTION_COUNT', `${qid} has ${q.options.length} options; exactly 4 are required.`, { questionId: qid, actual: q.options.length });
-      const seenOptions = new Map();
-      for (let optionIndex = 0; optionIndex < q.options.length; optionIndex += 1) {
-        const option = q.options[optionIndex];
-        if (typeof option !== 'string' || !option.trim()) {
-          addIssue(errors, 'EMPTY_OPTION', `${qid} option ${optionIndex} is empty or not a string.`, { questionId: qid, optionIndex });
-          continue;
+  const key = `${type}:${sortedIds.join("|")}`;
+
+  if (duplicateCandidateKeys.has(key)) {
+    return;
+  }
+
+  duplicateCandidateKeys.add(key);
+
+  report.duplicateCandidates.push({
+    type,
+    questionIds: sortedIds,
+    similarity: Number(similarityScore.toFixed(4)),
+    ...extra
+  });
+}
+
+// ============================================================
+// STEM AND CODE DUPLICATE VALIDATION
+// ============================================================
+
+function validateDuplicates(questions, config) {
+  const exactStems = new Map();
+  const exactCodeFingerprints = new Map();
+
+  // First pass: exact normalized question stems and code.
+
+  for (const q of questions) {
+    if (!q || typeof q !== "object") continue;
+
+    // Exact question stem.
+
+    if (
+      typeof q.question === "string" &&
+      q.question.trim()
+    ) {
+      const stem = normalizeText(q.question);
+
+      if (stem) {
+        if (exactStems.has(stem)) {
+          const previous = exactStems.get(stem);
+
+          addDuplicateCandidate(
+            "EXACT_STEM",
+            [previous.id, q.id],
+            1
+          );
+        } else {
+          exactStems.set(stem, q);
         }
-        const key = normalizeOption(option);
-        if (seenOptions.has(key)) {
-          addIssue(errors, 'DUPLICATE_OPTION', `${qid} has duplicate options ${seenOptions.get(key)} and ${optionIndex}.`, { questionId: qid, optionIndices: [seenOptions.get(key), optionIndex] });
-        } else seenOptions.set(key, optionIndex);
       }
-      const optionThreshold = overrides.optionSimilarityThreshold ?? config.similarity?.optionThreshold ?? 0.78;
-      for (let a = 0; a < q.options.length; a += 1) {
-        for (let b = a + 1; b < q.options.length; b += 1) {
-          if (typeof q.options[a] !== 'string' || typeof q.options[b] !== 'string') continue;
-          const score = optionSimilarity(q.options[a], q.options[b]);
-          if (score >= optionThreshold) {
-            addIssue(warnings, 'SIMILAR_OPTIONS', `${qid} has suspiciously similar options ${a} and ${b} (similarity ${score.toFixed(3)}).`, { questionId: qid, optionIndices: [a, b], similarity: Number(score.toFixed(3)) });
+    }
+
+    // Exact code fingerprint.
+
+    if (
+      q.type === "code" &&
+      typeof q.code === "string" &&
+      q.code.trim()
+    ) {
+      const fingerprint = codeFingerprint(q.code);
+
+      if (fingerprint) {
+        if (exactCodeFingerprints.has(fingerprint)) {
+          const previous = exactCodeFingerprints.get(fingerprint);
+
+          addDuplicateCandidate(
+            "EXACT_CODE",
+            [previous.id, q.id],
+            1
+          );
+        } else {
+          exactCodeFingerprints.set(fingerprint, q);
+        }
+      }
+    }
+  }
+
+  // Second pass: near-duplicate question stems and code.
+
+  for (let i = 0; i < questions.length; i++) {
+    const a = questions[i];
+
+    if (
+      !a ||
+      typeof a !== "object" ||
+      typeof a.question !== "string"
+    ) {
+      continue;
+    }
+
+    for (let j = i + 1; j < questions.length; j++) {
+      const b = questions[j];
+
+      if (
+        !b ||
+        typeof b !== "object" ||
+        typeof b.question !== "string"
+      ) {
+        continue;
+      }
+
+      const stemA = normalizeText(a.question);
+      const stemB = normalizeText(b.question);
+
+      if (
+        !stemA ||
+        !stemB ||
+        stemA === stemB
+      ) {
+        continue;
+      }
+
+      const configA = getSubjectConfig(config, a.subjectId);
+      const configB = getSubjectConfig(config, b.subjectId);
+
+      // For cross-subject comparisons, use the lower threshold
+      // so neither subject's detection setting is bypassed.
+
+      const stemThreshold = Math.min(
+        configA.similarity.stemThreshold,
+        configB.similarity.stemThreshold
+      );
+
+      const stemScore = combinedTextSimilarity(
+        a.question,
+        b.question
+      );
+
+      if (stemScore >= stemThreshold) {
+        addDuplicateCandidate(
+          "NEAR_DUPLICATE_STEM",
+          [a.id, b.id],
+          stemScore,
+          {
+            subjects: [a.subjectId, b.subjectId]
+          }
+        );
+      }
+
+      // Compare code only when both questions are code questions.
+
+      if (
+        a.type === "code" &&
+        b.type === "code" &&
+        typeof a.code === "string" &&
+        typeof b.code === "string" &&
+        a.code.trim() &&
+        b.code.trim()
+      ) {
+        const codeA = codeFingerprint(a.code);
+        const codeB = codeFingerprint(b.code);
+
+        // Exact code pairs were already recorded in the first pass.
+
+        if (
+          codeA &&
+          codeB &&
+          codeA !== codeB
+        ) {
+          const codeScore = codeSimilarity(
+            a.code,
+            b.code
+          );
+
+          if (codeScore >= stemThreshold) {
+            addDuplicateCandidate(
+              "SIMILAR_CODE",
+              [a.id, b.id],
+              codeScore
+            );
           }
         }
       }
     }
-
-    if (!Number.isInteger(q.correctAnswer) || q.correctAnswer < 0 || q.correctAnswer > 3) {
-      addIssue(errors, 'INVALID_CORRECT_ANSWER', `${qid} correctAnswer must be an integer from 0 to 3.`, { questionId: qid, correctAnswer: q.correctAnswer });
-    }
-    if (typeof q.explanation !== 'string' || !q.explanation.trim()) {
-      addIssue(errors, 'MISSING_EXPLANATION', `${qid} has no meaningful explanation.`, { questionId: qid });
-    } else if (q.explanation.trim().length < 25) {
-      addIssue(warnings, 'SHORT_EXPLANATION', `${qid} explanation is very short; review whether it teaches the concept.`, { questionId: qid });
-    }
-    if (typeof q.hint !== 'string' || !q.hint.trim()) {
-      addIssue(errors, 'MISSING_HINT', `${qid} has no hint.`, { questionId: qid });
-    } else if (q.hint.trim().length < 10) {
-      addIssue(warnings, 'SHORT_HINT', `${qid} hint may be too short to guide reasoning.`, { questionId: qid });
-    }
-
-    const codePresent = typeof q.code === 'string' && q.code.trim().length > 0;
-    if (q.type === 'code' && !codePresent) {
-      addIssue(errors, 'CODE_TYPE_WITHOUT_CODE', `${qid} has type=code but no non-empty code field.`, { questionId: qid });
-    }
-    if (q.type === 'mcq' && codePresent) {
-      addIssue(errors, 'MCQ_WITH_CODE_FIELD', `${qid} has a code field but type=mcq. Set type=code or remove the code field.`, { questionId: qid });
-    }
-    if (q.code !== undefined && typeof q.code !== 'string') {
-      addIssue(errors, 'INVALID_CODE_FIELD', `${qid} code must be a string when supplied.`, { questionId: qid });
-    }
-    if (codePresent) {
-      const codeKey = normalizeCode(q.code);
-      if (codeFirstSeen.has(codeKey)) {
-        const prior = codeFirstSeen.get(codeKey);
-        addIssue(warnings, 'DUPLICATE_CODE_SNIPPET', `${qid} has the same normalized code snippet as ${prior}.`, { questionId: qid, similarQuestionId: prior });
-      } else codeFirstSeen.set(codeKey, qid);
-    }
-
-    if (typeof q.question === 'string' && q.question.trim()) {
-      const stemKey = normalize(q.question);
-      if (stemFirstSeen.has(stemKey)) {
-        const prior = stemFirstSeen.get(stemKey);
-        addIssue(warnings, 'EXACT_DUPLICATE_STEM', `${qid} has the same normalized question stem as ${prior}.`, { questionId: qid, similarQuestionId: prior });
-        duplicateCandidates.push({ questionId: qid, similarQuestionId: prior, type: 'exact-normalized-stem', similarity: 1 });
-      } else stemFirstSeen.set(stemKey, qid);
-      const pKey = patternKey(q.question);
-      if (!patternGroups.has(pKey)) patternGroups.set(pKey, []);
-      patternGroups.get(pKey).push(qid);
-      validQuestions.push(q);
-    }
   }
+}
 
-  // Lexical duplicate and near-duplicate checks across every subject.
-  const threshold = overrides.similarityThreshold ?? config.similarity?.stemThreshold ?? 0.84;
-  for (let i = 0; i < validQuestions.length; i += 1) {
-    for (let j = i + 1; j < validQuestions.length; j += 1) {
-      const a = validQuestions[i];
-      const b = validQuestions[j];
-      if (normalize(a.question) === normalize(b.question)) continue;
-      const score = similarity(a.question, b.question);
-      if (score >= threshold) {
-        const candidate = {
-          questionId: a.id,
-          similarQuestionId: b.id,
-          subjectIds: [a.subjectId, b.subjectId],
-          similarity: Number(score.toFixed(3)),
-          type: 'lexical-near-duplicate',
-        };
-        duplicateCandidates.push(candidate);
-        addIssue(warnings, 'NEAR_DUPLICATE_STEM', `${a.id} and ${b.id} have high lexical similarity (${score.toFixed(3)}); perform semantic review.`, candidate);
-      }
-    }
-  }
+// ============================================================
+// ANSWER OPTION SIMILARITY VALIDATION
+// ============================================================
 
-  for (const [key, questionIds] of patternGroups.entries()) {
-    if (questionIds.length >= (config.patterns?.warningCount ?? 5)) {
-      addIssue(warnings, 'REPEATED_QUESTION_PATTERN', `${questionIds.length} questions share a normalized wording pattern. Review for template-driven repetition.`, { questionIds, pattern: key });
-    }
-  }
+function validateOptionSimilarity(questions, config) {
+  for (const q of questions) {
+    if (!q || typeof q !== "object") continue;
 
-  // Per-subject difficulty distributions and topic counts.
-  for (const [subjectId, stats] of Object.entries(subjectStats)) {
-    const total = stats.questionCount;
-    stats.difficultyPercentages = {};
-    for (const difficulty of ['Basic', 'Medium', 'Hard', 'Expert']) {
-      const count = stats.difficultyCounts[difficulty] ?? 0;
-      stats.difficultyPercentages[difficulty] = total ? Number((count / total * 100).toFixed(2)) : 0;
+    if (
+      !Array.isArray(q.options) ||
+      q.options.length !== 4
+    ) {
+      continue;
     }
-    stats.topicCount = Object.keys(stats.topicCounts).length;
-    stats.codeQuestionCount = stats.typeCounts.code;
-    const target = config.difficultyTargets?.[subjectId]
-      ?? config.difficultyTargets?.default;
-    const minSample = config.difficultyTargets?.minSampleSize ?? 50;
-    if (target && total >= minSample) {
-      for (const difficulty of ['Basic', 'Medium', 'Hard', 'Expert']) {
-        const expected = Number(target[difficulty]);
-        const actual = stats.difficultyPercentages[difficulty];
-        const tolerance = Number(config.difficultyTargets?.tolerancePercentagePoints ?? 5);
-        if (Number.isFinite(expected) && Math.abs(actual - expected) > tolerance) {
-          addIssue(warnings, 'DIFFICULTY_DISTRIBUTION_DRIFT', `${subjectId} ${difficulty} is ${formatPct(actual / 100)} versus configured ${expected.toFixed(1)}%.`, { subjectId, difficulty, actualPercentage: actual, targetPercentage: expected });
+
+    if (
+      q.options.some(
+        option =>
+          typeof option !== "string" ||
+          !option.trim()
+      )
+    ) {
+      continue;
+    }
+
+    const subjectConfig = getSubjectConfig(
+      config,
+      q.subjectId
+    );
+
+    const threshold = subjectConfig.similarity.optionThreshold;
+
+    for (let i = 0; i < q.options.length; i++) {
+      for (let j = i + 1; j < q.options.length; j++) {
+        const a = q.options[i];
+        const b = q.options[j];
+
+        // Exact duplicates are already reported as errors.
+
+        if (normalizeOption(a) === normalizeOption(b)) {
+          continue;
+        }
+
+        // Skip numerical, mathematical, symbolic and short options.
+
+        if (
+          !isComparableProseOption(a) ||
+          !isComparableProseOption(b)
+        ) {
+          continue;
+        }
+
+        const score = optionSimilarity(a, b);
+
+        if (score >= threshold) {
+          addWarning(
+            "SIMILAR_OPTIONS",
+            `Options ${i + 1} and ${j + 1} are suspiciously similar (${score.toFixed(3)}).`,
+            q.id
+          );
         }
       }
     }
   }
+}
 
-  // Optional syllabus/topic coverage checks. Prefixes are deliberately
-  // configurable because subject owners define their own syllabus taxonomy.
-  const topicCoverageConfig = config.topicCoverage ?? {};
-  for (const [subjectId, requirements] of Object.entries(topicCoverageConfig)) {
-    const stats = subjectStats[subjectId];
-    if (!stats) {
-      addIssue(warnings, 'TOPIC_COVERAGE_SUBJECT_MISSING', `Topic coverage is configured for missing subject ${subjectId}.`, { subjectId });
+// ============================================================
+// REPEATED QUESTION OPENING PATTERNS
+// ============================================================
+
+function validateRepeatedPatterns(questions, config) {
+  const groupedPatterns = new Map();
+
+  for (const q of questions) {
+    if (
+      !q ||
+      typeof q !== "object" ||
+      typeof q.question !== "string"
+    ) {
       continue;
     }
-    const minimumQuestionCount = Number(requirements.minimumQuestionCount ?? 0);
-    if (minimumQuestionCount > 0 && stats.questionCount < minimumQuestionCount) {
-      addIssue(warnings, 'SUBJECT_QUESTION_COUNT_BELOW_TARGET', `${subjectId} has ${stats.questionCount} questions; configured minimum is ${minimumQuestionCount}.`, { subjectId, actual: stats.questionCount, minimum: minimumQuestionCount });
+
+    const tokens = tokenizeText(q.question);
+
+    if (tokens.length < 4) continue;
+
+    const pattern = tokens.slice(0, 4).join(" ");
+    const subjectId = q.subjectId ?? "UNKNOWN";
+    const key = `${subjectId}\u0000${pattern}`;
+
+    if (!groupedPatterns.has(key)) {
+      groupedPatterns.set(key, {
+        subjectId,
+        pattern,
+        ids: []
+      });
     }
-    for (const prefix of requirements.requiredTopicPrefixes ?? []) {
-      const matches = Object.entries(stats.topicCounts).filter(([topic]) => topic.toLowerCase().startsWith(String(prefix).toLowerCase()));
-      if (!matches.length) {
-        addIssue(warnings, 'MISSING_TOPIC_COVERAGE', `${subjectId} has no question topic beginning with "${prefix}".`, { subjectId, topicPrefix: prefix });
+
+    groupedPatterns.get(key).ids.push(
+      q.id ?? "UNKNOWN"
+    );
+  }
+
+  for (const {
+    subjectId,
+    pattern,
+    ids
+  } of groupedPatterns.values()) {
+    const subjectConfig = getSubjectConfig(
+      config,
+      subjectId
+    );
+
+    if (
+      ids.length >=
+      subjectConfig.patterns.warningCount
+    ) {
+      addWarning(
+        "REPEATED_STEM_PATTERN",
+        `Opening phrase "${pattern}" occurs ${ids.length} times.`,
+        ids[0]
+      );
+    }
+  }
+}
+
+// ============================================================
+// DIFFICULTY DISTRIBUTION VALIDATION
+// ============================================================
+
+function validateDifficulty(questions, config) {
+  const subjectIds = [
+    ...new Set(
+      questions
+        .filter(
+          q => q && typeof q === "object" && q.subjectId
+        )
+        .map(q => q.subjectId)
+    )
+  ];
+
+  const minSampleSize =
+    Number.isInteger(config.difficultyTargets?.minSampleSize)
+      ? config.difficultyTargets.minSampleSize
+      : DEFAULT_MIN_SAMPLE_SIZE;
+
+  for (const subjectId of subjectIds) {
+    const subjectQuestions = questions.filter(
+      q =>
+        q &&
+        typeof q === "object" &&
+        q.subjectId === subjectId
+    );
+
+    const total = subjectQuestions.length;
+
+    const targets =
+      config.difficultyTargets?.[subjectId] ??
+      config.difficultyTargets?.default;
+
+    if (
+      !targets ||
+      typeof targets !== "object"
+    ) {
+      continue;
+    }
+
+    const counts = Object.fromEntries(
+      VALID_DIFFICULTIES.map(difficulty => [
+        difficulty,
+        subjectQuestions.filter(
+          q => q.difficulty === difficulty
+        ).length
+      ])
+    );
+
+    const percentages = Object.fromEntries(
+      VALID_DIFFICULTIES.map(difficulty => [
+        difficulty,
+        total
+          ? Number(
+              ((counts[difficulty] / total) * 100).toFixed(2)
+            )
+          : 0
+      ])
+    );
+
+    report.difficultyDistribution[subjectId] = {
+      total,
+      counts,
+      percentages,
+      targets
+    };
+
+    if (total < minSampleSize) {
+      addWarning(
+        "SMALL_DIFFICULTY_SAMPLE",
+        `${subjectId} has only ${total} questions; difficulty distribution check skipped.`
+      );
+
+      continue;
+    }
+
+    const tolerance = getSubjectConfig(
+      config,
+      subjectId
+    ).difficultyTolerance;
+
+    for (const difficulty of VALID_DIFFICULTIES) {
+      const target = Number(targets[difficulty]);
+
+      if (!Number.isFinite(target)) continue;
+
+      const actual = percentages[difficulty];
+
+      if (Math.abs(actual - target) > tolerance) {
+        addWarning(
+          "DIFFICULTY_DISTRIBUTION",
+          `${subjectId}: ${difficulty} is ${actual}%, target ${target}%, tolerance ±${tolerance}%.`
+        );
       }
     }
   }
-
-  const totalByDifficulty = { Basic: 0, Medium: 0, Hard: 0, Expert: 0 };
-  for (const q of data.questions) if (q && totalByDifficulty[q.difficulty] !== undefined) totalByDifficulty[q.difficulty] += 1;
-
-  return {
-    errors,
-    warnings,
-    duplicateCandidates,
-    subjectStats,
-    summary: {
-      schemaVersion: data.schemaVersion,
-      subjectCount: data.subjects.length,
-      questionCount: data.questions.length,
-      totalByDifficulty,
-      validQuestionObjects: validQuestions.length,
-      duplicateCandidateCount: duplicateCandidates.length,
-    },
-    thresholds: {
-      stemSimilarity: threshold,
-      optionSimilarity: overrides.optionSimilarityThreshold ?? config.similarity?.optionThreshold ?? 0.78,
-    },
-  };
 }
 
-function toMarkdown(report, inputPath) {
-  const lines = [];
-  lines.push('# NEXUS Question Bank Validation Report', '');
-  lines.push(`- **Input:** \`${inputPath}\``);
-  lines.push(`- **Generated:** ${report.generatedAt}`);
-  lines.push(`- **Questions:** ${report.summary?.questionCount ?? 'N/A'}`);
-  lines.push(`- **Subjects:** ${report.summary?.subjectCount ?? 'N/A'}`);
-  lines.push(`- **Errors:** ${report.summary?.errorCount ?? 0}`);
-  lines.push(`- **Warnings:** ${report.summary?.warningCount ?? 0}`);
-  lines.push(`- **Lexical duplicate candidates:** ${report.summary?.duplicateCandidateCount ?? 0}`, '');
-  lines.push('## Structural validation', '');
-  if (!report.errors.length) lines.push('No critical structural errors were found.');
-  else for (const issue of report.errors) lines.push(`- **${issue.code}** — ${issue.message}`);
-  lines.push('', '## Warnings', '');
-  if (!report.warnings.length) lines.push('No warnings were emitted by the configured checks.');
-  else for (const issue of report.warnings) lines.push(`- **${issue.code}** — ${issue.message}`);
-  lines.push('', '## Subject-wise counts', '', '| Subject ID | Questions | Topics | Code questions | Basic | Medium | Hard | Expert |', '|---|---:|---:|---:|---:|---:|---:|---:|');
-  for (const [id, stats] of Object.entries(report.subjectStats ?? {})) {
-    const d = stats.difficultyCounts;
-    lines.push(`| ${id} | ${stats.questionCount} | ${stats.topicCount} | ${stats.codeQuestionCount} | ${d.Basic} | ${d.Medium} | ${d.Hard} | ${d.Expert} |`);
-  }
-  lines.push('', '## Topic coverage', '');
-  for (const [id, stats] of Object.entries(report.subjectStats ?? {})) {
-    lines.push(`### ${id} — ${stats.name}`, '');
-    if (!Object.keys(stats.topicCounts).length) lines.push('No topics recorded.');
-    else {
-      lines.push('| Topic | Questions |', '|---|---:|');
-      for (const [topic, count] of Object.entries(stats.topicCounts).sort((a, b) => a[0].localeCompare(b[0]))) lines.push(`| ${topic.replaceAll('|', '\\|')} | ${count} |`);
+// ============================================================
+// TOPIC COVERAGE VALIDATION
+// ============================================================
+
+function validateTopicCoverage(questions, config) {
+  const coverageConfig = config.topicCoverage ?? {};
+
+  for (const [subjectId, rules] of Object.entries(
+    coverageConfig
+  )) {
+    const subjectQuestions = questions.filter(
+      q =>
+        q &&
+        typeof q === "object" &&
+        q.subjectId === subjectId
+    );
+
+    const topics = subjectQuestions.map(
+      q => String(q.topic ?? "")
+    );
+
+    const requiredPrefixes =
+      Array.isArray(rules.requiredTopicPrefixes)
+        ? rules.requiredTopicPrefixes
+        : [];
+
+    const missingTopics = requiredPrefixes.filter(
+      prefix =>
+        !topics.some(topic =>
+          topic.startsWith(prefix)
+        )
+    );
+
+    const minimumQuestionCount =
+      Number.isFinite(Number(rules.minimumQuestionCount))
+        ? Number(rules.minimumQuestionCount)
+        : 0;
+
+    const passed =
+      subjectQuestions.length >= minimumQuestionCount &&
+      missingTopics.length === 0;
+
+    report.topicCoverage[subjectId] = {
+      actualCount: subjectQuestions.length,
+      minimumQuestionCount,
+      missingTopics,
+      passed
+    };
+
+    if (subjectQuestions.length < minimumQuestionCount) {
+      addWarning(
+        "INSUFFICIENT_SUBJECT_QUESTIONS",
+        `${subjectId} has ${subjectQuestions.length} questions; minimum required is ${minimumQuestionCount}.`
+      );
     }
-    lines.push('');
+
+    for (const topic of missingTopics) {
+      addWarning(
+        "MISSING_REQUIRED_TOPIC",
+        `${subjectId}: Missing topic prefix "${topic}".`
+      );
+    }
   }
-  lines.push('## Difficulty distribution', '');
-  for (const [id, stats] of Object.entries(report.subjectStats ?? {})) {
-    lines.push(`**${id}:** ${Object.entries(stats.difficultyPercentages).map(([k, v]) => `${k} ${v.toFixed(1)}%`).join(' · ')}`);
-  }
-  lines.push('', '## Duplicate review limits', '');
-  lines.push('This validator checks normalized stems, duplicate code, repeated wording patterns, option similarity and lexical near-duplicates. Lexical similarity cannot reliably detect paraphrases that use different vocabulary or determine whether two questions assess the same learning objective. An AI-assisted/manual semantic review against the complete bank remains necessary. A passing report is not proof of factual correctness or semantic uniqueness.', '');
-  lines.push('## Outcome', '');
-  lines.push(report.exitCode === 0 ? '**PASS:** no critical structural errors.' : '**FAIL:** critical structural errors were found; fix them and rerun validation.');
-  return `${lines.join('\n')}\n`;
 }
+
+// ============================================================
+// REPORT GENERATION
+// ============================================================
+
+function createReports() {
+  fs.mkdirSync(REPORT_DIR, {
+    recursive: true
+  });
+
+  report.summary.errors = report.errors.length;
+  report.summary.warnings = report.warnings.length;
+
+  const jsonPath = path.join(
+    REPORT_DIR,
+    "question-bank-validation.json"
+  );
+
+  const markdownPath = path.join(
+    REPORT_DIR,
+    "question-bank-validation.md"
+  );
+
+  fs.writeFileSync(
+    jsonPath,
+    JSON.stringify(report, null, 2),
+    "utf8"
+  );
+
+  const lines = [
+    "# NEXUS Question Bank Validation",
+    "",
+    `Generated: ${report.generatedAt}`,
+    "",
+    "## Summary",
+    "",
+    `- Subjects: ${report.summary.subjects}`,
+    `- Questions: ${report.summary.questions}`,
+    `- Errors: ${report.summary.errors}`,
+    `- Warnings: ${report.summary.warnings}`,
+    `- Duplicate candidates: ${report.duplicateCandidates.length}`,
+    "",
+    "## Errors",
+    ""
+  ];
+
+  for (const item of report.errors) {
+    lines.push(
+      `- **${item.code}** [${item.questionId || "N/A"}]: ${item.message}`
+    );
+  }
+
+  lines.push("", "## Warnings", "");
+
+  for (const item of report.warnings) {
+    lines.push(
+      `- **${item.code}** [${item.questionId || "N/A"}]: ${item.message}`
+    );
+  }
+
+  lines.push("", "## Duplicate Candidates", "");
+
+  for (const item of report.duplicateCandidates) {
+    const subjects = item.subjects
+      ? ` [${item.subjects.join(", ")}]`
+      : "";
+
+    lines.push(
+      `- ${item.type}: ${item.questionIds.join(", ")}${subjects} — similarity ${item.similarity}`
+    );
+  }
+
+  lines.push("", "## Difficulty Distribution", "");
+
+  for (const [
+    subjectId,
+    data
+  ] of Object.entries(report.difficultyDistribution)) {
+    lines.push(
+      `### ${subjectId}`,
+      "",
+      `Total: ${data.total}`,
+      ""
+    );
+
+    for (const difficulty of VALID_DIFFICULTIES) {
+      lines.push(
+        `- ${difficulty}: ${data.percentages[difficulty]}% (${data.counts[difficulty]})`
+      );
+    }
+
+    lines.push("");
+  }
+
+  lines.push("", "## Topic Coverage", "");
+
+  for (const [
+    subjectId,
+    data
+  ] of Object.entries(report.topicCoverage)) {
+    lines.push(
+      `### ${subjectId}`,
+      "",
+      `- Questions: ${data.actualCount}`,
+      `- Minimum: ${data.minimumQuestionCount}`,
+      `- Passed: ${data.passed ? "Yes" : "No"}`
+    );
+
+    for (const topic of data.missingTopics) {
+      lines.push(`- Missing: ${topic}`);
+    }
+
+    lines.push("");
+  }
+
+  lines.push(
+    "",
+    "> Automated similarity checks cannot prove semantic uniqueness or factual correctness. Manually review duplicate candidates and technically sensitive questions."
+  );
+
+  fs.writeFileSync(
+    markdownPath,
+    lines.join("\n"),
+    "utf8"
+  );
+
+  console.log("\nReports generated:");
+  console.log(jsonPath);
+  console.log(markdownPath);
+}
+
+// ============================================================
+// MAIN
+// ============================================================
 
 function main() {
-  const args = parseArgs(process.argv.slice(2));
-  if (args.help) return printHelp();
-  const config = fs.existsSync(args.config) ? readJson(args.config, 'validation config') : {};
-  if (args.similarityThreshold !== null && (args.similarityThreshold < 0 || args.similarityThreshold > 1)) throw new Error('--similarity-threshold must be between 0 and 1.');
-  if (args.optionSimilarityThreshold !== null && (args.optionSimilarityThreshold < 0 || args.optionSimilarityThreshold > 1)) throw new Error('--option-similarity-threshold must be between 0 and 1.');
-  const data = readJson(args.input, 'question bank');
-  const result = validate(data, config, args);
-  const report = {
-    reportVersion: 1,
-    generatedAt: new Date().toISOString(),
-    input: path.resolve(args.input),
-    readOnly: true,
-    summary: {
-      ...(result.summary ?? {}),
-      errorCount: result.errors.length,
-      warningCount: result.warnings.length,
-      duplicateCandidateCount: result.duplicateCandidates.length,
-    },
-    thresholds: result.thresholds ?? {},
-    subjectStats: result.subjectStats,
-    errors: result.errors,
-    warnings: result.warnings,
-    duplicateCandidates: result.duplicateCandidates,
-    limitation: 'Automated lexical similarity does not prove semantic uniqueness or factual correctness. Use a separate semantic review.',
-    exitCode: result.errors.length ? 1 : 0,
-  };
-  fs.mkdirSync(args.outputDir, { recursive: true });
-  const jsonPath = path.join(args.outputDir, 'question-bank-validation.json');
-  const mdPath = path.join(args.outputDir, 'question-bank-validation.md');
-  fs.writeFileSync(jsonPath, `${JSON.stringify(report, null, 2)}\n`, 'utf8');
-  fs.writeFileSync(mdPath, toMarkdown(report, path.resolve(args.input)), 'utf8');
+  if (!fs.existsSync(INPUT)) {
+    console.error(`Input file not found: ${INPUT}`);
+    process.exitCode = 1;
+    return;
+  }
 
-  console.log(`NEXUS question bank validation: ${report.exitCode === 0 ? 'PASS' : 'FAIL'}`);
-  console.log(`Questions: ${report.summary.questionCount ?? 0} | Subjects: ${report.summary.subjectCount ?? 0}`);
-  console.log(`Errors: ${report.summary.errorCount} | Warnings: ${report.summary.warningCount} | Duplicate candidates: ${report.summary.duplicateCandidateCount}`);
-  for (const issue of result.errors) console.error(`[ERROR] ${issue.code}: ${issue.message}`);
-  for (const issue of result.warnings) console.warn(`[WARN] ${issue.code}: ${issue.message}`);
-  console.log(`JSON report: ${jsonPath}`);
-  console.log(`Markdown report: ${mdPath}`);
-  if (report.exitCode !== 0) process.exitCode = 1;
+  if (!fs.existsSync(CONFIG_PATH)) {
+    console.error(`Configuration not found: ${CONFIG_PATH}`);
+    process.exitCode = 1;
+    return;
+  }
+
+  let data;
+  let config;
+
+  try {
+    data = JSON.parse(
+      fs.readFileSync(INPUT, "utf8")
+    );
+
+    config = JSON.parse(
+      fs.readFileSync(CONFIG_PATH, "utf8")
+    );
+  } catch (error) {
+    console.error(
+      "Unable to parse input/config JSON:",
+      error.message
+    );
+
+    process.exitCode = 1;
+    return;
+  }
+
+  if (
+    !config ||
+    typeof config !== "object" ||
+    Array.isArray(config)
+  ) {
+    console.error(
+      "Validation config must be a JSON object."
+    );
+
+    process.exitCode = 1;
+    return;
+  }
+
+  if (!validateStructure(data)) {
+    report.summary.errors = report.errors.length;
+
+    createReports();
+
+    process.exitCode = 1;
+    return;
+  }
+
+  const subjectIds = validateSubjects(data.subjects);
+
+  const questions = data.questions;
+
+  // Keep invalid entries for structural error reporting,
+  // but exclude them from similarity and distribution analysis.
+
+  const validQuestionObjects = questions.filter(
+    q =>
+      q &&
+      typeof q === "object" &&
+      !Array.isArray(q)
+  );
+
+  report.summary.questions = questions.length;
+
+  validateDuplicateIds(questions);
+
+  for (const [index, q] of questions.entries()) {
+    validateQuestionFields(
+      q,
+      subjectIds,
+      index
+    );
+  }
+
+  validateDuplicates(
+    validQuestionObjects,
+    config
+  );
+
+  validateOptionSimilarity(
+    validQuestionObjects,
+    config
+  );
+
+  validateRepeatedPatterns(
+    validQuestionObjects,
+    config
+  );
+
+  validateDifficulty(
+    validQuestionObjects,
+    config
+  );
+
+  validateTopicCoverage(
+    validQuestionObjects,
+    config
+  );
+
+  // Subject-wise question counts.
+
+  const subjectStats = {};
+
+  for (const q of validQuestionObjects) {
+    const subjectId = q.subjectId ?? "UNKNOWN";
+
+    subjectStats[subjectId] =
+      (subjectStats[subjectId] ?? 0) + 1;
+  }
+
+  report.subjectStats = subjectStats;
+
+  createReports();
+
+  console.log("\n========== NEXUS VALIDATION ==========");
+
+  console.log(
+    "Subjects:",
+    report.summary.subjects
+  );
+
+  console.log(
+    "Questions:",
+    report.summary.questions
+  );
+
+  console.log(
+    "Errors:",
+    report.errors.length
+  );
+
+  console.log(
+    "Warnings:",
+    report.warnings.length
+  );
+
+  console.log(
+    "Duplicate candidates:",
+    report.duplicateCandidates.length
+  );
+
+  console.log("======================================");
+
+  if (report.errors.length > 0) {
+    console.error("\nValidation FAILED.");
+    process.exitCode = 1;
+  } else {
+    console.log("\nStructural validation PASSED.");
+  }
 }
 
-try {
-  main();
-} catch (error) {
-  console.error(`[FATAL] ${error.message}`);
-  process.exitCode = 1;
-}
+main();

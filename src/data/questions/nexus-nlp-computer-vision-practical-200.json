@@ -1,0 +1,3444 @@
+{
+  "schemaVersion": 1,
+  "subject": {
+    "id": "nlp-computer-vision",
+    "name": "Natural Language Processing & Computer Vision",
+    "description": "Language understanding, computational linguistics, speech technologies, image processing and visual recognition",
+    "accent": "#8C9FB7",
+    "icon": "NCV"
+  },
+  "section": "practical-syllabus",
+  "questions": [
+    {
+      "id": "NCV-P-001",
+      "subjectId": "nlp-computer-vision",
+      "topic": "Practical NLP: Tokenization, Morphology & POS Tagging",
+      "difficulty": "Basic",
+      "type": "code",
+      "question": "A tokenizer processes the text “NLP is useful.” Which token sequence is most consistent with a tokenizer that separates terminal punctuation?",
+      "options": [
+        "[\"NLP\", \"is\", \"useful.\"]",
+        "[\"NLP\", \"is\", \"useful\", \".\"]",
+        "[\"N\", \"L\", \"P\", \"is\", \"useful\"]",
+        "[\"NLPisuseful\"]"
+      ],
+      "correctAnswer": 1,
+      "explanation": "The period is retained as its own token, while the words remain separate.",
+      "hint": "Check whether punctuation is attached to the final token.",
+      "code": "text = \"NLP is useful.\"\n# Expected tokens: [\"NLP\", \"is\", \"useful\", \".\"]"
+    },
+    {
+      "id": "NCV-P-002",
+      "subjectId": "nlp-computer-vision",
+      "topic": "Practical NLP: Tokenization, Morphology & POS Tagging",
+      "difficulty": "Hard",
+      "type": "mcq",
+      "question": "A reviews dataset contains “Loved it!!!” and you need sentiment features. What is a sensible preprocessing choice?",
+      "options": [
+        "Delete every punctuation mark without considering its role.",
+        "Replace the entire review with an empty string.",
+        "Treat each exclamation mark as a named entity.",
+        "Normalize repeated punctuation carefully while retaining an intensity or emphasis feature if useful."
+      ],
+      "correctAnswer": 3,
+      "explanation": "Repeated punctuation may carry expressive intensity; preprocessing should be selected for the sentiment task rather than blindly erasing it.",
+      "hint": "Think about which signals may correlate with sentiment."
+    },
+    {
+      "id": "NCV-P-003",
+      "subjectId": "nlp-computer-vision",
+      "topic": "Practical NLP: Tokenization, Morphology & POS Tagging",
+      "difficulty": "Medium",
+      "type": "code",
+      "question": "Which code expression splits a simple whitespace-separated string into tokens?",
+      "options": [
+        "text.lower()",
+        "text.split()",
+        "len(text)",
+        "text.strip(\" \")"
+      ],
+      "correctAnswer": 1,
+      "explanation": "split() returns a list of whitespace-delimited pieces; it is a baseline rather than a complete language-aware tokenizer.",
+      "hint": "Look for the string method that returns a list of pieces.",
+      "code": "text = \"NLP supports search\"\ntokens = text.split"
+    },
+    {
+      "id": "NCV-P-004",
+      "subjectId": "nlp-computer-vision",
+      "topic": "Practical NLP: Tokenization, Morphology & POS Tagging",
+      "difficulty": "Medium",
+      "type": "code",
+      "question": "What is the output of this token-count expression?",
+      "options": [
+        "4",
+        "3",
+        "6",
+        "5"
+      ],
+      "correctAnswer": 0,
+      "explanation": "The words are “NLP”, “supports”, “text” and “search”, so the split list has four elements.",
+      "hint": "Count the whitespace-separated words.",
+      "code": "tokens = \"NLP supports text search\".split"
+    },
+    {
+      "id": "NCV-P-005",
+      "subjectId": "nlp-computer-vision",
+      "topic": "Practical NLP: Tokenization, Morphology & POS Tagging",
+      "difficulty": "Hard",
+      "type": "mcq",
+      "question": "A corpus has “Apple announced an update” and “I ate an apple.” Which preprocessing policy is safest for NER?",
+      "options": [
+        "Replace all nouns with a common placeholder.",
+        "Lowercase all text before any task, regardless of model.",
+        "Preserve case or use a case-aware representation because capitalization can help identify the company.",
+        "Remove every capitalized token."
+      ],
+      "correctAnswer": 2,
+      "explanation": "Capitalization is a useful NER feature; lowercasing may discard a cue that helps distinguish a brand from a common noun.",
+      "hint": "Think of Apple as a company versus apple as fruit."
+    },
+    {
+      "id": "NCV-P-006",
+      "subjectId": "nlp-computer-vision",
+      "topic": "Practical NLP: Tokenization, Morphology & POS Tagging",
+      "difficulty": "Medium",
+      "type": "code",
+      "question": "Which result is most likely from a simple suffix-stripping stemmer on “studies”?",
+      "options": [
+        "A stem such as “studi” may be returned.",
+        "The guaranteed dictionary lemma “study” in every stemmer.",
+        "The word sense “academic research.”",
+        "The full parse tree for the sentence."
+      ],
+      "correctAnswer": 0,
+      "explanation": "Stemming often applies heuristic suffix rules and may return a form that is not a dictionary word.",
+      "hint": "Stemming is not the same as lemmatization.",
+      "code": "word = \"studies\"\n# A suffix-stripping stemmer may return \"studi\"."
+    },
+    {
+      "id": "NCV-P-007",
+      "subjectId": "nlp-computer-vision",
+      "topic": "Practical NLP: Tokenization, Morphology & POS Tagging",
+      "difficulty": "Hard",
+      "type": "mcq",
+      "question": "A lemmatizer returns “go” for “went.” Which information most likely enabled this result?",
+      "options": [
+        "The number of vowels in the word.",
+        "The document’s sentiment label.",
+        "Only removal of the final two characters.",
+        "Lexical knowledge of an irregular inflection."
+      ],
+      "correctAnswer": 3,
+      "explanation": "“Went” is an irregular past-tense form; a rule that removes regular suffixes is insufficient.",
+      "hint": "Think irregular morphology."
+    },
+    {
+      "id": "NCV-P-008",
+      "subjectId": "nlp-computer-vision",
+      "topic": "Practical NLP: Tokenization, Morphology & POS Tagging",
+      "difficulty": "Medium",
+      "type": "mcq",
+      "question": "For the word “better” in “This plan is better,” what POS information can help lemmatization?",
+      "options": [
+        "It is a proper noun, so case must be preserved.",
+        "It is used as a comparative adjective, supporting the lemma “good.”",
+        "It is a plural noun, so the lemma is “bet.”",
+        "It is a preposition, so the lemma is empty."
+      ],
+      "correctAnswer": 1,
+      "explanation": "POS-aware lemmatization can use the adjective sense and irregular comparative mapping.",
+      "hint": "The same surface form can have different lexical roles."
+    },
+    {
+      "id": "NCV-P-009",
+      "subjectId": "nlp-computer-vision",
+      "topic": "Practical NLP: Tokenization, Morphology & POS Tagging",
+      "difficulty": "Basic",
+      "type": "code",
+      "question": "What is printed by the following list comprehension?",
+      "options": [
+        "[\"run\", \"run\", \"run\"]",
+        "[\"running\", \"runs\", \"ran\"]",
+        "[\"running\", \"run\", \"run\"]",
+        "[\"run\"]"
+      ],
+      "correctAnswer": 0,
+      "explanation": "The mapping returns the lemma “run” for each supplied inflected form.",
+      "hint": "Track each element through the mapping.",
+      "code": "lemmas = [\"running\", \"runs\", \"ran\"]\nprint([\"run\", \"run\", \"run\"])"
+    },
+    {
+      "id": "NCV-P-010",
+      "subjectId": "nlp-computer-vision",
+      "topic": "Practical NLP: Tokenization, Morphology & POS Tagging",
+      "difficulty": "Medium",
+      "type": "mcq",
+      "question": "When applying POS tagging to “They book flights,” which tag should “book” receive in context?",
+      "options": [
+        "Adjective, because it modifies “flights.”",
+        "Adverb, because it follows “they.”",
+        "Noun, because “book” is always a noun.",
+        "Verb, because it denotes the action of reserving."
+      ],
+      "correctAnswer": 3,
+      "explanation": "The subject “They” and object “flights” make “book” a transitive verb here.",
+      "hint": "Use the sentence frame rather than the isolated word."
+    },
+    {
+      "id": "NCV-P-011",
+      "subjectId": "nlp-computer-vision",
+      "topic": "Practical NLP: Tokenization, Morphology & POS Tagging",
+      "difficulty": "Hard",
+      "type": "mcq",
+      "question": "Which spaCy pipeline component typically assigns part-of-speech tags?",
+      "options": [
+        "The sentence-boundary detector only.",
+        "The entity ruler only.",
+        "The tagger or morphologizer, depending on the configured pipeline.",
+        "The tokenizer alone."
+      ],
+      "correctAnswer": 2,
+      "explanation": "spaCy pipelines may contain a tagger or morphologizer; exact components depend on the model and pipeline configuration.",
+      "hint": "Inspect `nlp.pipe_names` rather than assuming every model is identical."
+    },
+    {
+      "id": "NCV-P-012",
+      "subjectId": "nlp-computer-vision",
+      "topic": "Practical NLP: Tokenization, Morphology & POS Tagging",
+      "difficulty": "Basic",
+      "type": "code",
+      "question": "What does `token.lemma_` return in spaCy?",
+      "options": [
+        "The token’s lemma as a readable string.",
+        "The token’s dependency head object.",
+        "The complete document text.",
+        "The token’s probability of being a named entity."
+      ],
+      "correctAnswer": 0,
+      "explanation": "The underscore form exposes a string representation of the lemma attribute.",
+      "hint": "The trailing underscore is spaCy’s convention for string attributes.",
+      "code": "for token in doc:\n    print(token.text, token.lemma_)"
+    },
+    {
+      "id": "NCV-P-013",
+      "subjectId": "nlp-computer-vision",
+      "topic": "Practical NLP: Tokenization, Morphology & POS Tagging",
+      "difficulty": "Medium",
+      "type": "mcq",
+      "question": "A spaCy NER pipeline returns “Google” with label ORG. What does the label indicate?",
+      "options": [
+        "The detected span is classified as an organization entity.",
+        "The word has a positive sentiment.",
+        "The word is always a verb.",
+        "The token begins a sentence."
+      ],
+      "correctAnswer": 0,
+      "explanation": "NER assigns entity types to detected text spans; ORG denotes organization in common spaCy labels.",
+      "hint": "Separate entity category from POS."
+    },
+    {
+      "id": "NCV-P-014",
+      "subjectId": "nlp-computer-vision",
+      "topic": "Practical NLP: Tokenization, Morphology & POS Tagging",
+      "difficulty": "Hard",
+      "type": "mcq",
+      "question": "A `Doc` is created in spaCy but no trained pipeline components are run. What should you expect?",
+      "options": [
+        "Tokenization is available, but annotations such as POS and NER may be absent.",
+        "The document is translated into English.",
+        "Every token has complete POS, dependency and entity annotations automatically.",
+        "The input becomes a NumPy image."
+      ],
+      "correctAnswer": 0,
+      "explanation": "The tokenizer creates a Doc; tagger, parser and NER annotations require corresponding pipeline components.",
+      "hint": "Tokenizer versus pipeline components."
+    },
+    {
+      "id": "NCV-P-015",
+      "subjectId": "nlp-computer-vision",
+      "topic": "Practical NLP: Tokenization, Morphology & POS Tagging",
+      "difficulty": "Medium",
+      "type": "mcq",
+      "question": "Which order best describes a common spaCy processing flow?",
+      "options": [
+        "Text → image encoder → POS tagger.",
+        "Text → tokenizer/Doc → configured components such as tagger, parser and NER.",
+        "Text → NER → tokenizer → Doc.",
+        "Text → stemming → GPU kernel → parse tree."
+      ],
+      "correctAnswer": 1,
+      "explanation": "The tokenizer creates the Doc and pipeline components add linguistic annotations in configured order.",
+      "hint": "The Doc is the container processed by the pipeline."
+    },
+    {
+      "id": "NCV-P-016",
+      "subjectId": "nlp-computer-vision",
+      "topic": "Practical NLP: Tokenization, Morphology & POS Tagging",
+      "difficulty": "Hard",
+      "type": "mcq",
+      "question": "You want to extract noun phrases from a spaCy document. Which annotation is most directly useful?",
+      "options": [
+        "Only the token’s Unicode code point.",
+        "The dependency parse or noun-chunk iterator provided by the parser.",
+        "The sentiment of each character.",
+        "The document’s file size."
+      ],
+      "correctAnswer": 1,
+      "explanation": "spaCy noun chunks rely on syntactic analysis and are available for supported pipelines with a parser.",
+      "hint": "Look for phrase-level syntactic structure."
+    },
+    {
+      "id": "NCV-P-017",
+      "subjectId": "nlp-computer-vision",
+      "topic": "Practical NLP: Tokenization, Morphology & POS Tagging",
+      "difficulty": "Medium",
+      "type": "mcq",
+      "question": "Which approach is suitable for finding a fixed multiword expression such as “New York City”?",
+      "options": [
+        "Remove all spaces and punctuation from the original dataset permanently.",
+        "Use only sentence-level sentiment.",
+        "Match the token sequence as a span, accounting for token boundaries and variants.",
+        "Stem every character independently and search for “newyorkcity.”"
+      ],
+      "correctAnswer": 2,
+      "explanation": "A phrase matcher or equivalent span-based pattern can recognize a multi-token expression.",
+      "hint": "Think token sequence rather than one token."
+    },
+    {
+      "id": "NCV-P-018",
+      "subjectId": "nlp-computer-vision",
+      "topic": "Practical NLP: Tokenization, Morphology & POS Tagging",
+      "difficulty": "Medium",
+      "type": "mcq",
+      "question": "A review contains “not very good.” Why is deleting the stop word “not” risky for sentiment analysis?",
+      "options": [
+        "It makes tokenization impossible.",
+        "It increases the vocabulary size by exactly three.",
+        "It removes a negation cue that reverses the sentiment polarity.",
+        "It changes the language of the review."
+      ],
+      "correctAnswer": 2,
+      "explanation": "Negation changes the interpretation of “good”; stop-word lists should be task-aware.",
+      "hint": "Compare “very good” and “not very good.”"
+    },
+    {
+      "id": "NCV-P-019",
+      "subjectId": "nlp-computer-vision",
+      "topic": "Practical NLP: Tokenization, Morphology & POS Tagging",
+      "difficulty": "Expert",
+      "type": "mcq",
+      "question": "A tokenized review uses offset indices to highlight an extracted entity. Which source should the offsets refer to?",
+      "options": [
+        "The model’s training labels.",
+        "A lowercased copy with punctuation deleted.",
+        "A sorted list of vocabulary entries.",
+        "The exact original input string used to create the document."
+      ],
+      "correctAnswer": 3,
+      "explanation": "Offsets are meaningful only relative to the character sequence from which the tokens were created.",
+      "hint": "Do not normalize the source string after offsets are calculated."
+    },
+    {
+      "id": "NCV-P-020",
+      "subjectId": "nlp-computer-vision",
+      "topic": "Practical NLP: Tokenization, Morphology & POS Tagging",
+      "difficulty": "Medium",
+      "type": "code",
+      "question": "You process 100,000 reviews with spaCy and want throughput. Which technique is generally preferable to calling `nlp()` one document at a time?",
+      "options": [
+        "Reload the model for each review.",
+        "Convert every review to an image first.",
+        "Use `nlp.pipe()` to process a stream of texts in batches.",
+        "Call the tokenizer once per character."
+      ],
+      "correctAnswer": 2,
+      "explanation": "`nlp.pipe()` supports efficient batch processing and can reduce per-document overhead.",
+      "hint": "Think streaming batch pipeline.",
+      "code": "docs = nlp.pipe(reviews, batch_size=256)\nfor doc in docs:\n    pass"
+    },
+    {
+      "id": "NCV-P-021",
+      "subjectId": "nlp-computer-vision",
+      "topic": "Practical NLP: NER, Chunking, Parsing & Extraction",
+      "difficulty": "Medium",
+      "type": "mcq",
+      "question": "A sentence is “Riya joined Acme in Bengaluru in 2024.” Which extraction schema is most useful for a structured record?",
+      "options": [
+        "Noun=all words; Verb=all numbers; Adjective=all entities.",
+        "Person=Riya; Organization=Acme; Location=Bengaluru; Date=2024.",
+        "Only one entity label for the entire sentence.",
+        "Sentiment=all four fields; language=the date."
+      ],
+      "correctAnswer": 1,
+      "explanation": "An extraction schema should preserve each entity span and its type; relation extraction may add “joined” as the event.",
+      "hint": "Separate entity mentions by category."
+    },
+    {
+      "id": "NCV-P-022",
+      "subjectId": "nlp-computer-vision",
+      "topic": "Practical NLP: NER, Chunking, Parsing & Extraction",
+      "difficulty": "Medium",
+      "type": "mcq",
+      "question": "A chunk grammar uses `NP: {<DT>?<JJ>*<NN>}`. Which phrase can match?",
+      "options": [
+        "“has been running”",
+        "“the small model”",
+        "“because of”",
+        "“quickly ran”"
+      ],
+      "correctAnswer": 1,
+      "explanation": "The pattern permits an optional determiner, zero or more adjectives and a noun.",
+      "hint": "Read the POS pattern from left to right."
+    },
+    {
+      "id": "NCV-P-023",
+      "subjectId": "nlp-computer-vision",
+      "topic": "Practical NLP: NER, Chunking, Parsing & Extraction",
+      "difficulty": "Medium",
+      "type": "mcq",
+      "question": "A dependency parse marks “ate” as root, “Maya” as nsubj and “rice” as obj. What does this indicate?",
+      "options": [
+        "Ate is a named entity.",
+        "Rice modifies Maya as an adjective.",
+        "Maya is the subject/agent-like participant and rice is the object of “ate.”",
+        "Maya and rice are both sentence roots."
+      ],
+      "correctAnswer": 2,
+      "explanation": "The dependency labels encode the predicate’s syntactic arguments.",
+      "hint": "Use root, subject and object labels."
+    },
+    {
+      "id": "NCV-P-024",
+      "subjectId": "nlp-computer-vision",
+      "topic": "Practical NLP: NER, Chunking, Parsing & Extraction",
+      "difficulty": "Medium",
+      "type": "mcq",
+      "question": "A parser returns two plausible structures for “I saw the man with a telescope.” What phenomenon is present?",
+      "options": [
+        "A language-identification failure.",
+        "Syntactic attachment ambiguity.",
+        "A morphological spelling error.",
+        "A pixel segmentation error."
+      ],
+      "correctAnswer": 1,
+      "explanation": "The prepositional phrase can attach to the seeing event or to the man phrase.",
+      "hint": "Ask who has the telescope."
+    },
+    {
+      "id": "NCV-P-025",
+      "subjectId": "nlp-computer-vision",
+      "topic": "Practical NLP: NER, Chunking, Parsing & Extraction",
+      "difficulty": "Medium",
+      "type": "mcq",
+      "question": "A system must convert “show flights from Delhi to Mumbai tomorrow” into slots. Which representation is appropriate?",
+      "options": [
+        "An image bounding box around the sentence.",
+        "Intent=flight_search; origin=Delhi; destination=Mumbai; date=tomorrow.",
+        "POS=noun for every token.",
+        "A list of raw character offsets only."
+      ],
+      "correctAnswer": 1,
+      "explanation": "Semantic parsing extracts an intent and arguments suitable for an application query.",
+      "hint": "Think structured intent and slot values."
+    },
+    {
+      "id": "NCV-P-026",
+      "subjectId": "nlp-computer-vision",
+      "topic": "Practical NLP: NER, Chunking, Parsing & Extraction",
+      "difficulty": "Medium",
+      "type": "mcq",
+      "question": "Which output is extractive if the source says “The board approved the plan on Monday”?",
+      "options": [
+        "“On Monday, directors gave the proposal their support.”",
+        "“The company announced several new initiatives.”",
+        "“The board approved the plan on Monday.”",
+        "“The proposal is expected to succeed next quarter.”"
+      ],
+      "correctAnswer": 2,
+      "explanation": "The first option copies a source sentence; the others paraphrase or add information.",
+      "hint": "Check whether the wording occurs in the source."
+    },
+    {
+      "id": "NCV-P-027",
+      "subjectId": "nlp-computer-vision",
+      "topic": "Practical NLP: NER, Chunking, Parsing & Extraction",
+      "difficulty": "Hard",
+      "type": "mcq",
+      "question": "A summarizer outputs a new revenue figure that is absent from the source. Which evaluation concern is most relevant?",
+      "options": [
+        "POS-tag coverage.",
+        "Tokenization speed.",
+        "Sentence length normalization only.",
+        "Factual consistency or hallucination."
+      ],
+      "correctAnswer": 3,
+      "explanation": "The summary includes unsupported content, so factuality/faithfulness is compromised even if it reads fluently.",
+      "hint": "Trace each factual statement back to the source."
+    },
+    {
+      "id": "NCV-P-028",
+      "subjectId": "nlp-computer-vision",
+      "topic": "Practical NLP: NER, Chunking, Parsing & Extraction",
+      "difficulty": "Medium",
+      "type": "mcq",
+      "question": "In “Anita bought a laptop. She uses it daily,” which coreference links are expected?",
+      "options": [
+        "Both pronouns → daily.",
+        "She → Anita; it → a laptop.",
+        "She → a laptop; it → Anita.",
+        "Neither pronoun has an antecedent."
+      ],
+      "correctAnswer": 1,
+      "explanation": "Pronoun resolution uses grammatical agreement and discourse meaning to link mentions.",
+      "hint": "Track person and object mentions."
+    },
+    {
+      "id": "NCV-P-029",
+      "subjectId": "nlp-computer-vision",
+      "topic": "Practical NLP: NER, Chunking, Parsing & Extraction",
+      "difficulty": "Expert",
+      "type": "mcq",
+      "question": "You need to extract “company acquired company” relations from news. Which design is most suitable?",
+      "options": [
+        "Count capital letters and assume every pair is an acquisition.",
+        "Use only document length.",
+        "Run a spell checker and treat corrected words as relations.",
+        "Detect entity spans, identify candidate relation-bearing sentences, then classify or parse entity pairs."
+      ],
+      "correctAnswer": 3,
+      "explanation": "Relation extraction combines entity recognition with relation classification or structured parsing.",
+      "hint": "Build from entities to candidate relation pairs."
+    },
+    {
+      "id": "NCV-P-030",
+      "subjectId": "nlp-computer-vision",
+      "topic": "Practical NLP: NER, Chunking, Parsing & Extraction",
+      "difficulty": "Medium",
+      "type": "code",
+      "question": "A spaCy pipeline has no parser component, but you call `doc.noun_chunks`. What is the likely outcome?",
+      "options": [
+        "The operation is unavailable or raises an error because noun chunks require syntactic parse annotations.",
+        "It returns every token as a noun chunk.",
+        "It automatically downloads and inserts a parser.",
+        "It converts chunks to sentiment labels."
+      ],
+      "correctAnswer": 0,
+      "explanation": "Noun chunks depend on syntactic information that a parser supplies.",
+      "hint": "Check installed pipeline components.",
+      "code": "print(nlp.pipe_names)\n# doc.noun_chunks requires a supported syntactic parser."
+    },
+    {
+      "id": "NCV-P-031",
+      "subjectId": "nlp-computer-vision",
+      "topic": "Practical NLP: NER, Chunking, Parsing & Extraction",
+      "difficulty": "Hard",
+      "type": "mcq",
+      "question": "An NER system detects “New Delhi” as two separate LOCATION entities instead of one span. What should be reviewed first?",
+      "options": [
+        "The stemming algorithm for verbs.",
+        "The image resolution.",
+        "The Markov chain stationary distribution.",
+        "Span construction and entity-boundary decisions in the NER pipeline."
+      ],
+      "correctAnswer": 3,
+      "explanation": "The label may be correct but the predicted entity boundary is wrong; span-level evaluation will penalize it.",
+      "hint": "Inspect token-level B/I labels and offsets."
+    },
+    {
+      "id": "NCV-P-032",
+      "subjectId": "nlp-computer-vision",
+      "topic": "Practical NLP: NER, Chunking, Parsing & Extraction",
+      "difficulty": "Hard",
+      "type": "mcq",
+      "question": "A document contains “Mercury is bright. Mercury is a planet.” Which challenge is most relevant to interpreting the second mention?",
+      "options": [
+        "Word-sense disambiguation using sentence context.",
+        "Image resizing.",
+        "Sentence tokenization only.",
+        "Speaker diarization."
+      ],
+      "correctAnswer": 0,
+      "explanation": "The same surface form can denote different concepts; context and domain knowledge disambiguate.",
+      "hint": "Ask what nearby predicates imply."
+    },
+    {
+      "id": "NCV-P-033",
+      "subjectId": "nlp-computer-vision",
+      "topic": "Practical NLP: NER, Chunking, Parsing & Extraction",
+      "difficulty": "Basic",
+      "type": "mcq",
+      "question": "You are building a domain ontology for a hospital. Which relation is most appropriate?",
+      "options": [
+        "Hospital tokenizes an image.",
+        "Patient is a convolution.",
+        "Doctor treats Patient.",
+        "Doctor has pixel."
+      ],
+      "correctAnswer": 2,
+      "explanation": "An ontology models domain concepts and meaningful typed relations.",
+      "hint": "Use domain entities and their relationships."
+    },
+    {
+      "id": "NCV-P-034",
+      "subjectId": "nlp-computer-vision",
+      "topic": "Practical NLP: NER, Chunking, Parsing & Extraction",
+      "difficulty": "Expert",
+      "type": "mcq",
+      "question": "Which check helps ensure an extracted date is grounded in the source sentence?",
+      "options": [
+        "Evaluate only the entity label, never its text.",
+        "Replace all numbers with the current year.",
+        "Retain the source span and verify the normalized date against its original text context.",
+        "Assume every four-digit number is a date."
+      ],
+      "correctAnswer": 2,
+      "explanation": "Span provenance makes it possible to validate extracted values and detect normalization errors.",
+      "hint": "Keep original text offsets with normalized values."
+    },
+    {
+      "id": "NCV-P-035",
+      "subjectId": "nlp-computer-vision",
+      "topic": "Practical NLP: NER, Chunking, Parsing & Extraction",
+      "difficulty": "Basic",
+      "type": "mcq",
+      "question": "A coreference system links “the company” to “the regulator” in a report. Which error type is this?",
+      "options": [
+        "Incorrect acoustic framing.",
+        "Incorrect image interpolation.",
+        "Incorrect antecedent assignment.",
+        "Incorrect stemming."
+      ],
+      "correctAnswer": 2,
+      "explanation": "The system selected the wrong referent for the mention.",
+      "hint": "Check entity identity across the discourse."
+    },
+    {
+      "id": "NCV-P-036",
+      "subjectId": "nlp-computer-vision",
+      "topic": "Practical NLP: NER, Chunking, Parsing & Extraction",
+      "difficulty": "Medium",
+      "type": "mcq",
+      "question": "A summary must preserve all numeric dates and amounts exactly. What constraint should be added?",
+      "options": [
+        "Ask for more creative examples.",
+        "Encourage the model to round all values.",
+        "Remove all numbers before summarization.",
+        "Require numeric claims to be copied from or verifiably aligned with source spans."
+      ],
+      "correctAnswer": 3,
+      "explanation": "A source-grounded constraint reduces numeric hallucination and allows direct validation.",
+      "hint": "Treat quantities as evidence-sensitive fields."
+    },
+    {
+      "id": "NCV-P-037",
+      "subjectId": "nlp-computer-vision",
+      "topic": "Practical NLP: NER, Chunking, Parsing & Extraction",
+      "difficulty": "Medium",
+      "type": "mcq",
+      "question": "Which evaluation is most appropriate for exact entity extraction when boundaries and labels both matter?",
+      "options": [
+        "Mean image pixel error.",
+        "Entity-level precision, recall and F1 with exact span/type matching.",
+        "Only character-level BLEU.",
+        "Only document sentiment accuracy."
+      ],
+      "correctAnswer": 1,
+      "explanation": "Exact-match NER evaluation requires the correct boundaries and entity type.",
+      "hint": "A correct type on the wrong span is not an exact match."
+    },
+    {
+      "id": "NCV-P-038",
+      "subjectId": "nlp-computer-vision",
+      "topic": "Practical NLP: Statistical Models & Text Classification",
+      "difficulty": "Medium",
+      "type": "mcq",
+      "question": "A training corpus has 80 documents containing the word “neural,” out of 100 documents. What is its document frequency?",
+      "options": [
+        "20.",
+        "8.",
+        "80.",
+        "100."
+      ],
+      "correctAnswer": 2,
+      "explanation": "Document frequency counts the number of documents containing the term, not the number of occurrences.",
+      "hint": "The question asks how many documents, not total token count."
+    },
+    {
+      "id": "NCV-P-039",
+      "subjectId": "nlp-computer-vision",
+      "topic": "Practical NLP: Statistical Models & Text Classification",
+      "difficulty": "Hard",
+      "type": "mcq",
+      "question": "A binary dataset contains 90 negative and 10 positive reviews. A model predicts every review as negative. What is its accuracy?",
+      "options": [
+        "100%.",
+        "90%.",
+        "50%.",
+        "10%."
+      ],
+      "correctAnswer": 1,
+      "explanation": "It correctly predicts the 90 negative examples and misses all 10 positive examples, so accuracy is 90%.",
+      "hint": "Compute correct predictions divided by all examples."
+    },
+    {
+      "id": "NCV-P-040",
+      "subjectId": "nlp-computer-vision",
+      "topic": "Practical NLP: Statistical Models & Text Classification",
+      "difficulty": "Medium",
+      "type": "mcq",
+      "question": "A classifier has TP=36, FP=9 and FN=4. What is precision?",
+      "options": [
+        "0.40.",
+        "0.72.",
+        "0.90.",
+        "0.80."
+      ],
+      "correctAnswer": 3,
+      "explanation": "Precision = TP/(TP+FP) = 36/45 = 0.80.",
+      "hint": "Use true positives divided by all predicted positives."
+    },
+    {
+      "id": "NCV-P-041",
+      "subjectId": "nlp-computer-vision",
+      "topic": "Practical NLP: Statistical Models & Text Classification",
+      "difficulty": "Medium",
+      "type": "mcq",
+      "question": "Using TP=36 and FN=4, what is recall?",
+      "options": [
+        "0.72.",
+        "0.40.",
+        "0.80.",
+        "0.90."
+      ],
+      "correctAnswer": 3,
+      "explanation": "Recall = TP/(TP+FN) = 36/40 = 0.90.",
+      "hint": "Use true positives divided by all actual positives."
+    },
+    {
+      "id": "NCV-P-042",
+      "subjectId": "nlp-computer-vision",
+      "topic": "Practical NLP: Statistical Models & Text Classification",
+      "difficulty": "Hard",
+      "type": "mcq",
+      "question": "If precision is 0.80 and recall is 0.90, what is the F1 score approximately?",
+      "options": [
+        "0.720.",
+        "0.850 exactly.",
+        "0.847.",
+        "0.900."
+      ],
+      "correctAnswer": 2,
+      "explanation": "F1 = 2PR/(P+R) = 1.44/1.70 ≈ 0.847.",
+      "hint": "Use the harmonic mean, not the arithmetic mean."
+    },
+    {
+      "id": "NCV-P-043",
+      "subjectId": "nlp-computer-vision",
+      "topic": "Practical NLP: Statistical Models & Text Classification",
+      "difficulty": "Hard",
+      "type": "code",
+      "question": "A linear SVM predicts a review as positive when w·x+b is greater than zero. If the score is −2.4, what is the predicted class under this rule?",
+      "options": [
+        "Negative.",
+        "Positive.",
+        "Both classes.",
+        "Unknown because the score is not a probability."
+      ],
+      "correctAnswer": 0,
+      "explanation": "The specified decision rule assigns positive only above zero; a negative score is negative.",
+      "hint": "Apply the sign of the decision function.",
+      "code": "score = -2.4\npredicted = \"positive\" if score > 0 else \"negative\"\nprint(predicted)"
+    },
+    {
+      "id": "NCV-P-044",
+      "subjectId": "nlp-computer-vision",
+      "topic": "Practical NLP: Statistical Models & Text Classification",
+      "difficulty": "Expert",
+      "type": "code",
+      "question": "You use `TfidfVectorizer` on a corpus. Which workflow avoids test-set leakage?",
+      "options": [
+        "Fit on the concatenated train and test data.",
+        "Fit a separate vectorizer on each split and compare feature indices.",
+        "Fit on test labels before vectorizing.",
+        "Fit the vectorizer on training text, then call transform on validation and test text."
+      ],
+      "correctAnswer": 3,
+      "explanation": "The learned vocabulary and IDF statistics should be derived from training data only.",
+      "hint": "Fit on train; transform held-out splits.",
+      "code": "vectorizer.fit(X_train)\nX_train_vec = vectorizer.transform(X_train)\nX_test_vec = vectorizer.transform(X_test)"
+    },
+    {
+      "id": "NCV-P-045",
+      "subjectId": "nlp-computer-vision",
+      "topic": "Practical NLP: Statistical Models & Text Classification",
+      "difficulty": "Basic",
+      "type": "mcq",
+      "question": "A K-means text clustering run uses K=5. What does K specify?",
+      "options": [
+        "The number of words per document.",
+        "The number of clusters requested.",
+        "The number of SVM support vectors.",
+        "The number of classes in a labeled test set."
+      ],
+      "correctAnswer": 1,
+      "explanation": "K-means partitions feature vectors into the requested number of clusters.",
+      "hint": "K is the cluster count."
+    },
+    {
+      "id": "NCV-P-046",
+      "subjectId": "nlp-computer-vision",
+      "topic": "Practical NLP: Statistical Models & Text Classification",
+      "difficulty": "Hard",
+      "type": "mcq",
+      "question": "Two TF-IDF vectors have cosine similarity 0.98. What is the safest interpretation?",
+      "options": [
+        "They contain identical raw text.",
+        "They are guaranteed to be paraphrases.",
+        "They must have the same length and vocabulary count.",
+        "They point in very similar directions in the chosen feature space."
+      ],
+      "correctAnswer": 3,
+      "explanation": "Cosine similarity measures orientation; high similarity is evidence of feature-space closeness, not proof of semantic equivalence.",
+      "hint": "Separate vector similarity from paraphrase certainty."
+    },
+    {
+      "id": "NCV-P-047",
+      "subjectId": "nlp-computer-vision",
+      "topic": "Practical NLP: Statistical Models & Text Classification",
+      "difficulty": "Hard",
+      "type": "mcq",
+      "question": "A centroid classifier compares a review vector to class centroids. Which prediction rule is typical?",
+      "options": [
+        "Choose the class with the largest cosine similarity or smallest chosen distance.",
+        "Choose the centroid with the fewest training examples.",
+        "Choose a random class after sorting the vectors.",
+        "Choose the class with the longest name."
+      ],
+      "correctAnswer": 0,
+      "explanation": "The decision rule compares a new vector with each prototype under a defined similarity or distance.",
+      "hint": "Identify the nearest prototype."
+    },
+    {
+      "id": "NCV-P-048",
+      "subjectId": "nlp-computer-vision",
+      "topic": "Practical NLP: Statistical Models & Text Classification",
+      "difficulty": "Hard",
+      "type": "mcq",
+      "question": "In a first-order Markov model, P(w3|w1,w2) is approximated by which quantity?",
+      "options": [
+        "P(w1|w2,w3).",
+        "P(w3|w2).",
+        "P(w1,w2,w3) without normalization.",
+        "P(w3|w1)."
+      ],
+      "correctAnswer": 1,
+      "explanation": "The first-order Markov assumption conditions the next token on the immediately preceding token.",
+      "hint": "Retain only the last word."
+    },
+    {
+      "id": "NCV-P-049",
+      "subjectId": "nlp-computer-vision",
+      "topic": "Practical NLP: Statistical Models & Text Classification",
+      "difficulty": "Medium",
+      "type": "mcq",
+      "question": "A model assigns probabilities 0.5 and 0.5 to two outcomes. Using log base 2, what is the entropy?",
+      "options": [
+        "1 bit.",
+        "0 bits.",
+        "2 bits.",
+        "0.5 bits."
+      ],
+      "correctAnswer": 0,
+      "explanation": "H = −Σp log2 p = −2(0.5×−1) = 1 bit.",
+      "hint": "Each equally likely binary outcome contributes half a bit."
+    },
+    {
+      "id": "NCV-P-050",
+      "subjectId": "nlp-computer-vision",
+      "topic": "Practical NLP: Statistical Models & Text Classification",
+      "difficulty": "Medium",
+      "type": "mcq",
+      "question": "An HMM POS tagger must choose the most likely tag sequence. Which algorithm is appropriate?",
+      "options": [
+        "Beam search over image bounding boxes only.",
+        "Viterbi decoding.",
+        "Canny edge detection.",
+        "K-means."
+      ],
+      "correctAnswer": 1,
+      "explanation": "Viterbi uses dynamic programming to find the highest-probability state sequence.",
+      "hint": "Look for maximum-probability path in an HMM."
+    },
+    {
+      "id": "NCV-P-051",
+      "subjectId": "nlp-computer-vision",
+      "topic": "Practical NLP: Statistical Models & Text Classification",
+      "difficulty": "Medium",
+      "type": "mcq",
+      "question": "A sentiment classifier is intended to catch almost all genuinely negative reviews, even at the cost of some false alarms. Which metric should be prioritized?",
+      "options": [
+        "Top-5 accuracy.",
+        "Recall for the negative class.",
+        "Specificity only.",
+        "Precision only."
+      ],
+      "correctAnswer": 1,
+      "explanation": "High recall reduces false negatives, which matches the stated objective.",
+      "hint": "The key phrase is “catch almost all.”"
+    },
+    {
+      "id": "NCV-P-052",
+      "subjectId": "nlp-computer-vision",
+      "topic": "Practical NLP: Statistical Models & Text Classification",
+      "difficulty": "Hard",
+      "type": "mcq",
+      "question": "A validation score peaks at epoch 7 and declines afterwards while training loss keeps falling. What is a reasonable response?",
+      "options": [
+        "Evaluate on the test set every epoch until it improves.",
+        "Use early stopping near the best validation epoch and investigate overfitting.",
+        "Delete the validation data.",
+        "Keep training indefinitely because training loss is lower."
+      ],
+      "correctAnswer": 1,
+      "explanation": "The divergence suggests overfitting; select the checkpoint with the best validation metric.",
+      "hint": "Monitor generalization rather than training loss alone."
+    },
+    {
+      "id": "NCV-P-053",
+      "subjectId": "nlp-computer-vision",
+      "topic": "Practical NLP: LSTM, GRU, LLM & Text Applications",
+      "difficulty": "Hard",
+      "type": "mcq",
+      "question": "A sentiment dataset contains sequences of unequal length. Which batching strategy is common for an RNN?",
+      "options": [
+        "Repeat every review until all texts have equal semantic meaning.",
+        "Append random words to every sequence.",
+        "Delete all short reviews.",
+        "Pad sequences within a batch and use lengths or masks to avoid treating padding as real tokens."
+      ],
+      "correctAnswer": 3,
+      "explanation": "Padding enables rectangular batches; masks or packed sequences prevent padding from influencing the model as data.",
+      "hint": "Think sequence lengths and padding masks."
+    },
+    {
+      "id": "NCV-P-054",
+      "subjectId": "nlp-computer-vision",
+      "topic": "Practical NLP: LSTM, GRU, LLM & Text Applications",
+      "difficulty": "Basic",
+      "type": "code",
+      "question": "What is printed by the following code?",
+      "options": [
+        "[3, 4, 5, 6, 7]",
+        "[7, 5, 3]",
+        "[3, 5, 7]",
+        "[2, 4, 6]"
+      ],
+      "correctAnswer": 2,
+      "explanation": "The list comprehension adds one to each item in the input list.",
+      "hint": "Apply the expression to each element.",
+      "code": "ids = [2, 4, 6]\nprint([x + 1 for x in ids])"
+    },
+    {
+      "id": "NCV-P-055",
+      "subjectId": "nlp-computer-vision",
+      "topic": "Practical NLP: LSTM, GRU, LLM & Text Applications",
+      "difficulty": "Medium",
+      "type": "mcq",
+      "question": "A GRU uses reset and update gates. In a sequence task, why is the update gate useful?",
+      "options": [
+        "It removes padding from every batch.",
+        "It controls how much previous hidden state is retained versus replaced by new candidate information.",
+        "It chooses the next vocabulary item directly.",
+        "It calculates the word’s dictionary definition."
+      ],
+      "correctAnswer": 1,
+      "explanation": "The update gate blends the previous state and candidate state, controlling memory updates.",
+      "hint": "Think interpolation between old state and candidate."
+    },
+    {
+      "id": "NCV-P-056",
+      "subjectId": "nlp-computer-vision",
+      "topic": "Practical NLP: LSTM, GRU, LLM & Text Applications",
+      "difficulty": "Hard",
+      "type": "mcq",
+      "question": "A sequence classifier must output one sentiment label per complete review. Which RNN representation is a common baseline?",
+      "options": [
+        "Use the final hidden state or a pooling over time steps as a review representation.",
+        "Use every time step as a separate review label without aggregation.",
+        "Use only the first character’s Unicode code point.",
+        "Use the number of punctuation marks as the only feature."
+      ],
+      "correctAnswer": 0,
+      "explanation": "A sequence-level task requires aggregating information across tokens into a fixed-size representation.",
+      "hint": "Think final state or temporal pooling."
+    },
+    {
+      "id": "NCV-P-057",
+      "subjectId": "nlp-computer-vision",
+      "topic": "Practical NLP: LSTM, GRU, LLM & Text Applications",
+      "difficulty": "Basic",
+      "type": "mcq",
+      "question": "A generation prompt must produce a 3-sentence summary in bullet-free prose. Which instruction is most precise?",
+      "options": [
+        "“Summarize freely and invent missing details when helpful.”",
+        "“Summarize only the supplied text in exactly three sentences; use prose paragraphs and add no unsupported facts.”",
+        "“Make it nice and short.”",
+        "“Write whatever seems important.”"
+      ],
+      "correctAnswer": 1,
+      "explanation": "The precise prompt specifies source grounding, length and output style.",
+      "hint": "State constraints and evidence boundaries explicitly."
+    },
+    {
+      "id": "NCV-P-058",
+      "subjectId": "nlp-computer-vision",
+      "topic": "Practical NLP: LSTM, GRU, LLM & Text Applications",
+      "difficulty": "Hard",
+      "type": "mcq",
+      "question": "A user asks an LLM a time-sensitive factual question without retrieval access. What should a reliable application do?",
+      "options": [
+        "Indicate uncertainty or obtain current evidence before presenting a factual answer.",
+        "Invent a citation to improve readability.",
+        "Return a random training example.",
+        "Present a confident answer because pretraining guarantees current facts."
+      ],
+      "correctAnswer": 0,
+      "explanation": "Parametric knowledge may be stale or incomplete; uncertainty and evidence retrieval are safer.",
+      "hint": "Distinguish model knowledge from current verified evidence."
+    },
+    {
+      "id": "NCV-P-059",
+      "subjectId": "nlp-computer-vision",
+      "topic": "Practical NLP: LSTM, GRU, LLM & Text Applications",
+      "difficulty": "Hard",
+      "type": "mcq",
+      "question": "What is the likely effect of setting a very low temperature during text generation?",
+      "options": [
+        "The model switches to image classification.",
+        "Every token becomes equally likely.",
+        "The output distribution becomes more concentrated on higher-probability tokens.",
+        "The context window becomes longer."
+      ],
+      "correctAnswer": 2,
+      "explanation": "Temperature rescales logits; lower values sharpen the distribution, often making outputs more deterministic.",
+      "hint": "Think softmax sharpness."
+    },
+    {
+      "id": "NCV-P-060",
+      "subjectId": "nlp-computer-vision",
+      "topic": "Practical NLP: LSTM, GRU, LLM & Text Applications",
+      "difficulty": "Hard",
+      "type": "mcq",
+      "question": "A tokenizer adds `[PAD]` tokens to make all sequences equal length. What should the attention mask do at padded positions?",
+      "options": [
+        "Convert padding to a named entity.",
+        "Mark padding as the most important token.",
+        "Mark them as positions the model should not attend to as real content.",
+        "Remove every non-padding token."
+      ],
+      "correctAnswer": 2,
+      "explanation": "An attention mask indicates valid sequence positions and prevents padding from contributing as content.",
+      "hint": "Mask the artificial positions."
+    },
+    {
+      "id": "NCV-P-061",
+      "subjectId": "nlp-computer-vision",
+      "topic": "Practical NLP: LSTM, GRU, LLM & Text Applications",
+      "difficulty": "Hard",
+      "type": "mcq",
+      "question": "You load a pretrained encoder for sentiment classification. What is the typical adaptation step?",
+      "options": [
+        "Attach a task-specific classification head and fine-tune or train it using labeled examples.",
+        "Replace its tokenizer with a random integer mapping.",
+        "Use the test labels as the head weights.",
+        "Remove the encoder and keep only the vocabulary."
+      ],
+      "correctAnswer": 0,
+      "explanation": "A pretrained encoder produces contextual representations; a classifier head maps them to sentiment classes.",
+      "hint": "Think encoder plus task head."
+    },
+    {
+      "id": "NCV-P-062",
+      "subjectId": "nlp-computer-vision",
+      "topic": "Practical NLP: LSTM, GRU, LLM & Text Applications",
+      "difficulty": "Medium",
+      "type": "mcq",
+      "question": "A summarization model is asked to summarize a document that contains no publication date. What should it do if the date is requested?",
+      "options": [
+        "State that the date is not provided rather than inventing one.",
+        "Use the current date as publication date.",
+        "Copy a date from an unrelated document.",
+        "Infer a likely date from the writing style and state it as fact."
+      ],
+      "correctAnswer": 0,
+      "explanation": "A grounded system should not fabricate absent metadata.",
+      "hint": "Use an explicit abstention when evidence is missing."
+    },
+    {
+      "id": "NCV-P-063",
+      "subjectId": "nlp-computer-vision",
+      "topic": "Practical NLP: LSTM, GRU, LLM & Text Applications",
+      "difficulty": "Medium",
+      "type": "code",
+      "question": "What does this code print?",
+      "options": [
+        "[\"not very good\"]",
+        "[\"not\", \"verygood\"]",
+        "[\"not\", \"very\", \"good\"]",
+        "[\"good\", \"very\", \"not\"]"
+      ],
+      "correctAnswer": 2,
+      "explanation": "Whitespace splitting returns the three whitespace-separated tokens in their original order.",
+      "hint": "Check the default `split()` behavior.",
+      "code": "review = \"not very good\"\nprint(review.split())"
+    },
+    {
+      "id": "NCV-P-064",
+      "subjectId": "nlp-computer-vision",
+      "topic": "Practical NLP: LSTM, GRU, LLM & Text Applications",
+      "difficulty": "Medium",
+      "type": "mcq",
+      "question": "A model receives a review “I do not recommend it.” Which preprocessing error could most directly reverse its sentiment evidence?",
+      "options": [
+        "Retaining the word “recommend.”",
+        "Removing the negation word “not.”",
+        "Keeping punctuation.",
+        "Preserving token order."
+      ],
+      "correctAnswer": 1,
+      "explanation": "Removing negation can make negative constructions look positive to a bag-of-words system.",
+      "hint": "Negation scope matters."
+    },
+    {
+      "id": "NCV-P-065",
+      "subjectId": "nlp-computer-vision",
+      "topic": "Practical NLP: LSTM, GRU, LLM & Text Applications",
+      "difficulty": "Hard",
+      "type": "mcq",
+      "question": "A Flask endpoint returns a model prediction. Which response is best structured for a client?",
+      "options": [
+        "A raw Python model object.",
+        "A Python traceback on every success.",
+        "The serialized full model weights.",
+        "A JSON object with prediction, confidence if calibrated, and an explicit request/status field."
+      ],
+      "correctAnswer": 3,
+      "explanation": "An API should return a stable serializable schema, with calibrated meaning for confidence values.",
+      "hint": "Think client-friendly JSON contract."
+    },
+    {
+      "id": "NCV-P-066",
+      "subjectId": "nlp-computer-vision",
+      "topic": "Practical NLP: LSTM, GRU, LLM & Text Applications",
+      "difficulty": "Expert",
+      "type": "mcq",
+      "question": "An online LLM service receives a prompt with 80,000 tokens but has a smaller context window. What should the serving layer do?",
+      "options": [
+        "Check tokenized length and truncate, summarize or reject according to an explicit policy.",
+        "Assume character count equals token count.",
+        "Silently drop the system instruction only.",
+        "Increase the model vocabulary at runtime."
+      ],
+      "correctAnswer": 0,
+      "explanation": "Context limits are token-based; controlled handling prevents accidental instruction or evidence loss.",
+      "hint": "Count tokens using the model tokenizer before inference."
+    },
+    {
+      "id": "NCV-P-067",
+      "subjectId": "nlp-computer-vision",
+      "topic": "Practical NLP: Word Embeddings & Sequence Models",
+      "difficulty": "Basic",
+      "type": "mcq",
+      "question": "A vocabulary has 5,000 tokens. What is the dimension of a one-hot vector for one token?",
+      "options": [
+        "1.",
+        "5,000.",
+        "25,000,000.",
+        "300."
+      ],
+      "correctAnswer": 1,
+      "explanation": "A one-hot vector has one coordinate per vocabulary item.",
+      "hint": "Vector length equals vocabulary size."
+    },
+    {
+      "id": "NCV-P-068",
+      "subjectId": "nlp-computer-vision",
+      "topic": "Practical NLP: Word Embeddings & Sequence Models",
+      "difficulty": "Medium",
+      "type": "mcq",
+      "question": "An embedding table has vocabulary size 5,000 and dimension 100. How many scalar parameters does it contain?",
+      "options": [
+        "50,000.",
+        "5,100.",
+        "500,000.",
+        "5,000,000."
+      ],
+      "correctAnswer": 2,
+      "explanation": "The table contains 5,000 rows and 100 columns, giving 500,000 parameters.",
+      "hint": "Multiply rows by columns."
+    },
+    {
+      "id": "NCV-P-069",
+      "subjectId": "nlp-computer-vision",
+      "topic": "Practical NLP: Word Embeddings & Sequence Models",
+      "difficulty": "Basic",
+      "type": "mcq",
+      "question": "A Word2Vec training example has target “coffee” and context “drink”. Which direction matches Skip-gram?",
+      "options": [
+        "Use “drink” to predict “coffee” under CBOW only.",
+        "Predict the sentence boundary after “drink”.",
+        "Use “coffee” to predict “drink”.",
+        "Predict the sentiment of “coffee”."
+      ],
+      "correctAnswer": 2,
+      "explanation": "Skip-gram maps a center word to surrounding context words.",
+      "hint": "Skip-gram is center-to-context."
+    },
+    {
+      "id": "NCV-P-070",
+      "subjectId": "nlp-computer-vision",
+      "topic": "Practical NLP: Word Embeddings & Sequence Models",
+      "difficulty": "Basic",
+      "type": "mcq",
+      "question": "A Word2Vec training example uses context words “I”, “like”, “NLP” and predicts the middle word “love”. Which model is it?",
+      "options": [
+        "Skip-gram.",
+        "CBOW.",
+        "A character-level CTC decoder.",
+        "GloVe."
+      ],
+      "correctAnswer": 1,
+      "explanation": "CBOW aggregates surrounding context to predict the center word.",
+      "hint": "Context-to-center is CBOW."
+    },
+    {
+      "id": "NCV-P-071",
+      "subjectId": "nlp-computer-vision",
+      "topic": "Practical NLP: Word Embeddings & Sequence Models",
+      "difficulty": "Hard",
+      "type": "mcq",
+      "question": "The context window size in Skip-gram is increased. What effect is generally expected?",
+      "options": [
+        "More distant surrounding words contribute training pairs, emphasizing broader context.",
+        "All embeddings become one-hot.",
+        "The vocabulary must become smaller.",
+        "The model stops predicting context."
+      ],
+      "correctAnswer": 0,
+      "explanation": "A wider window provides more context positions and can change the semantic/syntactic balance learned.",
+      "hint": "Think more neighbors per center word."
+    },
+    {
+      "id": "NCV-P-072",
+      "subjectId": "nlp-computer-vision",
+      "topic": "Practical NLP: Word Embeddings & Sequence Models",
+      "difficulty": "Medium",
+      "type": "mcq",
+      "question": "A GloVe implementation builds a co-occurrence matrix. What does entry X_ij commonly represent?",
+      "options": [
+        "The number of times word i is a POS tag.",
+        "The weighted count of how often word j appears in the context of word i.",
+        "The cosine similarity between two image crops.",
+        "The label of sentence i."
+      ],
+      "correctAnswer": 1,
+      "explanation": "GloVe uses global co-occurrence statistics to learn word vectors.",
+      "hint": "Read it as a word-context count."
+    },
+    {
+      "id": "NCV-P-073",
+      "subjectId": "nlp-computer-vision",
+      "topic": "Practical NLP: Word Embeddings & Sequence Models",
+      "difficulty": "Medium",
+      "type": "mcq",
+      "question": "Two word vectors are u=(1,0) and v=(0,1). What is their cosine similarity?",
+      "options": [
+        "2.",
+        "1.",
+        "−1.",
+        "0."
+      ],
+      "correctAnswer": 3,
+      "explanation": "The dot product is zero, so the vectors are orthogonal and cosine similarity is zero.",
+      "hint": "Compute dot product divided by norms."
+    },
+    {
+      "id": "NCV-P-074",
+      "subjectId": "nlp-computer-vision",
+      "topic": "Practical NLP: Word Embeddings & Sequence Models",
+      "difficulty": "Medium",
+      "type": "mcq",
+      "question": "Two vectors are u=(1,1) and v=(2,2). What is their cosine similarity?",
+      "options": [
+        "1.",
+        "−1.",
+        "0.",
+        "4."
+      ],
+      "correctAnswer": 0,
+      "explanation": "The vectors point in the same direction, so their normalized dot product is one.",
+      "hint": "They are positive scalar multiples."
+    },
+    {
+      "id": "NCV-P-075",
+      "subjectId": "nlp-computer-vision",
+      "topic": "Practical NLP: Word Embeddings & Sequence Models",
+      "difficulty": "Medium",
+      "type": "mcq",
+      "question": "A vocabulary includes the unseen test word “bioinformatics.” What is a possible advantage of subword tokenization?",
+      "options": [
+        "It can represent the word using known pieces even if the whole word was unseen.",
+        "It maps every unseen word to the same class label.",
+        "It requires a separate model for each word.",
+        "It must discard the word entirely."
+      ],
+      "correctAnswer": 0,
+      "explanation": "Subword tokenization decomposes rare forms into reusable units.",
+      "hint": "Think known prefix, root and suffix pieces."
+    },
+    {
+      "id": "NCV-P-076",
+      "subjectId": "nlp-computer-vision",
+      "topic": "Practical NLP: Word Embeddings & Sequence Models",
+      "difficulty": "Basic",
+      "type": "mcq",
+      "question": "A source sequence has 12 tokens and the target has 9 tokens. What property must a seq2seq model support?",
+      "options": [
+        "The source tokens must be sorted alphabetically.",
+        "The output must always have exactly 12 tokens.",
+        "Input and output sequence lengths can differ.",
+        "The model must classify 21 image patches."
+      ],
+      "correctAnswer": 2,
+      "explanation": "Encoder-decoder models support variable-length input and output sequences.",
+      "hint": "Translation is not necessarily length preserving."
+    },
+    {
+      "id": "NCV-P-077",
+      "subjectId": "nlp-computer-vision",
+      "topic": "Practical NLP: Word Embeddings & Sequence Models",
+      "difficulty": "Basic",
+      "type": "code",
+      "question": "A decoder generates EOS after token 7. What should the generation loop normally do?",
+      "options": [
+        "Stop generation for that sequence.",
+        "Restart the encoder.",
+        "Replace EOS with a random source token.",
+        "Append tokens indefinitely."
+      ],
+      "correctAnswer": 0,
+      "explanation": "EOS is a termination marker indicating the generated sequence is complete.",
+      "hint": "Check the stop condition in autoregressive decoding.",
+      "code": "if next_token_id == eos_token_id:\n    break"
+    },
+    {
+      "id": "NCV-P-078",
+      "subjectId": "nlp-computer-vision",
+      "topic": "Practical NLP: Word Embeddings & Sequence Models",
+      "difficulty": "Medium",
+      "type": "mcq",
+      "question": "An attention layer has 8 heads and hidden size 512. If heads divide the hidden size evenly, what is each head dimension?",
+      "options": [
+        "128.",
+        "8.",
+        "512.",
+        "64."
+      ],
+      "correctAnswer": 3,
+      "explanation": "512 divided by 8 heads gives 64 dimensions per head.",
+      "hint": "Divide hidden size by head count."
+    },
+    {
+      "id": "NCV-P-079",
+      "subjectId": "nlp-computer-vision",
+      "topic": "Practical NLP: Word Embeddings & Sequence Models",
+      "difficulty": "Expert",
+      "type": "mcq",
+      "question": "In an attention calculation, Q has shape (B, Lq, d) and K has shape (B, Lk, d). What is the score matrix shape?",
+      "options": [
+        "(B, Lq, d + Lk).",
+        "(Lq, Lk, d).",
+        "(B, Lq, Lk).",
+        "(B, d, d)."
+      ],
+      "correctAnswer": 2,
+      "explanation": "The matrix product QKᵀ pairs every query position with every key position for each batch item.",
+      "hint": "Transpose the final two key dimensions."
+    },
+    {
+      "id": "NCV-P-080",
+      "subjectId": "nlp-computer-vision",
+      "topic": "Practical NLP: Word Embeddings & Sequence Models",
+      "difficulty": "Hard",
+      "type": "mcq",
+      "question": "A causal mask is applied to a decoder attention matrix. Which positions are typically masked?",
+      "options": [
+        "Only the first token.",
+        "Only padding positions, regardless of sequence.",
+        "Future key positions to the right of each query position.",
+        "All positions at or before the query."
+      ],
+      "correctAnswer": 2,
+      "explanation": "A causal mask prevents the decoder from attending to tokens that occur later in the target sequence.",
+      "hint": "Visualize a lower-triangular allowed region."
+    },
+    {
+      "id": "NCV-P-081",
+      "subjectId": "nlp-computer-vision",
+      "topic": "Practical NLP: Word Embeddings & Sequence Models",
+      "difficulty": "Expert",
+      "type": "mcq",
+      "question": "A Transformer-XL language model is processing segment 2. Which information can its memory mechanism provide?",
+      "options": [
+        "Future target tokens from segment 3.",
+        "Cached representations from earlier segments.",
+        "Gold labels for all remaining documents.",
+        "Image patches from a separate vision model."
+      ],
+      "correctAnswer": 1,
+      "explanation": "Segment recurrence reuses previous-segment hidden states as extended context.",
+      "hint": "Look backward across a segment boundary."
+    },
+    {
+      "id": "NCV-P-082",
+      "subjectId": "nlp-computer-vision",
+      "topic": "Practical NLP: BERT, ASR, TTS & Applications",
+      "difficulty": "Medium",
+      "type": "mcq",
+      "question": "A BERT tokenizer returns input IDs and an attention mask. What does a mask value of 0 commonly indicate for padded input?",
+      "options": [
+        "That the position is padding and should not be treated as valid content.",
+        "That the token is always a named entity.",
+        "That the word has zero semantic meaning.",
+        "That the token must be generated next."
+      ],
+      "correctAnswer": 0,
+      "explanation": "Attention masks commonly distinguish real token positions from padding positions.",
+      "hint": "Check the model’s input convention."
+    },
+    {
+      "id": "NCV-P-083",
+      "subjectId": "nlp-computer-vision",
+      "topic": "Practical NLP: BERT, ASR, TTS & Applications",
+      "difficulty": "Medium",
+      "type": "mcq",
+      "question": "A masked-language-model example hides “Paris” in “The capital of France is [MASK].” What is the training target?",
+      "options": [
+        "The previous token “is”.",
+        "The entire document’s sentiment.",
+        "The token “Paris” at the masked position.",
+        "The sentence’s POS sequence only."
+      ],
+      "correctAnswer": 2,
+      "explanation": "MLM trains prediction of masked input tokens from their surrounding context.",
+      "hint": "The target is the original hidden token."
+    },
+    {
+      "id": "NCV-P-084",
+      "subjectId": "nlp-computer-vision",
+      "topic": "Practical NLP: BERT, ASR, TTS & Applications",
+      "difficulty": "Basic",
+      "type": "mcq",
+      "question": "You fine-tune BERT for 4-class intent classification. What should the final classification layer output?",
+      "options": [
+        "One pixel value per token.",
+        "Four class scores or logits per example.",
+        "A 768-token vocabulary regardless of task.",
+        "Two scores only in every case."
+      ],
+      "correctAnswer": 1,
+      "explanation": "The output dimension should match the number of target classes.",
+      "hint": "Set the output units equal to class count."
+    },
+    {
+      "id": "NCV-P-085",
+      "subjectId": "nlp-computer-vision",
+      "topic": "Practical NLP: BERT, ASR, TTS & Applications",
+      "difficulty": "Medium",
+      "type": "mcq",
+      "question": "A Flask app loads a tokenizer and model when the module starts. Why is this usually preferable to loading them inside each POST route call?",
+      "options": [
+        "It avoids repeated model initialization and reduces request latency.",
+        "It removes the need for input validation.",
+        "It guarantees correct predictions without testing.",
+        "It lets the model update its weights on every request."
+      ],
+      "correctAnswer": 0,
+      "explanation": "A process-level instance avoids repeated deserialization and warm-up overhead.",
+      "hint": "Separate process startup from request handling."
+    },
+    {
+      "id": "NCV-P-086",
+      "subjectId": "nlp-computer-vision",
+      "topic": "Practical NLP: BERT, ASR, TTS & Applications",
+      "difficulty": "Medium",
+      "type": "mcq",
+      "question": "A 16 kHz mono audio signal is divided into 25 ms frames. How many samples are in each frame?",
+      "options": [
+        "1,600.",
+        "25.",
+        "160.",
+        "400."
+      ],
+      "correctAnswer": 3,
+      "explanation": "16,000 samples/s × 0.025 s = 400 samples per frame.",
+      "hint": "Convert milliseconds to seconds before multiplying."
+    },
+    {
+      "id": "NCV-P-087",
+      "subjectId": "nlp-computer-vision",
+      "topic": "Practical NLP: BERT, ASR, TTS & Applications",
+      "difficulty": "Medium",
+      "type": "mcq",
+      "question": "An audio signal is sampled at 16 kHz. What does that mean?",
+      "options": [
+        "It contains 16,000 samples per second.",
+        "Its highest frequency is exactly 16 kHz.",
+        "It contains 16,000 seconds of audio.",
+        "It uses 16,000 bits per sample."
+      ],
+      "correctAnswer": 0,
+      "explanation": "Sampling rate is samples per second; the Nyquist frequency is half the sample rate.",
+      "hint": "Distinguish samples per second from bit depth."
+    },
+    {
+      "id": "NCV-P-088",
+      "subjectId": "nlp-computer-vision",
+      "topic": "Practical NLP: BERT, ASR, TTS & Applications",
+      "difficulty": "Medium",
+      "type": "mcq",
+      "question": "A reference transcript has 100 words, with S=3, D=2 and I=5. What is WER?",
+      "options": [
+        "5%.",
+        "3%.",
+        "10%.",
+        "15%."
+      ],
+      "correctAnswer": 2,
+      "explanation": "WER=(3+2+5)/100=0.10, or 10%.",
+      "hint": "Add all three edit errors and divide by reference length."
+    },
+    {
+      "id": "NCV-P-089",
+      "subjectId": "nlp-computer-vision",
+      "topic": "Practical NLP: BERT, ASR, TTS & Applications",
+      "difficulty": "Medium",
+      "type": "mcq",
+      "question": "A TTS system produces a mel-spectrogram but no waveform. Which component may be missing?",
+      "options": [
+        "An NER model.",
+        "A POS tagger.",
+        "A vocoder.",
+        "A stemming algorithm."
+      ],
+      "correctAnswer": 2,
+      "explanation": "A vocoder maps acoustic features such as a mel-spectrogram to an audio waveform.",
+      "hint": "Think final acoustic-to-audio stage."
+    },
+    {
+      "id": "NCV-P-090",
+      "subjectId": "nlp-computer-vision",
+      "topic": "Practical NLP: BERT, ASR, TTS & Applications",
+      "difficulty": "Medium",
+      "type": "mcq",
+      "question": "A speech recognition system performs poorly on speakers with regional accents. Which evaluation step is most informative?",
+      "options": [
+        "Report model size only.",
+        "Remove accented speakers from the test set.",
+        "Report only the number of audio files.",
+        "Report WER broken down by accent or speaker group, as well as overall WER."
+      ],
+      "correctAnswer": 3,
+      "explanation": "Group-wise evaluation reveals whether aggregate performance hides subgroup errors.",
+      "hint": "Compare performance across relevant speaker groups."
+    },
+    {
+      "id": "NCV-P-091",
+      "subjectId": "nlp-computer-vision",
+      "topic": "Practical NLP: BERT, ASR, TTS & Applications",
+      "difficulty": "Medium",
+      "type": "mcq",
+      "question": "You need transliteration from Devanagari to Latin script while preserving pronunciation. Which task should you implement?",
+      "options": [
+        "Discourse summarization.",
+        "Script transliteration.",
+        "Sentiment classification.",
+        "Semantic translation."
+      ],
+      "correctAnswer": 1,
+      "explanation": "Transliteration maps written forms between scripts while aiming to preserve pronunciation.",
+      "hint": "Focus on script, not meaning translation."
+    },
+    {
+      "id": "NCV-P-092",
+      "subjectId": "nlp-computer-vision",
+      "topic": "Practical NLP: BERT, ASR, TTS & Applications",
+      "difficulty": "Hard",
+      "type": "mcq",
+      "question": "A spell checker flags “teh” and proposes “the.” Which distance measure can rank simple typographical candidates?",
+      "options": [
+        "Levenshtein edit distance.",
+        "Intersection over union.",
+        "Mel-frequency distance.",
+        "Cosine distance between image pixels."
+      ],
+      "correctAnswer": 0,
+      "explanation": "Edit distance counts character insertions, deletions and substitutions needed to transform strings.",
+      "hint": "Think minimum edits between character sequences."
+    },
+    {
+      "id": "NCV-P-093",
+      "subjectId": "nlp-computer-vision",
+      "topic": "Practical NLP: BERT, ASR, TTS & Applications",
+      "difficulty": "Expert",
+      "type": "mcq",
+      "question": "A dialogue system must answer “What about tomorrow?” after a user asks about train tickets from Delhi to Agra today. What must it preserve?",
+      "options": [
+        "A new unrelated destination chosen at random.",
+        "Only the word “tomorrow.”",
+        "The prior route and task, while updating the date to tomorrow.",
+        "The UI theme and bookmark list."
+      ],
+      "correctAnswer": 2,
+      "explanation": "Dialogue state carries unresolved constraints across turns and updates only the changed slot.",
+      "hint": "Track context plus changed parameter."
+    },
+    {
+      "id": "NCV-P-094",
+      "subjectId": "nlp-computer-vision",
+      "topic": "Practical NLP: BERT, ASR, TTS & Applications",
+      "difficulty": "Hard",
+      "type": "mcq",
+      "question": "OCR reads a printed page with poor illumination. Which preprocessing step is a plausible first experiment?",
+      "options": [
+        "Contrast adjustment or adaptive thresholding, followed by visual inspection.",
+        "Replace all dark pixels with white.",
+        "Apply stemming to pixel values.",
+        "Randomly rotate every word independently."
+      ],
+      "correctAnswer": 0,
+      "explanation": "Contrast enhancement and thresholding can improve character-background separation; results should be checked on the target document.",
+      "hint": "Inspect whether text and background intensities separate locally."
+    },
+    {
+      "id": "NCV-P-095",
+      "subjectId": "nlp-computer-vision",
+      "topic": "Practical Computer Vision: OpenCV Image Processing",
+      "difficulty": "Basic",
+      "type": "code",
+      "question": "An OpenCV image loaded by `cv2.imread()` returns shape (480, 640, 3). What do these dimensions mean?",
+      "options": [
+        "640 rows, 480 columns and 3 labels.",
+        "480 channels, 640 rows and 3 columns.",
+        "480 rows, 640 columns and 3 color channels.",
+        "480 pixels total and 640 classes."
+      ],
+      "correctAnswer": 2,
+      "explanation": "NumPy image arrays conventionally use height, width and channels.",
+      "hint": "Read the array shape as H×W×C.",
+      "code": "img = cv2.imread(\"photo.jpg\")\nprint(img.shape)"
+    },
+    {
+      "id": "NCV-P-096",
+      "subjectId": "nlp-computer-vision",
+      "topic": "Practical Computer Vision: OpenCV Image Processing",
+      "difficulty": "Medium",
+      "type": "code",
+      "question": "Which OpenCV conversion is appropriate before applying a grayscale edge detector?",
+      "options": [
+        "cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)",
+        "cv2.imwrite(img, \"gray.jpg\")",
+        "cv2.putText(img, \"GRAY\", (0, 0))",
+        "cv2.resize(img, (3, 3))"
+      ],
+      "correctAnswer": 0,
+      "explanation": "Canny and gradient operators are commonly applied to a single-channel intensity image.",
+      "hint": "Convert color to grayscale before edge detection.",
+      "code": "gray = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)"
+    },
+    {
+      "id": "NCV-P-097",
+      "subjectId": "nlp-computer-vision",
+      "topic": "Practical Computer Vision: OpenCV Image Processing",
+      "difficulty": "Basic",
+      "type": "code",
+      "question": "What is printed by this code if `img` is a 200×300 grayscale array?",
+      "options": [
+        "(200, 300, 1)",
+        "(60000,)",
+        "(300, 200, 3)",
+        "(200, 300)"
+      ],
+      "correctAnswer": 3,
+      "explanation": "A grayscale image is a two-dimensional array with height and width.",
+      "hint": "The channel axis is absent for a single-channel array.",
+      "code": "gray = np.zeros((200, 300), dtype=np.uint8)\nprint(gray.shape)"
+    },
+    {
+      "id": "NCV-P-098",
+      "subjectId": "nlp-computer-vision",
+      "topic": "Practical Computer Vision: OpenCV Image Processing",
+      "difficulty": "Hard",
+      "type": "code",
+      "question": "You need to preserve an image while writing a resized copy. Which approach is safest?",
+      "options": [
+        "Delete the source after loading.",
+        "Overwrite the source before checking the resized result.",
+        "Resize into a new array and write that array to a different output path.",
+        "Change only the filename extension."
+      ],
+      "correctAnswer": 2,
+      "explanation": "Using a separate output array and path preserves the original asset for comparison or reuse.",
+      "hint": "Keep input and output paths distinct.",
+      "code": "small = cv2.resize(img, (320, 240))\ncv2.imwrite(\"resized.jpg\", small)"
+    },
+    {
+      "id": "NCV-P-099",
+      "subjectId": "nlp-computer-vision",
+      "topic": "Practical Computer Vision: OpenCV Image Processing",
+      "difficulty": "Hard",
+      "type": "mcq",
+      "question": "Which OpenCV interpolation is a common default for shrinking an image?",
+      "options": [
+        "INTER_AREA.",
+        "INTER_CUBIC always.",
+        "INTER_NEAREST only in all cases.",
+        "INTER_LANCZOS4 exclusively."
+      ],
+      "correctAnswer": 0,
+      "explanation": "Area-based resampling often works well for downsampling because it accounts for source pixel areas.",
+      "hint": "Different interpolation methods suit enlargement and reduction differently."
+    },
+    {
+      "id": "NCV-P-100",
+      "subjectId": "nlp-computer-vision",
+      "topic": "Practical Computer Vision: OpenCV Image Processing",
+      "difficulty": "Medium",
+      "type": "mcq",
+      "question": "A color image appears blue after being passed to an RGB-trained model. What is the first likely issue to inspect?",
+      "options": [
+        "The JPEG filename.",
+        "The number of classes in the model.",
+        "The image height.",
+        "BGR-to-RGB channel conversion."
+      ],
+      "correctAnswer": 3,
+      "explanation": "OpenCV commonly loads BGR; a model trained on RGB expects a channel-order conversion.",
+      "hint": "Inspect channel order before changing weights."
+    },
+    {
+      "id": "NCV-P-101",
+      "subjectId": "nlp-computer-vision",
+      "topic": "Practical Computer Vision: OpenCV Image Processing",
+      "difficulty": "Medium",
+      "type": "mcq",
+      "question": "Why should an image be converted to the expected numeric range before model inference?",
+      "options": [
+        "The model’s learned parameters expect a particular input scale and normalization.",
+        "A numeric range is used only for display.",
+        "The image must be converted to a string.",
+        "The input range changes the target labels automatically."
+      ],
+      "correctAnswer": 0,
+      "explanation": "Input scaling is part of the model’s preprocessing contract; mismatches shift activations.",
+      "hint": "Match the pretrained model’s documented preprocessing."
+    },
+    {
+      "id": "NCV-P-102",
+      "subjectId": "nlp-computer-vision",
+      "topic": "Practical Computer Vision: OpenCV Image Processing",
+      "difficulty": "Medium",
+      "type": "code",
+      "question": "An image has salt-and-pepper noise. Which filter is a sensible first choice?",
+      "options": [
+        "A pure translation.",
+        "A color-space name change.",
+        "Median blur.",
+        "Unsharp mask."
+      ],
+      "correctAnswer": 2,
+      "explanation": "Median filtering rejects isolated intensity outliers while often preserving edges better than a simple mean filter.",
+      "hint": "Think isolated black and white dots.",
+      "code": "filtered = cv2.medianBlur(noisy, 3)"
+    },
+    {
+      "id": "NCV-P-103",
+      "subjectId": "nlp-computer-vision",
+      "topic": "Practical Computer Vision: OpenCV Image Processing",
+      "difficulty": "Hard",
+      "type": "code",
+      "question": "Which operation is most suitable for reducing smooth Gaussian noise before computing gradients?",
+      "options": [
+        "Nearest-neighbor enlargement.",
+        "Binary dilation only.",
+        "JPEG metadata parsing.",
+        "Gaussian blur."
+      ],
+      "correctAnswer": 3,
+      "explanation": "Gaussian smoothing suppresses high-frequency noise that would otherwise create noisy gradient responses.",
+      "hint": "Smooth before differentiating.",
+      "code": "blurred = cv2.GaussianBlur(gray, (5, 5), 0)"
+    },
+    {
+      "id": "NCV-P-104",
+      "subjectId": "nlp-computer-vision",
+      "topic": "Practical Computer Vision: OpenCV Image Processing",
+      "difficulty": "Hard",
+      "type": "mcq",
+      "question": "A dark object is photographed on a bright uniform background. Which simple segmentation method is a reasonable baseline?",
+      "options": [
+        "Threshold the grayscale or suitable color channel.",
+        "Use speaker diarization.",
+        "Apply a tokenizer.",
+        "Compute POS tags."
+      ],
+      "correctAnswer": 0,
+      "explanation": "Thresholding separates pixels based on intensity or channel values when foreground and background are sufficiently separable.",
+      "hint": "Look for a clear intensity gap."
+    },
+    {
+      "id": "NCV-P-105",
+      "subjectId": "nlp-computer-vision",
+      "topic": "Practical Computer Vision: OpenCV Image Processing",
+      "difficulty": "Medium",
+      "type": "code",
+      "question": "What is the output range of a binary threshold image using `THRESH_BINARY` with maximum value 255?",
+      "options": [
+        "Pixels are set to either 0 or 255.",
+        "Pixels are always between 100 and 200.",
+        "All pixels are set to their original values.",
+        "The image becomes an RGB array with 3 channels."
+      ],
+      "correctAnswer": 0,
+      "explanation": "Binary thresholding maps pixels below or above the threshold to two selected output values.",
+      "hint": "Think two-valued mask.",
+      "code": "_, mask = cv2.threshold(gray, 127, 255, cv2.THRESH_BINARY)"
+    },
+    {
+      "id": "NCV-P-106",
+      "subjectId": "nlp-computer-vision",
+      "topic": "Practical Computer Vision: OpenCV Image Processing",
+      "difficulty": "Hard",
+      "type": "mcq",
+      "question": "A binary mask has small isolated white specks. Which morphological operation is a sensible first test?",
+      "options": [
+        "Image rotation.",
+        "Closing.",
+        "Bilinear interpolation.",
+        "Opening."
+      ],
+      "correctAnswer": 3,
+      "explanation": "Opening (erosion then dilation) can remove small foreground noise while restoring larger regions.",
+      "hint": "Remember opening starts with erosion."
+    },
+    {
+      "id": "NCV-P-107",
+      "subjectId": "nlp-computer-vision",
+      "topic": "Practical Computer Vision: OpenCV Image Processing",
+      "difficulty": "Medium",
+      "type": "mcq",
+      "question": "A binary mask contains tiny holes inside otherwise solid foreground objects. Which operation can help fill them?",
+      "options": [
+        "Grayscale conversion.",
+        "Opening.",
+        "Closing.",
+        "Sobel."
+      ],
+      "correctAnswer": 2,
+      "explanation": "Closing (dilation then erosion) can fill small holes and connect narrow gaps.",
+      "hint": "Remember closing starts with dilation."
+    },
+    {
+      "id": "NCV-P-108",
+      "subjectId": "nlp-computer-vision",
+      "topic": "Practical Computer Vision: OpenCV Image Processing",
+      "difficulty": "Hard",
+      "type": "mcq",
+      "question": "An image is 1920×1080. What is the shape in height-width order?",
+      "options": [
+        "(1920, 1080).",
+        "(1080, 1920).",
+        "(1080, 1920, 1) only.",
+        "(1920, 1080, 3) for every stored image."
+      ],
+      "correctAnswer": 1,
+      "explanation": "Image dimensions are commonly expressed as width×height in display properties but arrays are height×width.",
+      "hint": "Distinguish array order from human width-by-height notation."
+    },
+    {
+      "id": "NCV-P-109",
+      "subjectId": "nlp-computer-vision",
+      "topic": "Practical Computer Vision: Edge Detection & Local Features",
+      "difficulty": "Hard",
+      "type": "mcq",
+      "question": "You run Canny on a noisy image and obtain many false edges. Which adjustment is a sensible first step?",
+      "options": [
+        "Apply light Gaussian smoothing before Canny and retune thresholds.",
+        "Set both thresholds to zero.",
+        "Increase image noise before edge detection.",
+        "Convert the image to a text string."
+      ],
+      "correctAnswer": 0,
+      "explanation": "Noise can create large local gradients; smoothing and threshold selection reduce spurious responses.",
+      "hint": "Consider the Canny pipeline’s smoothing stage."
+    },
+    {
+      "id": "NCV-P-110",
+      "subjectId": "nlp-computer-vision",
+      "topic": "Practical Computer Vision: Edge Detection & Local Features",
+      "difficulty": "Hard",
+      "type": "mcq",
+      "question": "Canny receives low threshold 50 and high threshold 150. A pixel has gradient magnitude 90. How is it initially classified?",
+      "options": [
+        "Definitely non-edge.",
+        "Strong edge.",
+        "Weak edge candidate.",
+        "A corner by definition."
+      ],
+      "correctAnswer": 2,
+      "explanation": "90 lies between the low and high thresholds, so it is a weak candidate retained only if connected appropriately.",
+      "hint": "Compare 90 with both thresholds."
+    },
+    {
+      "id": "NCV-P-111",
+      "subjectId": "nlp-computer-vision",
+      "topic": "Practical Computer Vision: Edge Detection & Local Features",
+      "difficulty": "Hard",
+      "type": "mcq",
+      "question": "Why may a weak Canny edge pixel remain in the final result?",
+      "options": [
+        "It is an image corner.",
+        "It has a higher intensity than every image pixel.",
+        "It is connected to a strong edge through the hysteresis procedure.",
+        "It belongs to the largest color channel."
+      ],
+      "correctAnswer": 2,
+      "explanation": "Hysteresis retains weak responses connected to strong edges and rejects isolated weak ones.",
+      "hint": "Trace connectivity, not only magnitude."
+    },
+    {
+      "id": "NCV-P-112",
+      "subjectId": "nlp-computer-vision",
+      "topic": "Practical Computer Vision: Edge Detection & Local Features",
+      "difficulty": "Expert",
+      "type": "mcq",
+      "question": "A Sobel x-gradient is strong while the y-gradient is small. What does this indicate?",
+      "options": [
+        "Intensity changes mainly in the vertical direction.",
+        "The region is perfectly uniform.",
+        "Intensity changes mainly in the horizontal direction.",
+        "The pixel is necessarily a semantic object center."
+      ],
+      "correctAnswer": 2,
+      "explanation": "The x derivative measures change across image columns; a strong x response indicates horizontal-direction variation.",
+      "hint": "Interpret the derivative axis carefully."
+    },
+    {
+      "id": "NCV-P-113",
+      "subjectId": "nlp-computer-vision",
+      "topic": "Practical Computer Vision: Edge Detection & Local Features",
+      "difficulty": "Medium",
+      "type": "mcq",
+      "question": "Which output of a corner detector is most useful for image matching?",
+      "options": [
+        "A sentence sentiment label.",
+        "A single global mean RGB value.",
+        "A set of repeatable keypoint coordinates with descriptors.",
+        "Only the image filename."
+      ],
+      "correctAnswer": 2,
+      "explanation": "Matching requires locations and local representations that can be compared across views.",
+      "hint": "Think keypoint plus descriptor."
+    },
+    {
+      "id": "NCV-P-114",
+      "subjectId": "nlp-computer-vision",
+      "topic": "Practical Computer Vision: Edge Detection & Local Features",
+      "difficulty": "Hard",
+      "type": "mcq",
+      "question": "Two images contain the same building at different scales. Which feature property helps detect corresponding points?",
+      "options": [
+        "Sentence segmentation.",
+        "Scale invariance.",
+        "Token stemming.",
+        "Speech pitch normalization."
+      ],
+      "correctAnswer": 1,
+      "explanation": "Scale-invariant detectors/descriptors seek stable structures across changes in image size.",
+      "hint": "Compare nearby and distant camera views."
+    },
+    {
+      "id": "NCV-P-115",
+      "subjectId": "nlp-computer-vision",
+      "topic": "Practical Computer Vision: Edge Detection & Local Features",
+      "difficulty": "Expert",
+      "type": "mcq",
+      "question": "A feature matcher returns many incorrect matches on a repetitive brick wall. What is a sensible next step?",
+      "options": [
+        "Apply geometric consistency filtering such as a RANSAC-estimated transformation.",
+        "Keep every match because all descriptors are similar.",
+        "Discard all keypoints and use file names.",
+        "Convert keypoints into POS tags."
+      ],
+      "correctAnswer": 0,
+      "explanation": "RANSAC can reject matches inconsistent with a common geometric model.",
+      "hint": "Look for matches supporting one coherent transformation."
+    },
+    {
+      "id": "NCV-P-116",
+      "subjectId": "nlp-computer-vision",
+      "topic": "Practical Computer Vision: Edge Detection & Local Features",
+      "difficulty": "Medium",
+      "type": "mcq",
+      "question": "A Harris response is high at a location. What does this most likely indicate?",
+      "options": [
+        "The region is a perfectly flat surface.",
+        "The local window has strong intensity variation in multiple directions.",
+        "The pixel is an object class label.",
+        "The location has no measurable gradient."
+      ],
+      "correctAnswer": 1,
+      "explanation": "Harris response is high for corner-like structures with change in two directions.",
+      "hint": "Think two-directional local variation."
+    },
+    {
+      "id": "NCV-P-117",
+      "subjectId": "nlp-computer-vision",
+      "topic": "Practical Computer Vision: Edge Detection & Local Features",
+      "difficulty": "Medium",
+      "type": "mcq",
+      "question": "Why are edges useful before object recognition?",
+      "options": [
+        "They directly reveal the object’s exact semantic class.",
+        "They replace the need for training data.",
+        "They contain only color metadata.",
+        "They provide structural cues about boundaries and shape."
+      ],
+      "correctAnswer": 3,
+      "explanation": "Edges can support contour grouping and shape features that aid later recognition.",
+      "hint": "Edges are cues, not complete object labels."
+    },
+    {
+      "id": "NCV-P-118",
+      "subjectId": "nlp-computer-vision",
+      "topic": "Practical Computer Vision: Edge Detection & Local Features",
+      "difficulty": "Medium",
+      "type": "mcq",
+      "question": "A local descriptor is computed around a keypoint. What is the next common step in a matching pipeline?",
+      "options": [
+        "Sort keypoint coordinates by filename.",
+        "Compare descriptors between images and filter likely correspondences.",
+        "Run a spell checker.",
+        "Convert descriptors into an audio sample rate."
+      ],
+      "correctAnswer": 1,
+      "explanation": "Descriptor matching proposes correspondences that can be geometrically verified.",
+      "hint": "Think nearest descriptor neighbors."
+    },
+    {
+      "id": "NCV-P-119",
+      "subjectId": "nlp-computer-vision",
+      "topic": "Practical Computer Vision: Classification, Transfer Learning & Features",
+      "difficulty": "Basic",
+      "type": "mcq",
+      "question": "A classification dataset has 12 classes. How many outputs should a standard single-label classifier head have?",
+      "options": [
+        "3.",
+        "2.",
+        "12.",
+        "24."
+      ],
+      "correctAnswer": 2,
+      "explanation": "The final layer has one score per target class.",
+      "hint": "Match output dimension to class count."
+    },
+    {
+      "id": "NCV-P-120",
+      "subjectId": "nlp-computer-vision",
+      "topic": "Practical Computer Vision: Classification, Transfer Learning & Features",
+      "difficulty": "Hard",
+      "type": "mcq",
+      "question": "A model predicts 12 logits for one image. Should softmax be applied before cross-entropy in every common framework API?",
+      "options": [
+        "No loss can accept logits.",
+        "Not necessarily; many cross-entropy APIs expect raw logits and apply the stable log-softmax internally.",
+        "Yes, applying softmax twice is always required.",
+        "Logits are image pixels."
+      ],
+      "correctAnswer": 1,
+      "explanation": "Framework loss APIs such as cross-entropy commonly accept logits directly for numerical stability.",
+      "hint": "Check the exact API contract."
+    },
+    {
+      "id": "NCV-P-121",
+      "subjectId": "nlp-computer-vision",
+      "topic": "Practical Computer Vision: Classification, Transfer Learning & Features",
+      "difficulty": "Expert",
+      "type": "mcq",
+      "question": "A coursework system predicts gender labels from face images. Which evaluation safeguard is essential before interpreting its output?",
+      "options": [
+        "Report only the overall accuracy and assume it applies equally to every group.",
+        "Use the model output as a definitive personal attribute without consent.",
+        "Use consented, appropriately labeled data, inspect subgroup performance and document limitations; do not treat appearance-based predictions as definitive identity.",
+        "Remove demographic subgroup analysis because it may change the score."
+      ],
+      "correctAnswer": 2,
+      "explanation": "A face-based gender-label prediction is a sensitive and error-prone inference. Evaluation should examine label validity, consent, subgroup error rates and intended-use limits; a single aggregate score can conceal systematic disparities.",
+      "hint": "Consider dataset consent, representativeness, error differences and limits on downstream use."
+    },
+    {
+      "id": "NCV-P-122",
+      "subjectId": "nlp-computer-vision",
+      "topic": "Practical Computer Vision: Classification, Transfer Learning & Features",
+      "difficulty": "Medium",
+      "type": "mcq",
+      "question": "A pretrained ImageNet model expects 224×224 RGB input. Your images are 640×480 BGR. Which preprocessing sequence is sensible?",
+      "options": [
+        "Threshold all channels to binary before inference.",
+        "Reverse height and width and leave BGR unchanged.",
+        "Convert BGR to RGB, resize/crop to the expected spatial size, then apply the model’s normalization.",
+        "Convert to speech, resize token IDs and apply stemming."
+      ],
+      "correctAnswer": 2,
+      "explanation": "Pretrained models depend on expected channel order, geometry and normalization.",
+      "hint": "Follow the model’s preprocessing specification."
+    },
+    {
+      "id": "NCV-P-123",
+      "subjectId": "nlp-computer-vision",
+      "topic": "Practical Computer Vision: Classification, Transfer Learning & Features",
+      "difficulty": "Hard",
+      "type": "mcq",
+      "question": "You have only 250 labeled images for a 5-class task. What is a sensible first modeling strategy?",
+      "options": [
+        "Use the test set as training data.",
+        "Use a pretrained backbone, replace the classifier head and fine-tune cautiously.",
+        "Remove class labels.",
+        "Train a huge CNN from scratch without augmentation."
+      ],
+      "correctAnswer": 1,
+      "explanation": "Transfer learning reuses visual features and reduces the amount of data needed to learn low-level representations.",
+      "hint": "Start with a pretrained feature extractor."
+    },
+    {
+      "id": "NCV-P-124",
+      "subjectId": "nlp-computer-vision",
+      "topic": "Practical Computer Vision: Classification, Transfer Learning & Features",
+      "difficulty": "Expert",
+      "type": "mcq",
+      "question": "Why should augmented versions of the same source image remain in the same dataset split?",
+      "options": [
+        "To force identical augmentation in every split.",
+        "To make class counts unequal.",
+        "To prevent near-duplicate leakage between training and validation/test sets.",
+        "Because image arrays cannot be copied."
+      ],
+      "correctAnswer": 2,
+      "explanation": "If derivatives of one original appear in multiple splits, evaluation can be unrealistically optimistic.",
+      "hint": "Split by original image or subject before augmentation."
+    },
+    {
+      "id": "NCV-P-125",
+      "subjectId": "nlp-computer-vision",
+      "topic": "Practical Computer Vision: Classification, Transfer Learning & Features",
+      "difficulty": "Medium",
+      "type": "mcq",
+      "question": "A transfer-learning model has a frozen backbone. Which parameters update during training?",
+      "options": [
+        "No parameters in any layer.",
+        "The image filenames.",
+        "Only trainable layers such as the newly initialized classifier head.",
+        "Every backbone parameter regardless of `requires_grad`."
+      ],
+      "correctAnswer": 2,
+      "explanation": "Frozen parameters do not receive gradient updates; trainable head parameters still learn.",
+      "hint": "Inspect the trainable parameter flags."
+    },
+    {
+      "id": "NCV-P-126",
+      "subjectId": "nlp-computer-vision",
+      "topic": "Practical Computer Vision: Classification, Transfer Learning & Features",
+      "difficulty": "Medium",
+      "type": "mcq",
+      "question": "A ResNet block adds `x` to `F(x)`. What must be true for direct elementwise addition?",
+      "options": [
+        "The tensors must have compatible shapes.",
+        "One tensor must have twice as many channels.",
+        "Both tensors must be strings.",
+        "The tensors must contain identical values."
+      ],
+      "correctAnswer": 0,
+      "explanation": "Elementwise addition requires matching dimensions; projection shortcuts can align them.",
+      "hint": "Check batch, channel, height and width."
+    },
+    {
+      "id": "NCV-P-127",
+      "subjectId": "nlp-computer-vision",
+      "topic": "Practical Computer Vision: Classification, Transfer Learning & Features",
+      "difficulty": "Basic",
+      "type": "mcq",
+      "question": "The target dataset has 8 classes, while the pretrained ImageNet head has 1,000 outputs. What should be done?",
+      "options": [
+        "Replace the final head with a layer producing 8 outputs.",
+        "Add 992 output classes to the target labels.",
+        "Remove the backbone.",
+        "Keep 1,000 outputs and relabel the test data."
+      ],
+      "correctAnswer": 0,
+      "explanation": "A task-specific classifier must match the target label space.",
+      "hint": "Output dimension equals the target class count."
+    },
+    {
+      "id": "NCV-P-128",
+      "subjectId": "nlp-computer-vision",
+      "topic": "Practical Computer Vision: Classification, Transfer Learning & Features",
+      "difficulty": "Medium",
+      "type": "mcq",
+      "question": "An AlexNet input is resized to the expected dimensions but its colors are wrong. Which issue is likely?",
+      "options": [
+        "The number of classes is too small.",
+        "The model has too many fully connected layers.",
+        "Channel order or normalization differs from the pretrained model’s expected preprocessing.",
+        "The image filename includes spaces."
+      ],
+      "correctAnswer": 2,
+      "explanation": "Input preprocessing mismatch can substantially alter learned feature responses.",
+      "hint": "Check RGB/BGR and normalization."
+    },
+    {
+      "id": "NCV-P-129",
+      "subjectId": "nlp-computer-vision",
+      "topic": "Practical Computer Vision: ViT, ImageNet & Model Evaluation",
+      "difficulty": "Medium",
+      "type": "mcq",
+      "question": "An image of 224×224 pixels is divided into 16×16 non-overlapping patches. How many patches are produced?",
+      "options": [
+        "14.",
+        "256.",
+        "196.",
+        "224."
+      ],
+      "correctAnswer": 2,
+      "explanation": "There are 224/16 = 14 patches per side, so 14×14 = 196.",
+      "hint": "Compute grid rows and columns."
+    },
+    {
+      "id": "NCV-P-130",
+      "subjectId": "nlp-computer-vision",
+      "topic": "Practical Computer Vision: ViT, ImageNet & Model Evaluation",
+      "difficulty": "Basic",
+      "type": "mcq",
+      "question": "A ViT uses 196 patch tokens and one class token. What is the sequence length before adding any other special tokens?",
+      "options": [
+        "14.",
+        "196.",
+        "197.",
+        "224."
+      ],
+      "correctAnswer": 2,
+      "explanation": "The class token adds one position to the 196 patch embeddings.",
+      "hint": "Add the class token to the patch count."
+    },
+    {
+      "id": "NCV-P-131",
+      "subjectId": "nlp-computer-vision",
+      "topic": "Practical Computer Vision: ViT, ImageNet & Model Evaluation",
+      "difficulty": "Hard",
+      "type": "mcq",
+      "question": "A ViT receives patches in a different raster order but no positional information. Why is this problematic?",
+      "options": [
+        "The model becomes a speech recognizer.",
+        "Every patch becomes a class token.",
+        "The patch embeddings lose their color and texture information when positional encodings are removed.",
+        "Self-attention may treat the same set of patch embeddings similarly despite changed spatial arrangement."
+      ],
+      "correctAnswer": 3,
+      "explanation": "Self-attention without positional information does not identify each patch’s original spatial location. The same patch vectors can therefore be arranged differently without the model receiving an explicit signal that distinguishes those layouts.",
+      "hint": "Consider whether self-attention alone knows where each patch came from in the original image."
+    },
+    {
+      "id": "NCV-P-132",
+      "subjectId": "nlp-computer-vision",
+      "topic": "Practical Computer Vision: ViT, ImageNet & Model Evaluation",
+      "difficulty": "Medium",
+      "type": "mcq",
+      "question": "You fine-tune a ViT on a small dataset. Which approach can reduce overfitting?",
+      "options": [
+        "Randomly initialize all layers and train without validation.",
+        "Use pretrained weights, moderate augmentation and a conservative learning rate.",
+        "Disable all regularization.",
+        "Use the test labels in every epoch."
+      ],
+      "correctAnswer": 1,
+      "explanation": "Pretraining and careful optimization reduce the amount of target data needed.",
+      "hint": "Preserve useful pretrained features while adapting."
+    },
+    {
+      "id": "NCV-P-133",
+      "subjectId": "nlp-computer-vision",
+      "topic": "Practical Computer Vision: ViT, ImageNet & Model Evaluation",
+      "difficulty": "Hard",
+      "type": "mcq",
+      "question": "A classifier outputs logits for 1,000 ImageNet classes. The correct label has rank 4. What is its top-5 result?",
+      "options": [
+        "Undefined because the rank is not 1.",
+        "Correct.",
+        "Correct only if confidence exceeds 0.99.",
+        "Incorrect."
+      ],
+      "correctAnswer": 1,
+      "explanation": "Top-5 accuracy counts the sample as correct when the true class is among the five highest scores.",
+      "hint": "Rank four falls within the top five."
+    },
+    {
+      "id": "NCV-P-134",
+      "subjectId": "nlp-computer-vision",
+      "topic": "Practical Computer Vision: ViT, ImageNet & Model Evaluation",
+      "difficulty": "Expert",
+      "type": "mcq",
+      "question": "A validation set has images from the same burst sequence as training images. What evaluation risk does this create?",
+      "options": [
+        "Data leakage through highly correlated near-duplicates.",
+        "A guarantee of lower training accuracy.",
+        "A change in the image channel count.",
+        "An inability to compute recall."
+      ],
+      "correctAnswer": 0,
+      "explanation": "Near-duplicate frames can make the test distribution artificially easy and inflate generalization estimates.",
+      "hint": "Split correlated images by acquisition session or source."
+    },
+    {
+      "id": "NCV-P-135",
+      "subjectId": "nlp-computer-vision",
+      "topic": "Practical Computer Vision: Object Detection & Applications",
+      "difficulty": "Medium",
+      "type": "mcq",
+      "question": "A ground-truth box has area 100 and a predicted box overlaps it by 60; their union is 140. What is IoU?",
+      "options": [
+        "0.70.",
+        "1.40.",
+        "0.60.",
+        "60/140 ≈ 0.429."
+      ],
+      "correctAnswer": 3,
+      "explanation": "IoU is intersection divided by union: 60/140 ≈ 0.429.",
+      "hint": "Do not divide by ground-truth area alone."
+    },
+    {
+      "id": "NCV-P-136",
+      "subjectId": "nlp-computer-vision",
+      "topic": "Practical Computer Vision: Object Detection & Applications",
+      "difficulty": "Hard",
+      "type": "mcq",
+      "question": "Two predicted boxes for the same class have IoU 0.85; one scores 0.94 and the other 0.71. What does standard NMS typically do?",
+      "options": [
+        "Always suppress the higher-scoring box.",
+        "Keep both regardless of threshold.",
+        "Keep the 0.94 box and suppress the lower-scoring overlapping box if the threshold is below 0.85.",
+        "Change the class of the lower-scoring box."
+      ],
+      "correctAnswer": 2,
+      "explanation": "NMS retains the highest-score box and removes sufficiently overlapping lower-score candidates.",
+      "hint": "Sort by score, then compare IoU."
+    },
+    {
+      "id": "NCV-P-137",
+      "subjectId": "nlp-computer-vision",
+      "topic": "Practical Computer Vision: Object Detection & Applications",
+      "difficulty": "Hard",
+      "type": "mcq",
+      "question": "A detector has high precision but low recall. What does this usually indicate?",
+      "options": [
+        "It detects almost every object but produces many false positives.",
+        "It produces relatively few false positives but misses many actual objects.",
+        "It has perfect localization and classification.",
+        "It has no confidence threshold."
+      ],
+      "correctAnswer": 1,
+      "explanation": "Precision measures correctness among detections; recall measures the share of ground-truth objects found.",
+      "hint": "Think false positives versus false negatives."
+    },
+    {
+      "id": "NCV-P-138",
+      "subjectId": "nlp-computer-vision",
+      "topic": "Practical Computer Vision: Object Detection & Applications",
+      "difficulty": "Medium",
+      "type": "mcq",
+      "question": "A YOLO-style detector predicts boxes and class scores in one network pass. Which description fits its high-level design?",
+      "options": [
+        "Speech-to-text decoding.",
+        "Single-stage detection.",
+        "Two-stage proposal then classification only.",
+        "Pixel-only semantic segmentation."
+      ],
+      "correctAnswer": 1,
+      "explanation": "YOLO-style methods are single-stage detectors that jointly predict localization and classification.",
+      "hint": "One network pass predicts detections."
+    },
+    {
+      "id": "NCV-P-139",
+      "subjectId": "nlp-computer-vision",
+      "topic": "Practical Computer Vision: Object Detection & Applications",
+      "difficulty": "Hard",
+      "type": "mcq",
+      "question": "A Faster R-CNN pipeline has an RPN. What does the RPN propose?",
+      "options": [
+        "Word senses for image captions.",
+        "Pixel colors after histogram equalization.",
+        "Candidate object regions or bounding boxes likely to contain objects.",
+        "Final speech transcripts."
+      ],
+      "correctAnswer": 2,
+      "explanation": "The region proposal network generates candidate object boxes for downstream classification and refinement.",
+      "hint": "RPN means Region Proposal Network."
+    },
+    {
+      "id": "NCV-P-140",
+      "subjectId": "nlp-computer-vision",
+      "topic": "Practical Computer Vision: Object Detection & Applications",
+      "difficulty": "Hard",
+      "type": "mcq",
+      "question": "A Fast R-CNN system extracts convolutional features separately for every region crop. What inefficiency is being missed?",
+      "options": [
+        "The whole-image feature map can be shared across region proposals.",
+        "Every region must be translated into text first.",
+        "Bounding boxes cannot overlap.",
+        "RoI pooling cannot process multiple proposals."
+      ],
+      "correctAnswer": 0,
+      "explanation": "Fast R-CNN shares convolutional computation and extracts region features from the shared map.",
+      "hint": "Avoid repeating the backbone for each crop."
+    },
+    {
+      "id": "NCV-P-141",
+      "subjectId": "nlp-computer-vision",
+      "topic": "Practical Computer Vision: Object Detection & Applications",
+      "difficulty": "Medium",
+      "type": "mcq",
+      "question": "A detector predicts the right class but a box with poor overlap. Which metric component reveals this localization error?",
+      "options": [
+        "Cosine similarity between text embeddings.",
+        "BLEU.",
+        "IoU-based matching.",
+        "Word error rate."
+      ],
+      "correctAnswer": 2,
+      "explanation": "IoU compares predicted and ground-truth box overlap and is used in detection matching.",
+      "hint": "Check geometry, not label alone."
+    },
+    {
+      "id": "NCV-P-142",
+      "subjectId": "nlp-computer-vision",
+      "topic": "Practical Computer Vision: Object Detection & Applications",
+      "difficulty": "Medium",
+      "type": "mcq",
+      "question": "A Mask R-CNN model outputs a box and a mask for each instance. What does the mask add?",
+      "options": [
+        "Pixel-level shape of the individual object instance.",
+        "A global class probability with no spatial detail.",
+        "A sentence-level caption only.",
+        "The image file size."
+      ],
+      "correctAnswer": 0,
+      "explanation": "The instance mask represents the object’s pixels, beyond its rectangular bounding box.",
+      "hint": "Think precise object silhouette."
+    },
+    {
+      "id": "NCV-P-143",
+      "subjectId": "nlp-computer-vision",
+      "topic": "Practical Computer Vision: Object Detection & Applications",
+      "difficulty": "Medium",
+      "type": "mcq",
+      "question": "An application must count individual overlapping people. Which output is more appropriate than a global image classifier?",
+      "options": [
+        "Instance-level detections with bounding boxes, potentially followed by tracking.",
+        "A list of POS tags from the image filename.",
+        "One average color histogram.",
+        "One global label “people present.”"
+      ],
+      "correctAnswer": 0,
+      "explanation": "Counting requires localized instances rather than only an image-level class.",
+      "hint": "Ask for each object location."
+    },
+    {
+      "id": "NCV-P-144",
+      "subjectId": "nlp-computer-vision",
+      "topic": "Practical Computer Vision: Object Detection & Applications",
+      "difficulty": "Expert",
+      "type": "mcq",
+      "question": "A detector performs well on daylight images but poorly at night. What is the most informative first investigation?",
+      "options": [
+        "Increase the class count.",
+        "Compare illumination distributions and evaluate performance by lighting condition.",
+        "Remove all dark images from the test set.",
+        "Change every bounding box to a square."
+      ],
+      "correctAnswer": 1,
+      "explanation": "The error suggests a domain shift; stratified evaluation and representative augmentation can help.",
+      "hint": "Inspect performance under deployment conditions."
+    },
+    {
+      "id": "NCV-P-145",
+      "subjectId": "nlp-computer-vision",
+      "topic": "Practical NLP: Recurrent Training, LLM Inference & Prompting",
+      "difficulty": "Hard",
+      "type": "code",
+      "question": "A padded batch has token IDs `[[4, 7, 0], [9, 2, 6]]`, where 0 is PAD. What attention mask is appropriate?",
+      "options": [
+        "[[0, 0, 0], [0, 0, 0]]",
+        "[[0, 0, 1], [0, 0, 0]]",
+        "[[1, 1, 0], [1, 1, 1]]",
+        "[[1, 1, 1], [1, 1, 1]]"
+      ],
+      "correctAnswer": 2,
+      "explanation": "The first sequence has two real tokens and one padding token; the second has three real tokens.",
+      "hint": "Mask only the artificial padding position.",
+      "code": "input_ids = [[4, 7, 0], [9, 2, 6]]\n# PAD token id = 0"
+    },
+    {
+      "id": "NCV-P-146",
+      "subjectId": "nlp-computer-vision",
+      "topic": "Practical NLP: Recurrent Training, LLM Inference & Prompting",
+      "difficulty": "Hard",
+      "type": "mcq",
+      "question": "A GRU language model uses `batch_first=True`. What input shape is commonly expected?",
+      "options": [
+        "(batch_size, sequence_length, embedding_dim).",
+        "(sequence_length, batch_size) only.",
+        "(number_of_classes, image_height, image_width).",
+        "(embedding_dim, batch_size, sequence_length)."
+      ],
+      "correctAnswer": 0,
+      "explanation": "With batch_first enabled, recurrent layers conventionally receive batch, time and feature dimensions.",
+      "hint": "Read the framework’s batch_first contract."
+    },
+    {
+      "id": "NCV-P-147",
+      "subjectId": "nlp-computer-vision",
+      "topic": "Practical NLP: Recurrent Training, LLM Inference & Prompting",
+      "difficulty": "Hard",
+      "type": "mcq",
+      "question": "A sentiment model’s training loss decreases, but validation loss rises. Which experiment should be tried first?",
+      "options": [
+        "Early stopping and stronger regularization or data augmentation appropriate to text.",
+        "Remove validation monitoring.",
+        "Increase training epochs without limit.",
+        "Tune repeatedly on the test set."
+      ],
+      "correctAnswer": 0,
+      "explanation": "The pattern indicates overfitting; choose the best validation checkpoint and test regularization changes.",
+      "hint": "Compare train and validation curves."
+    },
+    {
+      "id": "NCV-P-148",
+      "subjectId": "nlp-computer-vision",
+      "topic": "Practical NLP: Recurrent Training, LLM Inference & Prompting",
+      "difficulty": "Expert",
+      "type": "code",
+      "question": "A GRU returns output shape `(B, L, H)` and hidden state shape `(layers, B, H)` when batch_first is enabled. For sequence classification, which tensor can summarize the final layer state?",
+      "options": [
+        "`output[:, :, 0]`, which always has shape `(B, H)`.",
+        "`hidden[0, :, :]` only if the model has no layers.",
+        "The embedding vocabulary matrix.",
+        "`hidden[-1]`, with shape `(B, H)`."
+      ],
+      "correctAnswer": 3,
+      "explanation": "The final layer’s last hidden state provides a fixed-size representation for each sequence.",
+      "hint": "Select the final layer along the first hidden-state axis.",
+      "code": "output, hidden = gru(x)\nsequence_vector = hidden[-1]"
+    },
+    {
+      "id": "NCV-P-149",
+      "subjectId": "nlp-computer-vision",
+      "topic": "Practical NLP: Recurrent Training, LLM Inference & Prompting",
+      "difficulty": "Hard",
+      "type": "mcq",
+      "question": "A tokenizer returns more tokens than the model’s context window. What should the preprocessing stage do?",
+      "options": [
+        "Pass every token and assume the model expands its context automatically.",
+        "Convert token IDs into pixels.",
+        "Delete the first half without recording it.",
+        "Apply a documented truncation, chunking or summarization strategy before inference."
+      ],
+      "correctAnswer": 3,
+      "explanation": "Model context limits are explicit; long-input handling must preserve the relevant evidence according to a policy.",
+      "hint": "Use token count, not character count."
+    },
+    {
+      "id": "NCV-P-150",
+      "subjectId": "nlp-computer-vision",
+      "topic": "Practical NLP: Recurrent Training, LLM Inference & Prompting",
+      "difficulty": "Medium",
+      "type": "mcq",
+      "question": "A Hugging Face text-generation pipeline is configured with `max_new_tokens=40`. What does this setting limit?",
+      "options": [
+        "The number of newly generated tokens, separate from the input prompt length.",
+        "The total number of characters in the source document.",
+        "The model vocabulary size.",
+        "The number of attention heads."
+      ],
+      "correctAnswer": 0,
+      "explanation": "The parameter limits the generated continuation length rather than the prompt length.",
+      "hint": "Read “new” as continuation tokens."
+    },
+    {
+      "id": "NCV-P-151",
+      "subjectId": "nlp-computer-vision",
+      "topic": "Practical NLP: Recurrent Training, LLM Inference & Prompting",
+      "difficulty": "Hard",
+      "type": "mcq",
+      "question": "A Hugging Face summarization pipeline returns a summary far shorter than expected. Which parameter is most directly relevant to controlling its output length?",
+      "options": [
+        "Generation limits such as `max_length` or `max_new_tokens`, according to the pipeline/model API.",
+        "The input file extension.",
+        "The number of CPU cores only.",
+        "The POS tag inventory."
+      ],
+      "correctAnswer": 0,
+      "explanation": "Generation length settings constrain how much new text can be produced; exact behavior depends on the task pipeline.",
+      "hint": "Inspect the generation configuration."
+    },
+    {
+      "id": "NCV-P-152",
+      "subjectId": "nlp-computer-vision",
+      "topic": "Practical NLP: Recurrent Training, LLM Inference & Prompting",
+      "difficulty": "Hard",
+      "type": "mcq",
+      "question": "A question-answering pipeline is given a context passage that does not contain the requested answer. What is a robust evaluation criterion?",
+      "options": [
+        "The system should abstain or indicate that the context does not provide the answer.",
+        "It should always return a high-confidence span.",
+        "It should invent a plausible answer from the question wording.",
+        "It should return the first noun in the passage."
+      ],
+      "correctAnswer": 0,
+      "explanation": "Context-grounded QA should be evaluated for answerability and unsupported-answer behavior.",
+      "hint": "Check whether evidence exists in the supplied context."
+    },
+    {
+      "id": "NCV-P-153",
+      "subjectId": "nlp-computer-vision",
+      "topic": "Practical NLP: Recurrent Training, LLM Inference & Prompting",
+      "difficulty": "Medium",
+      "type": "mcq",
+      "question": "A model predicts “positive” for an input whose true sentiment is negative. How should this error appear in a binary confusion matrix?",
+      "options": [
+        "True negative.",
+        "True positive.",
+        "False negative.",
+        "False positive, when positive is the designated positive class."
+      ],
+      "correctAnswer": 3,
+      "explanation": "A false positive is a negative instance incorrectly classified as positive.",
+      "hint": "Fix the positive-class convention before reading the matrix."
+    },
+    {
+      "id": "NCV-P-154",
+      "subjectId": "nlp-computer-vision",
+      "topic": "Practical NLP: Recurrent Training, LLM Inference & Prompting",
+      "difficulty": "Hard",
+      "type": "mcq",
+      "question": "A Word2Vec training corpus has no occurrences of a domain-specific token. What is the likely issue for a classic fixed-vocabulary Word2Vec lookup?",
+      "options": [
+        "It receives a context-sensitive BERT vector.",
+        "The token has no learned embedding row unless an OOV/subword strategy is added.",
+        "The token is automatically mapped to its exact synonym.",
+        "The vocabulary expands itself during inference."
+      ],
+      "correctAnswer": 1,
+      "explanation": "A conventional Word2Vec table contains only vocabulary items observed and retained during training.",
+      "hint": "Check the vocabulary membership."
+    },
+    {
+      "id": "NCV-P-155",
+      "subjectId": "nlp-computer-vision",
+      "topic": "Practical NLP: Recurrent Training, LLM Inference & Prompting",
+      "difficulty": "Expert",
+      "type": "mcq",
+      "question": "A classifier uses average word embeddings. Which pair of inputs may become hard to distinguish because order and negation are lost?",
+      "options": [
+        "“cat” and “quantum field”.",
+        "“Delhi” and an empty string.",
+        "Two images with different resolutions.",
+        "“good movie” and “not good movie”."
+      ],
+      "correctAnswer": 3,
+      "explanation": "Averaging can blur the effect of “not,” since it treats token vectors as an orderless set.",
+      "hint": "Think of a small but meaning-reversing word."
+    },
+    {
+      "id": "NCV-P-156",
+      "subjectId": "nlp-computer-vision",
+      "topic": "Practical NLP: Recurrent Training, LLM Inference & Prompting",
+      "difficulty": "Expert",
+      "type": "mcq",
+      "question": "A Transformer decoder is trained for next-token prediction. Which labels should be paired with input token positions?",
+      "options": [
+        "Only the first token of the training corpus.",
+        "The exact same token at every position with no shift.",
+        "Random image category IDs.",
+        "The sequence shifted one position to the right, so each position predicts the following token."
+      ],
+      "correctAnswer": 3,
+      "explanation": "Causal language modeling aligns each input prefix with its next-token target.",
+      "hint": "For “A B C”, inputs predict B, then C, then EOS."
+    },
+    {
+      "id": "NCV-P-157",
+      "subjectId": "nlp-computer-vision",
+      "topic": "Practical NLP: Recurrent Training, LLM Inference & Prompting",
+      "difficulty": "Medium",
+      "type": "mcq",
+      "question": "A BERT sequence pair is encoded using `[CLS] A [SEP] B [SEP]`. What does `[SEP]` help signal?",
+      "options": [
+        "A future-token mask.",
+        "An image patch coordinate.",
+        "The sentiment class.",
+        "A boundary between segments or the end of a sequence segment."
+      ],
+      "correctAnswer": 3,
+      "explanation": "The separator token marks sequence structure and helps distinguish paired text segments.",
+      "hint": "Look for its role in the input layout."
+    },
+    {
+      "id": "NCV-P-158",
+      "subjectId": "nlp-computer-vision",
+      "topic": "Practical NLP: Recurrent Training, LLM Inference & Prompting",
+      "difficulty": "Medium",
+      "type": "mcq",
+      "question": "A saved BERT checkpoint performs poorly after deployment. Training used max length 128, while inference sends 512 tokens without updating configuration. Which mismatch should be investigated?",
+      "options": [
+        "The number of named entities in the vocabulary.",
+        "Whether the server uses a dark theme.",
+        "Input truncation, position limits and preprocessing consistency.",
+        "The filename extension only."
+      ],
+      "correctAnswer": 2,
+      "explanation": "Deployment must respect the model’s positional and preprocessing configuration.",
+      "hint": "Compare the complete training and inference input pipeline."
+    },
+    {
+      "id": "NCV-P-159",
+      "subjectId": "nlp-computer-vision",
+      "topic": "Practical NLP: Recurrent Training, LLM Inference & Prompting",
+      "difficulty": "Hard",
+      "type": "mcq",
+      "question": "A Flask endpoint is unexpectedly slow because it tokenizes and downloads a model for every call. What is the best architectural correction?",
+      "options": [
+        "Initialize/download the model and tokenizer once at service startup and reuse them.",
+        "Download a second model for each user.",
+        "Serialize the full tokenizer to every response.",
+        "Move model initialization into the HTML template."
+      ],
+      "correctAnswer": 0,
+      "explanation": "Model initialization is expensive and should not be repeated per request in a typical inference service.",
+      "hint": "Separate startup from request processing."
+    },
+    {
+      "id": "NCV-P-160",
+      "subjectId": "nlp-computer-vision",
+      "topic": "Practical NLP: Recurrent Training, LLM Inference & Prompting",
+      "difficulty": "Medium",
+      "type": "mcq",
+      "question": "A speech feature extractor outputs 40 MFCC coefficients for each of 100 time frames. What is the feature matrix shape?",
+      "options": [
+        "(40, 100, 3).",
+        "(100, 40).",
+        "(100, 1).",
+        "(4,000, 1,000)."
+      ],
+      "correctAnswer": 1,
+      "explanation": "There are 100 frame vectors, each with 40 coefficients.",
+      "hint": "Rows are frames; columns are features."
+    },
+    {
+      "id": "NCV-P-161",
+      "subjectId": "nlp-computer-vision",
+      "topic": "Practical NLP: Recurrent Training, LLM Inference & Prompting",
+      "difficulty": "Basic",
+      "type": "mcq",
+      "question": "A 2-second audio clip sampled at 16,000 Hz contains how many samples?",
+      "options": [
+        "2,000.",
+        "8,000.",
+        "16,000.",
+        "32,000."
+      ],
+      "correctAnswer": 3,
+      "explanation": "Samples = duration × sample rate = 2 × 16,000 = 32,000.",
+      "hint": "Multiply seconds by samples per second."
+    },
+    {
+      "id": "NCV-P-162",
+      "subjectId": "nlp-computer-vision",
+      "topic": "Practical NLP: Recurrent Training, LLM Inference & Prompting",
+      "difficulty": "Medium",
+      "type": "mcq",
+      "question": "A TTS system pronounces “read” incorrectly because it ignores context. Which component or modeling decision is most relevant?",
+      "options": [
+        "A stemmer’s plural suffix list only.",
+        "The object detector’s anchor count.",
+        "A larger image batch size.",
+        "Context-sensitive pronunciation or grapheme-to-phoneme modeling."
+      ],
+      "correctAnswer": 3,
+      "explanation": "The spelling “read” has pronunciation variants depending on tense and context.",
+      "hint": "Use sentence context to select pronunciation."
+    },
+    {
+      "id": "NCV-P-163",
+      "subjectId": "nlp-computer-vision",
+      "topic": "Practical NLP: Recurrent Training, LLM Inference & Prompting",
+      "difficulty": "Expert",
+      "type": "mcq",
+      "question": "A speech recognition model is evaluated on reference “turn left at the next street” and outputs “turn right at next street”. Which error types occur?",
+      "options": [
+        "One insertion only.",
+        "No errors because the sentence is understandable.",
+        "Two substitutions and no deletions.",
+        "One substitution and one deletion."
+      ],
+      "correctAnswer": 3,
+      "explanation": "“right” substitutes for “left”; the reference article “the” is deleted.",
+      "hint": "Align output tokens with the reference."
+    },
+    {
+      "id": "NCV-P-164",
+      "subjectId": "nlp-computer-vision",
+      "topic": "Practical NLP: Recurrent Training, LLM Inference & Prompting",
+      "difficulty": "Hard",
+      "type": "mcq",
+      "question": "A spell checker proposes a correction with the smallest edit distance, but it creates a wrong word in context. What additional evidence is needed?",
+      "options": [
+        "Only the candidate’s character length.",
+        "The number of punctuation marks.",
+        "The font family.",
+        "Contextual probability or grammatical/semantic fit."
+      ],
+      "correctAnswer": 3,
+      "explanation": "Edit distance handles orthographic closeness; context distinguishes valid alternatives such as “their” and “there.”",
+      "hint": "Combine string similarity with sentence context."
+    },
+    {
+      "id": "NCV-P-165",
+      "subjectId": "nlp-computer-vision",
+      "topic": "Practical NLP: Translation, Retrieval & Dialogue",
+      "difficulty": "Hard",
+      "type": "mcq",
+      "question": "A translation system is tested using BLEU. What does BLEU primarily compare?",
+      "options": [
+        "Bounding-box intersection over union.",
+        "The number of POS tags in a source sentence.",
+        "N-gram overlap between generated translations and reference translations, with a brevity penalty.",
+        "The acoustic difference between two speech waveforms."
+      ],
+      "correctAnswer": 2,
+      "explanation": "BLEU is a reference-based surface-overlap metric; it does not directly guarantee semantic adequacy.",
+      "hint": "Think modified n-gram precision plus brevity penalty."
+    },
+    {
+      "id": "NCV-P-166",
+      "subjectId": "nlp-computer-vision",
+      "topic": "Practical NLP: Translation, Retrieval & Dialogue",
+      "difficulty": "Expert",
+      "type": "mcq",
+      "question": "A user asks a dialogue assistant for a restaurant, then says “near the station instead.” Which state update is appropriate?",
+      "options": [
+        "Replace the requested entity with the word “station.”",
+        "Discard all previous constraints and start an unrelated task.",
+        "Assume the user wants a train timetable.",
+        "Update the location constraint while retaining the restaurant-search intent."
+      ],
+      "correctAnswer": 3,
+      "explanation": "Dialogue state tracks intent and slots, allowing a follow-up to change one constraint without losing context.",
+      "hint": "Preserve unchanged slots."
+    },
+    {
+      "id": "NCV-P-167",
+      "subjectId": "nlp-computer-vision",
+      "topic": "Practical NLP: Translation, Retrieval & Dialogue",
+      "difficulty": "Hard",
+      "type": "mcq",
+      "question": "A retrieval system returns many documents containing the query terms but not the answer. Which improvement is most relevant?",
+      "options": [
+        "Add semantic or passage-level ranking and evaluate evidence relevance.",
+        "Remove every query term from the index.",
+        "Sort by file size.",
+        "Use a POS tagger as the final answer generator."
+      ],
+      "correctAnswer": 0,
+      "explanation": "Lexical matching can retrieve topical but non-answer-bearing documents; semantic ranking and evidence evaluation help.",
+      "hint": "Measure answer-bearing relevance rather than token overlap only."
+    },
+    {
+      "id": "NCV-P-168",
+      "subjectId": "nlp-computer-vision",
+      "topic": "Practical NLP: Translation, Retrieval & Dialogue",
+      "difficulty": "Expert",
+      "type": "mcq",
+      "question": "A neural machine translation system produces fluent output that reverses the source’s negation. Which evaluation should be added?",
+      "options": [
+        "Only output-length measurement.",
+        "Only tokenization throughput.",
+        "Targeted adequacy/error analysis for polarity, negation and meaning preservation.",
+        "Image-classification accuracy."
+      ],
+      "correctAnswer": 2,
+      "explanation": "Fluency alone can hide a meaning-changing translation error; semantic adequacy needs explicit checks.",
+      "hint": "Inspect meaning-critical phenomena."
+    },
+    {
+      "id": "NCV-P-169",
+      "subjectId": "nlp-computer-vision",
+      "topic": "Practical NLP: Translation, Retrieval & Dialogue",
+      "difficulty": "Hard",
+      "type": "mcq",
+      "question": "A language identifier sees “I will meet you kal.” What challenge does this illustrate?",
+      "options": [
+        "Object instance overlap.",
+        "Code-switching or mixed-language input.",
+        "Image domain shift.",
+        "A pure monolingual character encoding issue."
+      ],
+      "correctAnswer": 1,
+      "explanation": "The text combines English with a Hindi word, so sentence-level language labels may be insufficient.",
+      "hint": "Look for language switches inside one utterance."
+    },
+    {
+      "id": "NCV-P-170",
+      "subjectId": "nlp-computer-vision",
+      "topic": "Practical NLP: Translation, Retrieval & Dialogue",
+      "difficulty": "Medium",
+      "type": "mcq",
+      "question": "A retrieval index stores chunks from a long document. Why retain document IDs and chunk offsets?",
+      "options": [
+        "To increase the number of POS labels.",
+        "To return source provenance and reconstruct context around retrieved passages.",
+        "To convert each chunk into a bounding box.",
+        "To remove every overlap between passages."
+      ],
+      "correctAnswer": 1,
+      "explanation": "Metadata enables citations, traceability and retrieval of surrounding context.",
+      "hint": "Keep a link from chunk to source."
+    },
+    {
+      "id": "NCV-P-171",
+      "subjectId": "nlp-computer-vision",
+      "topic": "Practical NLP: Translation, Retrieval & Dialogue",
+      "difficulty": "Expert",
+      "type": "mcq",
+      "question": "A query-answering system must answer only from retrieved evidence. Which output contract is safer?",
+      "options": [
+        "Return an answer with supporting passage references, or abstain when evidence is insufficient.",
+        "Return the highest similarity score as a sentence.",
+        "Always return a fluent answer with no source references.",
+        "Invent a citation number if no passage matches."
+      ],
+      "correctAnswer": 0,
+      "explanation": "Evidence-aware QA should expose provenance and abstain rather than fabricate when retrieval is inadequate.",
+      "hint": "Require evidence-to-answer traceability."
+    },
+    {
+      "id": "NCV-P-172",
+      "subjectId": "nlp-computer-vision",
+      "topic": "Practical NLP: Tokenization, Morphology & POS Tagging",
+      "difficulty": "Hard",
+      "type": "code",
+      "question": "A tokenizer must keep the phrase “New York” as one multi-word expression. Which approach directly encodes this phrase as a unit?",
+      "options": [
+        "Use a multi-word-expression tokenizer rule for the token sequence New York.",
+        "Stem each character independently.",
+        "Apply named-entity recognition after deleting the phrase.",
+        "Remove all whitespace before tokenization."
+      ],
+      "correctAnswer": 0,
+      "explanation": "An MWE tokenizer can merge a known multi-token expression into one token while preserving the intended phrase boundary.",
+      "hint": "Think about a tokenizer exception or phrase list.",
+      "code": "from nltk.tokenize import MWETokenizer\nmwe = MWETokenizer([('New', 'York')])\nprint(mwe.tokenize(['I', 'visited', 'New', 'York']))"
+    },
+    {
+      "id": "NCV-P-173",
+      "subjectId": "nlp-computer-vision",
+      "topic": "Practical NLP: Tokenization, Morphology & POS Tagging",
+      "difficulty": "Hard",
+      "type": "code",
+      "question": "In spaCy, a pipeline exposes `token.pos_` and `token.tag_`. Which distinction is generally correct?",
+      "options": [
+        "`pos_` is a coarse universal part-of-speech category, while `tag_` is a finer tag-set-specific label.",
+        "Both always contain identical values in every language model.",
+        "`pos_` is a character offset and `tag_` is an entity span.",
+        "`pos_` is the lemma and `tag_` is the document sentiment."
+      ],
+      "correctAnswer": 0,
+      "explanation": "spaCy separates coarse POS categories from detailed tags, although exact annotations depend on the loaded model and language.",
+      "hint": "Compare a broad category such as NOUN with a detailed tag.",
+      "code": "for token in doc:\n    print(token.text, token.pos_, token.tag_)"
+    },
+    {
+      "id": "NCV-P-174",
+      "subjectId": "nlp-computer-vision",
+      "topic": "Practical NLP: Tokenization, Morphology & POS Tagging",
+      "difficulty": "Medium",
+      "type": "mcq",
+      "question": "A BIO-tagged sequence is `B-PER, I-PER, O, B-ORG, I-ORG`. How many entity spans does it encode?",
+      "options": [
+        "Five separate entities.",
+        "One entity spanning all five tokens.",
+        "Two: one PERSON span and one ORGANIZATION span.",
+        "Zero, because I-tags cannot follow B-tags."
+      ],
+      "correctAnswer": 2,
+      "explanation": "A B tag starts an entity and its following I tags continue it; O separates spans.",
+      "hint": "Count each B tag as a new span."
+    },
+    {
+      "id": "NCV-P-175",
+      "subjectId": "nlp-computer-vision",
+      "topic": "Practical NLP: Tokenization, Morphology & POS Tagging",
+      "difficulty": "Medium",
+      "type": "code",
+      "question": "A dependency parser labels the token “eats” as the ROOT and “apples” as its object. What does the dependency tree represent?",
+      "options": [
+        "The named-entity category of every phrase.",
+        "The order in which words were typed.",
+        "Grammatical head-dependent relations between tokens.",
+        "Only the frequency of each word in the corpus."
+      ],
+      "correctAnswer": 2,
+      "explanation": "Dependency parsing represents syntactic relations by linking dependents to their heads.",
+      "hint": "Focus on head and dependent edges.",
+      "code": "for token in doc:\n    print(token.text, token.dep_, token.head.text)"
+    },
+    {
+      "id": "NCV-P-176",
+      "subjectId": "nlp-computer-vision",
+      "topic": "Practical NLP: Tokenization, Morphology & POS Tagging",
+      "difficulty": "Hard",
+      "type": "mcq",
+      "question": "A spaCy pipeline is required to split documents into sentences, but the loaded pipeline has no parser. Which alternative may provide sentence boundaries?",
+      "options": [
+        "Call the lemmatizer twice.",
+        "Add or use a sentence-boundary component such as a sentencizer when dependency parsing is not required.",
+        "Remove the tokenizer.",
+        "Replace every period with a comma."
+      ],
+      "correctAnswer": 1,
+      "explanation": "Sentence segmentation can be supplied by a parser or a dedicated sentence-boundary component.",
+      "hint": "Separate sentence boundaries from full dependency parsing."
+    },
+    {
+      "id": "NCV-P-177",
+      "subjectId": "nlp-computer-vision",
+      "topic": "Practical NLP: Tokenization, Morphology & POS Tagging",
+      "difficulty": "Expert",
+      "type": "code",
+      "question": "A corpus contains visually equivalent Unicode forms of the same accented word. Which preprocessing choice can make their representations more consistent?",
+      "options": [
+        "Convert every character to ASCII and discard all diacritics.",
+        "Remove all non-English letters.",
+        "Reverse the Unicode code points.",
+        "Apply an explicitly selected Unicode normalization form, while preserving distinctions important to the language."
+      ],
+      "correctAnswer": 3,
+      "explanation": "Unicode normalization can unify canonically or compatibility-equivalent sequences, but the chosen form must suit the data and task.",
+      "hint": "Normalize consistently in both training and inference.",
+      "code": "import unicodedata\ntext = unicodedata.normalize('NFC', text)"
+    },
+    {
+      "id": "NCV-P-178",
+      "subjectId": "nlp-computer-vision",
+      "topic": "Practical NLP: Tokenization, Morphology & POS Tagging",
+      "difficulty": "Medium",
+      "type": "mcq",
+      "question": "A WSD system must distinguish “The fisherman sat on the bank” from “She deposited cash at the bank.” Which feature is most useful?",
+      "options": [
+        "Contextual words and relations around the ambiguous target.",
+        "The target word length alone.",
+        "The sentence punctuation count only.",
+        "The document file size."
+      ],
+      "correctAnswer": 0,
+      "explanation": "The surrounding context signals a riverbank sense in one sentence and a financial institution sense in the other.",
+      "hint": "Inspect nearby verbs and semantic context."
+    },
+    {
+      "id": "NCV-P-179",
+      "subjectId": "nlp-computer-vision",
+      "topic": "Practical NLP: Tokenization, Morphology & POS Tagging",
+      "difficulty": "Hard",
+      "type": "mcq",
+      "question": "A summarization benchmark reports ROUGE-L. Which matching property does ROUGE-L emphasize?",
+      "options": [
+        "Exact equality of complete documents only.",
+        "The number of image edges detected.",
+        "The cosine distance between speech waveforms.",
+        "The longest common subsequence between candidate and reference text."
+      ],
+      "correctAnswer": 3,
+      "explanation": "ROUGE-L uses longest-common-subsequence overlap to capture in-order shared content without requiring adjacent n-grams.",
+      "hint": "Think subsequence rather than substring."
+    },
+    {
+      "id": "NCV-P-180",
+      "subjectId": "nlp-computer-vision",
+      "topic": "Practical NLP: Tokenization, Morphology & POS Tagging",
+      "difficulty": "Medium",
+      "type": "mcq",
+      "question": "An HMM tagger is given an observed word sequence. Which probability component models how likely a word is under a candidate tag?",
+      "options": [
+        "The transition probability between adjacent tags.",
+        "The posterior entropy of the final path.",
+        "The emission probability.",
+        "The initial-state probability only."
+      ],
+      "correctAnswer": 2,
+      "explanation": "An emission probability connects an observed token with a hidden state such as a POS tag.",
+      "hint": "Emission maps hidden state to observed token."
+    },
+    {
+      "id": "NCV-P-181",
+      "subjectId": "nlp-computer-vision",
+      "topic": "Practical NLP: Tokenization, Morphology & POS Tagging",
+      "difficulty": "Hard",
+      "type": "mcq",
+      "question": "A text classifier uses a linear SVM with TF-IDF features. Why can a sparse representation be useful?",
+      "options": [
+        "Most document-term entries are zero, so sparse storage avoids materializing many zero values.",
+        "Sparsity guarantees that every class is linearly separable.",
+        "It automatically removes the need for feature scaling.",
+        "Every word receives a dense image tensor."
+      ],
+      "correctAnswer": 0,
+      "explanation": "Document-term matrices are often high-dimensional and sparse; sparse operations can save memory and computation.",
+      "hint": "Consider how many vocabulary terms occur in one document."
+    },
+    {
+      "id": "NCV-P-182",
+      "subjectId": "nlp-computer-vision",
+      "topic": "Practical NLP: Tokenization, Morphology & POS Tagging",
+      "difficulty": "Expert",
+      "type": "mcq",
+      "question": "A review dataset contains several reviews written by the same user. You want to estimate generalization to unseen users. Which split is most appropriate?",
+      "options": [
+        "Put the longest reviews in the test set only.",
+        "Randomly split individual reviews without tracking users.",
+        "Fit the tokenizer using test labels.",
+        "Group the split by user so one user does not appear in both training and test sets."
+      ],
+      "correctAnswer": 3,
+      "explanation": "A group-aware split reduces identity leakage and better measures performance on new users.",
+      "hint": "Keep related samples in the same partition."
+    },
+    {
+      "id": "NCV-P-183",
+      "subjectId": "nlp-computer-vision",
+      "topic": "Practical NLP: Tokenization, Morphology & POS Tagging",
+      "difficulty": "Expert",
+      "type": "code",
+      "question": "A PyTorch LSTM receives padded batches of different sentence lengths. Which utility can avoid treating trailing padding as genuine sequence content in a packed RNN workflow?",
+      "options": [
+        "`torch.flatten` on the batch.",
+        "`torchvision.transforms.Resize`.",
+        "`CrossEntropyLoss` with no target tensor.",
+        "`pack_padded_sequence` with the true sequence lengths."
+      ],
+      "correctAnswer": 3,
+      "explanation": "Packed sequences let recurrent modules process valid time steps without running through padded tails.",
+      "hint": "Provide each example’s unpadded length.",
+      "code": "from torch.nn.utils.rnn import pack_padded_sequence\npacked = pack_padded_sequence(embeddings, lengths.cpu(), batch_first=True, enforce_sorted=False)\npacked_output, state = lstm(packed)"
+    },
+    {
+      "id": "NCV-P-184",
+      "subjectId": "nlp-computer-vision",
+      "topic": "Practical NLP: Tokenization, Morphology & POS Tagging",
+      "difficulty": "Expert",
+      "type": "mcq",
+      "question": "A Transformer batch contains PAD tokens. Which mask convention must be checked before passing an attention mask to a library model?",
+      "options": [
+        "Whether the mask is a JPEG image.",
+        "Whether every mask entry equals the vocabulary size.",
+        "Whether the mask is sorted alphabetically.",
+        "Whether the model expects 1 for valid tokens and 0 for padding, or the inverse convention."
+      ],
+      "correctAnswer": 3,
+      "explanation": "Different APIs may use different boolean or numeric mask conventions; a reversed mask can hide real tokens and expose padding.",
+      "hint": "Inspect the model API contract and a tiny test batch."
+    },
+    {
+      "id": "NCV-P-185",
+      "subjectId": "nlp-computer-vision",
+      "topic": "Practical NLP: Tokenization, Morphology & POS Tagging",
+      "difficulty": "Hard",
+      "type": "mcq",
+      "question": "A pretrained LLM is used for document extraction. Which prompt instruction most clearly reduces unsupported inference?",
+      "options": [
+        "Prefer common knowledge over the supplied document.",
+        "Never mention uncertainty.",
+        "Return only fields supported by the provided text and use an explicit “not stated” value when evidence is absent.",
+        "Fill every missing field with the most likely value."
+      ],
+      "correctAnswer": 2,
+      "explanation": "A constrained extraction schema with an abstention value makes evidence boundaries explicit and easier to validate.",
+      "hint": "Define what to do when the source lacks a field."
+    },
+    {
+      "id": "NCV-P-186",
+      "subjectId": "nlp-computer-vision",
+      "topic": "Practical NLP: Tokenization, Morphology & POS Tagging",
+      "difficulty": "Expert",
+      "type": "code",
+      "question": "A voice-controlled service robot hears “turn left at the next junction.” Which processing sequence best connects speech input to an action?",
+      "options": [
+        "ASR transcribes the utterance, NLU extracts intent and direction, a task planner checks the action, and the robot controller executes it.",
+        "Image classification translates the sentence into a speech waveform.",
+        "TTS converts the audio to text, then OCR reads the robot motors.",
+        "A stemmer selects a motor command without interpreting the sentence."
+      ],
+      "correctAnswer": 0,
+      "explanation": "A speech-enabled robot typically combines speech recognition, language understanding, dialogue or task-state handling, action planning and control. Feedback may then be generated through NLG and TTS.",
+      "hint": "Follow the information from audio, to meaning, to a planned physical action.",
+      "code": "from transformers import pipeline\nclassifier = pipeline('sentiment-analysis')\nprint(classifier('The service was excellent.'))"
+    },
+    {
+      "id": "NCV-P-187",
+      "subjectId": "nlp-computer-vision",
+      "topic": "Practical NLP: Tokenization, Morphology & POS Tagging",
+      "difficulty": "Expert",
+      "type": "mcq",
+      "question": "A speech dataset contains reference transcript “we need to leave” and hypothesis “we really need leave”. What word errors are present?",
+      "options": [
+        "Two substitutions.",
+        "One insertion and one deletion.",
+        "No errors because the meaning is similar.",
+        "One deletion and one substitution."
+      ],
+      "correctAnswer": 1,
+      "explanation": "“really” is inserted and “to” is deleted; WER counts token edits, not paraphrase adequacy.",
+      "hint": "Align hypothesis and reference words."
+    },
+    {
+      "id": "NCV-P-188",
+      "subjectId": "nlp-computer-vision",
+      "topic": "Practical NLP: Tokenization, Morphology & POS Tagging",
+      "difficulty": "Medium",
+      "type": "mcq",
+      "question": "A system must identify whether a document is about medicine, finance or sports, even when all documents are in English. Which task is required?",
+      "options": [
+        "Language identification.",
+        "Speech diarization.",
+        "Transliteration.",
+        "Domain or topic classification."
+      ],
+      "correctAnswer": 3,
+      "explanation": "Domain classification identifies subject matter; language identification determines which language the text uses.",
+      "hint": "All three documents share English, but their topics differ."
+    },
+    {
+      "id": "NCV-P-189",
+      "subjectId": "nlp-computer-vision",
+      "topic": "Practical NLP: Tokenization, Morphology & POS Tagging",
+      "difficulty": "Expert",
+      "type": "mcq",
+      "question": "A speech recognizer must emit partial transcripts while a person is still speaking. Which system property becomes especially important?",
+      "options": [
+        "The number of image classes.",
+        "Streaming latency and incremental decoding behavior.",
+        "Whether the final transcript is alphabetically sorted.",
+        "The size of the thesaurus only."
+      ],
+      "correctAnswer": 1,
+      "explanation": "Streaming ASR is judged not only on final accuracy but also on how quickly partial hypotheses are available and revised.",
+      "hint": "Think of response delay during live speech."
+    },
+    {
+      "id": "NCV-P-190",
+      "subjectId": "nlp-computer-vision",
+      "topic": "Practical NLP: Tokenization, Morphology & POS Tagging",
+      "difficulty": "Hard",
+      "type": "mcq",
+      "question": "A machine-translation model receives Hindi text written in Latin characters and outputs Devanagari Hindi. Which task is being performed in the source preprocessing or normalization stage?",
+      "options": [
+        "Script normalization or transliteration handling, distinct from translating meaning.",
+        "Object detection.",
+        "Semantic segmentation.",
+        "Speaker diarization."
+      ],
+      "correctAnswer": 0,
+      "explanation": "Transliteration maps between writing systems for the same language, while translation maps meaning between languages.",
+      "hint": "Separate script conversion from language conversion."
+    },
+    {
+      "id": "NCV-P-191",
+      "subjectId": "nlp-computer-vision",
+      "topic": "Practical Computer Vision: OpenCV Image Processing",
+      "difficulty": "Hard",
+      "type": "code",
+      "question": "OpenCV `cv2.resize` takes a `dsize` tuple. For an output width of 320 and height of 240, which tuple is correct?",
+      "options": [
+        "(320, 240), because OpenCV uses width then height in dsize.",
+        "(320, 240, 3), because channels must be included.",
+        "(240, 320, 3), because dsize includes channels.",
+        "(240, 320), because dsize is always height then width."
+      ],
+      "correctAnswer": 0,
+      "explanation": "The output array shape is height by width, but the resize dsize argument is width by height.",
+      "hint": "Distinguish the function argument order from NumPy shape order.",
+      "code": "resized = cv2.resize(img, (320, 240))\nprint(resized.shape[:2])  # (240, 320)"
+    },
+    {
+      "id": "NCV-P-192",
+      "subjectId": "nlp-computer-vision",
+      "topic": "Practical Computer Vision: Edge Detection & Local Features",
+      "difficulty": "Hard",
+      "type": "mcq",
+      "question": "Canny edge detection produces weak edge pixels near a strong edge. Under hysteresis thresholding, when are these weak pixels retained?",
+      "options": [
+        "Whenever they are below the lower threshold.",
+        "When their RGB value equals 255.",
+        "When they are connected to a strong edge through an allowed edge path.",
+        "Only when they are isolated from all strong edges."
+      ],
+      "correctAnswer": 2,
+      "explanation": "Hysteresis keeps weak candidates connected to strong edges and rejects unsupported weak responses.",
+      "hint": "Remember strong, weak and non-edge categories."
+    },
+    {
+      "id": "NCV-P-193",
+      "subjectId": "nlp-computer-vision",
+      "topic": "Practical Computer Vision: Edge Detection & Local Features",
+      "difficulty": "Hard",
+      "type": "mcq",
+      "question": "A Harris corner detector gives a strong positive corner response at a point. What image structure is likely present nearby?",
+      "options": [
+        "The image contains only a straight edge with no variation along the edge.",
+        "Intensity is constant in every direction.",
+        "Intensity changes substantially in two orthogonal directions.",
+        "A flat region with no local texture."
+      ],
+      "correctAnswer": 2,
+      "explanation": "Corners have significant gradient variation in multiple directions, unlike an ideal straight edge.",
+      "hint": "Consider how the patch changes when shifted in x and y."
+    },
+    {
+      "id": "NCV-P-194",
+      "subjectId": "nlp-computer-vision",
+      "topic": "Practical Computer Vision: Image Matching & Geometric Mapping",
+      "difficulty": "Expert",
+      "type": "mcq",
+      "question": "An ORB feature matcher returns many descriptor matches, including ambiguous nearest neighbors. Which common filtering step improves match reliability?",
+      "options": [
+        "Convert all descriptors to grayscale pixels.",
+        "Accept every match regardless of descriptor distance.",
+        "Apply a nearest-neighbor ratio test to compare the best match with the second-best match.",
+        "Sort keypoints by image row only."
+      ],
+      "correctAnswer": 2,
+      "explanation": "The ratio test rejects descriptors whose best and second-best matches are too similar, reducing ambiguous matches.",
+      "hint": "Compare the first and second nearest descriptor distances."
+    },
+    {
+      "id": "NCV-P-195",
+      "subjectId": "nlp-computer-vision",
+      "topic": "Practical Computer Vision: Classification & Bag of Features",
+      "difficulty": "Medium",
+      "type": "mcq",
+      "question": "A Bag-of-Visual-Words image classifier is being built from local descriptors. What becomes the feature vector for an image?",
+      "options": [
+        "A histogram counting assignments of its local descriptors to visual vocabulary words.",
+        "The single largest keypoint coordinate.",
+        "A pixel-wise segmentation mask with no vocabulary.",
+        "The original image filename."
+      ],
+      "correctAnswer": 0,
+      "explanation": "Quantized local descriptors are counted into a fixed-length histogram over visual words.",
+      "hint": "Think histogram over visual codewords."
+    },
+    {
+      "id": "NCV-P-196",
+      "subjectId": "nlp-computer-vision",
+      "topic": "Practical Computer Vision: Transfer Learning & ImageNet",
+      "difficulty": "Hard",
+      "type": "mcq",
+      "question": "A pretrained ResNet expects a particular image normalization. Which approach is safest when using torchvision weights?",
+      "options": [
+        "Reverse the image channels twice.",
+        "Use the preprocessing transform associated with the selected pretrained weights.",
+        "Normalize each image using arbitrary channel means from the test set.",
+        "Skip resizing and normalization for every model."
+      ],
+      "correctAnswer": 1,
+      "explanation": "Pretrained weights are coupled to a documented input pipeline, including resize, crop, scaling and normalization.",
+      "hint": "Use the weights metadata or provided transforms."
+    },
+    {
+      "id": "NCV-P-197",
+      "subjectId": "nlp-computer-vision",
+      "topic": "Practical Computer Vision: Object Detection & Applications",
+      "difficulty": "Medium",
+      "type": "mcq",
+      "question": "A detection prediction has a box of area 100, a ground-truth box of area 100, and intersection area 64. If their union area is 136, what is IoU?",
+      "options": [
+        "136/64, approximately 2.13.",
+        "64/100, equal to 0.64.",
+        "1.00 because both boxes have equal area.",
+        "64/136, approximately 0.47."
+      ],
+      "correctAnswer": 3,
+      "explanation": "IoU is intersection divided by union: 64 ÷ 136 ≈ 0.4706.",
+      "hint": "Use union, not either box area."
+    },
+    {
+      "id": "NCV-P-198",
+      "subjectId": "nlp-computer-vision",
+      "topic": "Practical Computer Vision: Image Reconstruction & Restoration",
+      "difficulty": "Hard",
+      "type": "code",
+      "question": "A scanned photograph has a small damaged region marked by a binary mask. Which operation is designed to reconstruct the missing pixels using surrounding image information?",
+      "options": [
+        "A POS tagger that labels each word.",
+        "A global image classifier that returns one category.",
+        "Non-maximum suppression over bounding boxes.",
+        "Image inpainting, for example with an OpenCV inpainting method and the damaged-region mask."
+      ],
+      "correctAnswer": 3,
+      "explanation": "Inpainting fills a specified missing or damaged region using information from its neighborhood. In OpenCV, the mask identifies pixels to restore and an inpainting method estimates their values.",
+      "hint": "The task is to fill a masked region, not detect or classify an object.",
+      "code": "restored = cv2.inpaint(image, mask, 3, cv2.INPAINT_TELEA)"
+    },
+    {
+      "id": "NCV-P-199",
+      "subjectId": "nlp-computer-vision",
+      "topic": "Practical Computer Vision: Object Detection & Applications",
+      "difficulty": "Hard",
+      "type": "mcq",
+      "question": "A Mask R-CNN evaluation must penalize inaccurate object outlines even when bounding boxes are close. Which prediction output should be evaluated?",
+      "options": [
+        "Only the model training loss.",
+        "The per-instance pixel mask.",
+        "Only the filename.",
+        "Only the image-level class."
+      ],
+      "correctAnswer": 1,
+      "explanation": "Mask R-CNN predicts instance masks in addition to class labels and boxes, enabling shape-level evaluation.",
+      "hint": "Evaluate the mask rather than just the rectangle."
+    },
+    {
+      "id": "NCV-P-200",
+      "subjectId": "nlp-computer-vision",
+      "topic": "Practical Computer Vision: Image Matching & Geometric Mapping",
+      "difficulty": "Expert",
+      "type": "code",
+      "question": "Two images show the same planar sign from different camera viewpoints. After matching local keypoints, which method estimates a projective mapping between the images?",
+      "options": [
+        "Fit a sentiment classifier to the keypoint descriptors.",
+        "Use image-level softmax without geometric correspondences.",
+        "Estimate a homography from matched point correspondences, using an outlier-robust method such as RANSAC.",
+        "Apply a word stemmer to the coordinate strings."
+      ],
+      "correctAnswer": 2,
+      "explanation": "A homography models projective mapping between views of a planar surface. Robust estimation such as RANSAC can reject incorrect matches before warping one image into the other view.",
+      "hint": "The question concerns geometric alignment of two views of the same plane.",
+      "code": "H, inliers = cv2.findHomography(src_points, dst_points, cv2.RANSAC)\naligned = cv2.warpPerspective(image_a, H, output_size)"
+    }
+  ]
+}
