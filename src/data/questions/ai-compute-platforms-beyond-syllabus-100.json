@@ -1,0 +1,1711 @@
+{
+  "schemaVersion": 1,
+  "subjects": [
+    {
+      "id": "ai-compute-platforms",
+      "name": "AI Compute Platforms, Applications & Trends"
+    }
+  ],
+  "questions": [
+    {
+      "id": "ACP-X-001",
+      "subjectId": "ai-compute-platforms",
+      "topic": "Beyond Syllabus: Advanced Spark SQL & Query Optimization",
+      "difficulty": "Expert",
+      "type": "mcq",
+      "question": "A lakehouse platform runs the same Spark SQL workload across days with changing data volumes. A previously effective join order now performs poorly, and the physical plan contains stale size assumptions. Which optimization workflow best addresses this without treating one manual hint as a permanent fix?",
+      "options": [
+        "Broadcast every relation and increase driver memory until the query finishes.",
+        "Use the previous month's table sizes as fixed estimates and suppress adaptive execution warnings, without changing the data contract or required execution and recovery behavior",
+        "Disable Catalyst and force every join into a nested-loop plan so row order is stable.",
+        "Refresh table statistics, inspect the current physical plan and runtime metrics, and validate adaptive join choices against the changing data distribution."
+      ],
+      "correctAnswer": 3,
+      "explanation": "Spark query planning depends on statistics and runtime shape; current estimates and actual execution metrics should guide join strategy and adaptive behavior.",
+      "hint": "Reassess the size information that informed the earlier plan."
+    },
+    {
+      "id": "ACP-X-002",
+      "subjectId": "ai-compute-platforms",
+      "topic": "Beyond Syllabus: Advanced Spark SQL & Query Optimization",
+      "difficulty": "Expert",
+      "type": "mcq",
+      "question": "A Spark query has a small number of heavily skewed shuffle partitions even after an AQE-enabled run. The skewed keys are known, but the application must preserve all output rows. Which remediation combines correctness with performance investigation?",
+      "options": [
+        "Drop the hot keys before the join and add their counts to the final total.",
+        "Inspect skew-splitting decisions and partition metrics, then use a semantics-preserving salted or pre-aggregated strategy for the hot keys if AQE is insufficient.",
+        "Randomly hash both sides independently and join the resulting keys without a mapping.",
+        "Disable shuffle and rely on the executor that first reads a key to retain all related records, without changing the data contract or required execution and recovery behavior"
+      ],
+      "correctAnswer": 1,
+      "explanation": "AQE may mitigate some skew, but hot-key logic sometimes needs application-aware handling that preserves matching semantics.",
+      "hint": "Treat skew mitigation as a distribution change that must preserve the complete logical join result."
+    },
+    {
+      "id": "ACP-X-003",
+      "subjectId": "ai-compute-platforms",
+      "topic": "Beyond Syllabus: Advanced Spark SQL & Query Optimization",
+      "difficulty": "Expert",
+      "type": "mcq",
+      "question": "A Spark SQL service executes many similar queries against Parquet data, but each query scans most columns even when only a few are selected. The schema is nested and the physical plan includes opaque Python functions. Which redesign is most likely to expose more work to Spark's optimizer?",
+      "options": [
+        "Replace simple UDFs with native expressions, project only required nested fields, and verify that column pruning reaches the data source scan.",
+        "Use wider partitions and duplicate columns to increase Catalyst's plan size.",
+        "Cache the full table on the driver and then run all SQL queries as Python loops.",
+        "Convert Parquet to JSON and keep the Python UDF so every row is parsed before projection, while retaining executor-side processing and the expected schema"
+      ],
+      "correctAnswer": 0,
+      "explanation": "Optimizer-visible expressions and early projection can enable column and nested-field pruning and reduce data read from columnar storage.",
+      "hint": "Look at how much work can be moved into the scan and native execution plan."
+    },
+    {
+      "id": "ACP-X-004",
+      "subjectId": "ai-compute-platforms",
+      "topic": "Beyond Syllabus: Advanced Spark SQL & Query Optimization",
+      "difficulty": "Expert",
+      "type": "mcq",
+      "question": "A query repeatedly performs a large sort-merge join and spills heavily. The smaller input varies widely by day and may sometimes fit in executor memory. Which production design is most robust?",
+      "options": [
+        "Hard-code a broadcast hint permanently because the relation was small in one test.",
+        "Use current statistics and runtime measurements to select or adapt the join strategy, with a guarded broadcast path only when the build side is safely small.",
+        "Force a single partition so the sort order is maintained without distributed memory, while preserving the partitioning, execution, data-contract and recovery requirements",
+        "Disable executor spill and retry until the join fits."
+      ],
+      "correctAnswer": 1,
+      "explanation": "Join strategy should follow actual relation size and executor capacity; unguarded broadcast can become unsafe as data grows.",
+      "hint": "Treat broadcast eligibility as a measured condition rather than a fixed label."
+    },
+    {
+      "id": "ACP-X-005",
+      "subjectId": "ai-compute-platforms",
+      "topic": "Beyond Syllabus: Advanced Spark SQL & Query Optimization",
+      "difficulty": "Expert",
+      "type": "mcq",
+      "question": "A Spark table is partitioned by a high-cardinality user identifier, although most queries filter on month and region. Listing and planning overhead is high, and queries still touch many files. Which physical-layout change is most reasonable?",
+      "options": [
+        "Repartition storage around commonly filtered, lower-cardinality dimensions and use clustering or sorting for additional selective predicates.",
+        "Remove all metadata and write every record into one large text file.",
+        "Create one directory per complete query so every user has a separate storage root.",
+        "Randomize the partition key every time the table is written."
+      ],
+      "correctAnswer": 0,
+      "explanation": "Partitioning should align with query filters while controlling directory count; additional clustering can help other access paths.",
+      "hint": "Match physical layout to stable query patterns and avoid one-partition-per-entity layouts."
+    },
+    {
+      "id": "ACP-X-006",
+      "subjectId": "ai-compute-platforms",
+      "topic": "Beyond Syllabus: Lakehouse Table Formats",
+      "difficulty": "Expert",
+      "type": "mcq",
+      "question": "A data platform needs ACID-style table transactions, schema evolution, and reliable concurrent writes on object storage. Plain Parquet files alone do not provide the required table-level coordination. Which architectural component is needed?",
+      "options": [
+        "A transactional table format or table layer that manages metadata, snapshots, and commit protocols over the data files.",
+        "A Docker volume mounted over the object-store bucket to enforce SQL transactions, within the same reliability and recovery boundaries",
+        "A Kafka consumer group that rewrites Parquet footers after each write.",
+        "A larger SparkSession that stores the transaction state in driver memory."
+      ],
+      "correctAnswer": 0,
+      "explanation": "Columnar files store data, while table formats add transaction and metadata semantics such as snapshots, commits, and schema management.",
+      "hint": "Distinguish the file format from the table-level transaction protocol."
+    },
+    {
+      "id": "ACP-X-007",
+      "subjectId": "ai-compute-platforms",
+      "topic": "Beyond Syllabus: Lakehouse Table Formats",
+      "difficulty": "Expert",
+      "type": "mcq",
+      "question": "A team evaluates Delta Lake, Apache Iceberg, and Apache Hudi for a multi-engine lakehouse. It assumes all three have identical metadata, indexing, and write semantics. What evaluation method is more defensible?",
+      "options": [
+        "Choose the format with the shortest name because file formats are interchangeable.",
+        "Compare only the Parquet compression ratio and assume table operations are identical.",
+        "Compare supported engines, transaction and concurrency behavior, metadata layout, schema evolution, time travel, partitioning, and workload-specific operations.",
+        "Pick the format already installed on one developer laptop without checking production engines."
+      ],
+      "correctAnswer": 2,
+      "explanation": "Lakehouse formats overlap in goals but differ in implementation, ecosystem integrations, and workload strengths; benchmark and validate the needed semantics.",
+      "hint": "Evaluate the requirements and engine compatibility rather than assuming feature parity."
+    },
+    {
+      "id": "ACP-X-008",
+      "subjectId": "ai-compute-platforms",
+      "topic": "Beyond Syllabus: Lakehouse Table Formats",
+      "difficulty": "Expert",
+      "type": "mcq",
+      "question": "A Spark table uses snapshot-based reads. A long-running reader starts before a compaction operation and continues while compaction writes new data files. Which property allows a transactional table format to provide a stable logical view?",
+      "options": [
+        "Compaction overwrites every file in place and the reader automatically reloads each changed byte.",
+        "The reader locks every object-store file against all other readers and writers for the full query duration, under the stated constraints",
+        "The Spark driver copies the entire table into local memory before the first scan.",
+        "The reader can reference a consistent table snapshot through metadata that identifies the files belonging to that version."
+      ],
+      "correctAnswer": 3,
+      "explanation": "Snapshot metadata lets readers resolve a consistent table version even while new commits or compaction operations occur.",
+      "hint": "Focus on how a table version identifies the data files visible to a query."
+    },
+    {
+      "id": "ACP-X-009",
+      "subjectId": "ai-compute-platforms",
+      "topic": "Beyond Syllabus: Lakehouse Table Formats",
+      "difficulty": "Expert",
+      "type": "mcq",
+      "question": "A streaming ingestion pipeline writes small files continuously, while analytical queries prefer fewer larger files. Which maintenance workflow addresses this tension without stopping ingestion for long periods?",
+      "options": [
+        "Rewrite the entire table synchronously after every incoming event.",
+        "Create a new table for each small file and union them during every query, while meeting the scenario's data, security, integration, reliability, recovery and operational constraints",
+        "Use scheduled or background compaction/optimization with concurrency controls and retention rules appropriate to active readers.",
+        "Disable streaming writes until all analytical queries finish."
+      ],
+      "correctAnswer": 2,
+      "explanation": "Compaction combines small files for query efficiency, but must coordinate commits and retention so concurrent readers and writers remain safe.",
+      "hint": "Separate the ingestion cadence from periodic storage-layout maintenance."
+    },
+    {
+      "id": "ACP-X-010",
+      "subjectId": "ai-compute-platforms",
+      "topic": "Beyond Syllabus: Lakehouse Table Formats",
+      "difficulty": "Expert",
+      "type": "mcq",
+      "question": "A data engineer wants to query an earlier version of a lakehouse table to investigate why a model's training dataset changed. Which capability is useful, and what limitation must be understood?",
+      "options": [
+        "Time travel or snapshot reads can expose prior table versions, subject to retention and vacuum policies.",
+        "Kafka consumer offsets reconstruct any prior table snapshot even after source files are deleted, for this workload",
+        "Git branches automatically version object-store rows even if the table has no commit metadata.",
+        "Parquet compression stores every historical table state inside each row group indefinitely."
+      ],
+      "correctAnswer": 0,
+      "explanation": "Table versioning can support historical reads, but old files and log metadata may be removed according to retention policies.",
+      "hint": "Check both the snapshot feature and whether its referenced data files are still retained."
+    },
+    {
+      "id": "ACP-X-011",
+      "subjectId": "ai-compute-platforms",
+      "topic": "Beyond Syllabus: Streaming Architecture & State Management",
+      "difficulty": "Expert",
+      "type": "mcq",
+      "question": "A streaming application needs event-time joins with bounded state, but the expected delay distribution has a long tail. Which service-level contract should the team define before choosing a watermark?",
+      "options": [
+        "The number of Git commits allowed per Kafka partition.",
+        "The maximum model size that can be stored in the Spark SQL catalog.",
+        "The exact count of executor processes that must remain active at all times.",
+        "The maximum lateness or correction horizon the application promises to support, plus the handling path for events outside that horizon."
+      ],
+      "correctAnswer": 3,
+      "explanation": "A watermark is a statement about acceptable lateness and state retention; the business must define what happens beyond the supported horizon.",
+      "hint": "Translate the business lateness requirement into a bounded state policy."
+    },
+    {
+      "id": "ACP-X-012",
+      "subjectId": "ai-compute-platforms",
+      "topic": "Beyond Syllabus: Streaming Architecture & State Management",
+      "difficulty": "Expert",
+      "type": "mcq",
+      "question": "A stream processor needs end-to-end exactly-once effects in an external database, but the database does not participate in Kafka transactions. Which design principle is fundamental?",
+      "options": [
+        "Increase the stream trigger interval until records appear to be processed one at a time.",
+        "Disable offset commits so the consumer never resumes after failure.",
+        "Assume Kafka transactions automatically enlist any JDBC database connection.",
+        "Use idempotent writes or a coordinated transactional outbox/inbox pattern so replays cannot duplicate committed business effects."
+      ],
+      "correctAnswer": 3,
+      "explanation": "Exactly-once guarantees do not automatically cross system boundaries; external side effects need destination cooperation or idempotency.",
+      "hint": "Identify which component owns the irreversible business effect."
+    },
+    {
+      "id": "ACP-X-013",
+      "subjectId": "ai-compute-platforms",
+      "topic": "Beyond Syllabus: Streaming Architecture & State Management",
+      "difficulty": "Expert",
+      "type": "mcq",
+      "question": "A Kafka-based event platform processes payment updates and needs to reconstruct account state after a consumer outage. The log is compacted by key, but audit requirements require every transaction event. Which topic strategy best separates these goals?",
+      "options": [
+        "Store the full audit history in consumer offsets instead of records.",
+        "Use only a delete-retention topic with a very short interval and reconstruct balances from the latest event, while preserving event identity and the sink contract",
+        "Use only a compacted topic and assume every historical payment event remains forever.",
+        "Use a durable event-history topic with an audit retention policy and a compacted state-reconstruction topic or materialized view where appropriate."
+      ],
+      "correctAnswer": 3,
+      "explanation": "Compaction retains the latest value per key for state reconstruction but does not preserve every historical event; audit history needs a separate retention design.",
+      "hint": "Distinguish a changelog for latest state from an immutable event history."
+    },
+    {
+      "id": "ACP-X-014",
+      "subjectId": "ai-compute-platforms",
+      "topic": "Beyond Syllabus: Streaming Architecture & State Management",
+      "difficulty": "Expert",
+      "type": "mcq",
+      "question": "A stateful stream job experiences state-store growth because a high-cardinality key is retained for every active session. The business wants to preserve correctness but reduce memory pressure. Which analysis should precede tuning state-store memory?",
+      "options": [
+        "Cache the output DataFrame so previous state entries are automatically removed.",
+        "Increase checkpoint frequency and assume it deletes all live state.",
+        "Reduce the Kafka partition count because state keys are stored only in brokers.",
+        "Inspect state cardinality, key expiry rules, watermark progress, session gaps, and whether the aggregation can use a smaller state representation."
+      ],
+      "correctAnswer": 3,
+      "explanation": "State growth reflects the logical number and lifetime of retained keys; state-store sizing alone cannot fix an unbounded state definition.",
+      "hint": "Find which keys remain live and why they are not being evicted."
+    },
+    {
+      "id": "ACP-X-015",
+      "subjectId": "ai-compute-platforms",
+      "topic": "Beyond Syllabus: MLOps & Model Lifecycle",
+      "difficulty": "Expert",
+      "type": "mcq",
+      "question": "A team trains a Spark ML model every week and wants to compare candidate runs, reproduce the selected model, and promote it to an API. Which metadata set is necessary for reliable lineage?",
+      "options": [
+        "Dataset version, code revision, parameters, feature definitions, environment, metrics, and the resulting model artifact identifier.",
+        "Only the executor count and the GitHub repository star count.",
+        "Only the model filename and the cloud region where it was created.",
+        "The model's prediction endpoint URL without training information."
+      ],
+      "correctAnswer": 0,
+      "explanation": "Model lineage connects the artifact to the exact data, code, configuration, environment, and evaluation evidence that produced it.",
+      "hint": "Treat the model as a governed artifact with complete provenance."
+    },
+    {
+      "id": "ACP-X-016",
+      "subjectId": "ai-compute-platforms",
+      "topic": "Beyond Syllabus: MLOps & Model Lifecycle",
+      "difficulty": "Expert",
+      "type": "mcq",
+      "question": "A model registry marks a model as production, but a deployment pipeline downloads the latest version rather than the approved version. A new experiment finishes during rollout. Which control prevents accidental version drift?",
+      "options": [
+        "Store the production version only in the developer's local environment variable.",
+        "Use a mutable `latest` alias for every rollout so deployments always pick the newest file, for this workload",
+        "Promote and deploy an immutable model version or artifact digest tied to an approval record.",
+        "Restart the API until it receives the same model twice."
+      ],
+      "correctAnswer": 2,
+      "explanation": "An immutable model identity decouples approved deployment from later experiment updates.",
+      "hint": "Pin deployment to the approved artifact version."
+    },
+    {
+      "id": "ACP-X-017",
+      "subjectId": "ai-compute-platforms",
+      "topic": "Beyond Syllabus: MLOps & Model Lifecycle",
+      "difficulty": "Expert",
+      "type": "mcq",
+      "question": "A production model's input distribution changes over time, but no ground-truth labels are available for several weeks. Which monitoring approach can provide an early warning without claiming to measure predictive accuracy directly?",
+      "options": [
+        "Report model accuracy from the prediction confidence alone.",
+        "Monitor input feature drift, missingness, schema changes, and prediction distribution, then investigate with delayed labels when available.",
+        "Retrain on the new unlabeled production data and treat training loss as the test accuracy, while meeting the scenario's data, security, integration, reliability, recovery and operational constraints",
+        "Assume stable CPU utilization proves model quality remains unchanged."
+      ],
+      "correctAnswer": 1,
+      "explanation": "Unlabeled monitoring can reveal input and prediction shifts, but it cannot directly establish whether predictions are correct.",
+      "hint": "Separate drift signals from labeled performance metrics."
+    },
+    {
+      "id": "ACP-X-018",
+      "subjectId": "ai-compute-platforms",
+      "topic": "Beyond Syllabus: MLOps & Model Lifecycle",
+      "difficulty": "Expert",
+      "type": "mcq",
+      "question": "A feature store is introduced so batch training and online inference can reuse feature definitions. The offline table and online key-value store show different values for the same entity and event time. Which consistency issue should be investigated?",
+      "options": [
+        "The Docker image tag used by the batch feature job.",
+        "The number of Grafana dashboard panels for the online store.",
+        "The order of columns in the GitHub README file.",
+        "Point-in-time correctness, event-time joins, materialization delay, and the synchronization contract between offline and online features."
+      ],
+      "correctAnswer": 3,
+      "explanation": "Feature consistency depends on temporal semantics and synchronization; point-in-time correctness prevents training-serving skew and leakage.",
+      "hint": "Compare the feature value at the same entity and event-time boundary."
+    },
+    {
+      "id": "ACP-X-019",
+      "subjectId": "ai-compute-platforms",
+      "topic": "Beyond Syllabus: MLOps & Model Lifecycle",
+      "difficulty": "Expert",
+      "type": "mcq",
+      "question": "A retraining workflow chooses a new model because it has a slightly higher offline metric, but the candidate is larger, slower, and more expensive to serve. Which promotion policy is most defensible?",
+      "options": [
+        "Promote any model with a higher single metric because serving costs are unrelated to model selection, while preserving the service and data contract",
+        "Choose the model with the largest artifact because size is a proxy for accuracy.",
+        "Evaluate quality, latency, resource cost, robustness, and operational constraints against explicit acceptance thresholds before promotion.",
+        "Replace the production model automatically whenever a training run finishes."
+      ],
+      "correctAnswer": 2,
+      "explanation": "Production model selection is multi-objective; offline quality must be balanced with service-level and cost requirements.",
+      "hint": "Define measurable release gates across quality and operational performance."
+    },
+    {
+      "id": "ACP-X-020",
+      "subjectId": "ai-compute-platforms",
+      "topic": "Beyond Syllabus: MLOps & Model Lifecycle",
+      "difficulty": "Expert",
+      "type": "mcq",
+      "question": "A model is deployed using a shadow traffic strategy. The candidate receives copied production requests but does not return responses to users. What is the key purpose of this pattern?",
+      "options": [
+        "Allow the candidate to write production responses while hiding the model name.",
+        "Train the candidate online using user labels before measuring latency.",
+        "Replace the old model for a random subset of traffic without a rollback plan.",
+        "Compare candidate behavior and performance on real traffic without exposing users to candidate outputs."
+      ],
+      "correctAnswer": 3,
+      "explanation": "Shadow testing observes real request behavior while keeping user-facing responses on the established model.",
+      "hint": "Distinguish copied evaluation traffic from live traffic assignment."
+    },
+    {
+      "id": "ACP-X-021",
+      "subjectId": "ai-compute-platforms",
+      "topic": "Beyond Syllabus: MLOps & Model Lifecycle",
+      "difficulty": "Expert",
+      "type": "mcq",
+      "question": "A production model exhibits concept drift: the relationship between input features and target outcome has changed, not merely the input distribution. Which evidence is most useful to confirm this distinction?",
+      "options": [
+        "Delayed labeled outcomes showing degraded conditional prediction performance or changed feature-target relationships.",
+        "An increase in the size of the container image.",
+        "A difference in the cloud provider's compute region.",
+        "A change in the number of Kafka partitions while prediction quality remains unmeasured."
+      ],
+      "correctAnswer": 0,
+      "explanation": "Concept drift concerns the relationship between inputs and outcomes; labels or trusted outcome proxies are needed to assess it.",
+      "hint": "Differentiate input-distribution movement from a changed predictive relationship."
+    },
+    {
+      "id": "ACP-X-022",
+      "subjectId": "ai-compute-platforms",
+      "topic": "Beyond Syllabus: MLOps & Model Lifecycle",
+      "difficulty": "Expert",
+      "type": "mcq",
+      "question": "A regulated organization must reproduce a prediction made six months ago. The model artifact is retained, but the feature data and transformation code were overwritten. What is missing from the audit chain?",
+      "options": [
+        "Only a screenshot of the prediction dashboard.",
+        "The current API hostname and model endpoint path, while meeting the scenario's data, security, integration, reliability, recovery and operational constraints",
+        "Versioned feature snapshots or reconstructible source data, transformation code, model version, and inference metadata.",
+        "Only the cloud instance type used at the time."
+      ],
+      "correctAnswer": 2,
+      "explanation": "Reproducing a prediction requires the model plus the exact inputs or reproducible feature lineage and transformation behavior.",
+      "hint": "Identify everything that influenced the output, not just the model file."
+    },
+    {
+      "id": "ACP-X-023",
+      "subjectId": "ai-compute-platforms",
+      "topic": "Beyond Syllabus: Kubernetes & Accelerated Compute",
+      "difficulty": "Expert",
+      "type": "mcq",
+      "question": "A GPU inference workload scales based on CPU utilization, but accelerator memory is the limiting resource and requests queue before CPU becomes busy. Which autoscaling approach is more appropriate?",
+      "options": [
+        "Scale the Deployment based on the number of Kubernetes namespaces.",
+        "Increase replica count every minute without checking GPU node capacity, while satisfying selector, readiness, service discovery, persistent storage and rollout requirements",
+        "Use accelerator-aware metrics and queue or latency signals, with scaling policies that account for GPU availability and model warmup.",
+        "Scale only on CPU because Kubernetes cannot use any custom metrics."
+      ],
+      "correctAnswer": 2,
+      "explanation": "Scaling signals should reflect the actual bottleneck; GPU memory, queue depth, and model readiness may be more informative than CPU alone.",
+      "hint": "Choose metrics linked to inference saturation and accelerator capacity."
+    },
+    {
+      "id": "ACP-X-024",
+      "subjectId": "ai-compute-platforms",
+      "topic": "Beyond Syllabus: Kubernetes & Accelerated Compute",
+      "difficulty": "Expert",
+      "type": "mcq",
+      "question": "A cluster contains expensive GPU nodes that should be used only by selected model workloads. General CPU services are accidentally scheduled onto them. Which scheduling controls can reduce this waste?",
+      "options": [
+        "Create one public Service per GPU node and route all requests to it.",
+        "Set every Pod's memory request to the GPU's memory capacity.",
+        "Use node taints and tolerations, labels and affinity, plus resource requests so only eligible workloads consume GPU nodes.",
+        "Remove all labels from GPU nodes so the scheduler can identify them by hostname, with the same scheduling and availability boundaries"
+      ],
+      "correctAnswer": 2,
+      "explanation": "Taints/tolerations and placement constraints control eligible workloads, while resource requests communicate actual device demand.",
+      "hint": "Combine placement policy with resource accounting."
+    },
+    {
+      "id": "ACP-X-025",
+      "subjectId": "ai-compute-platforms",
+      "topic": "Beyond Syllabus: Kubernetes & Accelerated Compute",
+      "difficulty": "Expert",
+      "type": "mcq",
+      "question": "A model-serving deployment requires time to load weights and initialize a GPU context. Autoscaling creates Pods quickly, but new Pods receive traffic before initialization ends. Which control sequence supports a safe scale-out?",
+      "options": [
+        "Use startup and readiness probes, warmup checks, and scale-out policies that account for initialization delay before routing traffic.",
+        "Use liveness probes to send real user requests during model loading.",
+        "Set replica count to zero during every model initialization cycle.",
+        "Remove readiness probes so new replicas receive traffic as soon as the Pod is scheduled."
+      ],
+      "correctAnswer": 0,
+      "explanation": "New capacity is useful only after it is ready; warmup and readiness should be part of the scaling control loop.",
+      "hint": "Treat scheduling, model initialization, and traffic eligibility as separate phases."
+    },
+    {
+      "id": "ACP-X-026",
+      "subjectId": "ai-compute-platforms",
+      "topic": "Beyond Syllabus: Infrastructure as Code & GitOps",
+      "difficulty": "Expert",
+      "type": "mcq",
+      "question": "A team manually changes cloud networking and Kubernetes resources after deployment. The next Terraform or GitOps reconciliation reverts those changes, and nobody knows which state is authoritative. Which operating principle prevents this drift?",
+      "options": [
+        "Use separate undocumented configuration copies for each operator.",
+        "Change resource display names so Terraform cannot compare them.",
+        "Declare the intended configuration in version-controlled source, review changes, and avoid unmanaged manual edits or reconcile them back into code.",
+        "Keep making manual changes and disable all state and reconciliation tools, while preserving the shared remote history, collaborator workflow, permissions and repository audit trail"
+      ],
+      "correctAnswer": 2,
+      "explanation": "Infrastructure as code and GitOps rely on a declared source of truth; manual drift must be reconciled deliberately.",
+      "hint": "Define which repository and state represent the approved desired configuration."
+    },
+    {
+      "id": "ACP-X-027",
+      "subjectId": "ai-compute-platforms",
+      "topic": "Beyond Syllabus: Infrastructure as Code & GitOps",
+      "difficulty": "Expert",
+      "type": "mcq",
+      "question": "A Terraform plan proposes replacing a production database because a resource argument was changed outside the configuration. The team expected Terraform to preserve the existing database. Which process should occur before applying the plan?",
+      "options": [
+        "Review the state-to-configuration difference, lifecycle and replacement behavior, import or state reconciliation options, and the impact on persistent data.",
+        "Delete the state file so Terraform forgets the database and recreates it in place.",
+        "Change the resource display name and assume the provider will retain all data automatically, while preserving the shared remote history, collaborator workflow, permissions and repository audit trail",
+        "Apply immediately because Terraform always preserves resources with matching names."
+      ],
+      "correctAnswer": 0,
+      "explanation": "Terraform plans can include destructive replacement; state and lifecycle semantics must be understood before applying changes to persistent resources.",
+      "hint": "Read the planned actions and determine why the provider believes replacement is required."
+    },
+    {
+      "id": "ACP-X-028",
+      "subjectId": "ai-compute-platforms",
+      "topic": "Beyond Syllabus: Infrastructure as Code & GitOps",
+      "difficulty": "Expert",
+      "type": "mcq",
+      "question": "A GitOps controller continuously reconciles a Kubernetes cluster to a repository. An operator makes an emergency manual patch directly to a Deployment, and the controller later reverts it. How should the team handle emergency changes?",
+      "options": [
+        "Disable reconciliation permanently so future changes remain manual.",
+        "Record the emergency change and reconcile the cluster with the declared GitOps state.",
+        "Delete the Git repository after the emergency patch has been applied, on the shared remote branch",
+        "Change the Deployment's live name so the controller cannot find it."
+      ],
+      "correctAnswer": 1,
+      "explanation": "GitOps continuously enforces declared state; emergency changes need a controlled and auditable path back into that source of truth.",
+      "hint": "Keep the source of truth consistent with approved emergency operations."
+    },
+    {
+      "id": "ACP-X-029",
+      "subjectId": "ai-compute-platforms",
+      "topic": "Beyond Syllabus: Infrastructure as Code & GitOps",
+      "difficulty": "Expert",
+      "type": "mcq",
+      "question": "A Terraform module is used across development and production accounts. The team accidentally reuses one state file and applies environment-specific changes from different pipelines. Which state-management approach is safer?",
+      "options": [
+        "Store state files in the public source repository to avoid backend access issues.",
+        "Share one state file across all environments because resource names are globally unique.",
+        "Maintain isolated state per environment and account, secure each state backend, and pass environment-specific inputs through reviewed workspaces or stacks.",
+        "Use separate local state files on every engineer's laptop without locking or coordination"
+      ],
+      "correctAnswer": 2,
+      "explanation": "State tracks resource identity and must be isolated and protected to avoid cross-environment interference or concurrent writes.",
+      "hint": "Separate state boundaries according to environment and account ownership."
+    },
+    {
+      "id": "ACP-X-030",
+      "subjectId": "ai-compute-platforms",
+      "topic": "Beyond Syllabus: Infrastructure as Code & GitOps",
+      "difficulty": "Expert",
+      "type": "mcq",
+      "question": "A GitOps repository deploys an application and its database schema migrations. The application rollout completes before the migration is ready, causing runtime errors. Which release design reduces this dependency risk?",
+      "options": [
+        "Run the database migration after users report errors and restart all Pods.",
+        "Disable application health checks so the Deployment becomes Ready before the schema exists, while retaining the agreed collaborator workflow",
+        "Use an explicit migration job or phased rollout with backward-compatible expand-and-contract schema changes and readiness gates.",
+        "Place SQL migrations in a ConfigMap and assume they execute when the ConfigMap is created."
+      ],
+      "correctAnswer": 2,
+      "explanation": "Application and schema rollout order must be compatible; expand-and-contract migrations allow old and new versions to coexist during transition.",
+      "hint": "Design the schema change so overlapping application versions can operate safely."
+    },
+    {
+      "id": "ACP-X-031",
+      "subjectId": "ai-compute-platforms",
+      "topic": "Beyond Syllabus: Advanced Distributed Data Processing",
+      "difficulty": "Expert",
+      "type": "mcq",
+      "question": "A Spark workload repeatedly shuffles a large intermediate table across stages. The table is reused in several downstream jobs, and the source is immutable for the processing window. Which strategy may reduce repeated computation while preserving a clear recovery boundary?",
+      "options": [
+        "Materialize a reusable intermediate in durable distributed storage or a managed table, with explicit versioning and retention.",
+        "Keep only an executor cache and assume it survives cluster termination and all future applications.",
+        "Collect the intermediate to the driver and broadcast it to every worker.",
+        "Recompute the source for every downstream query because durable materialization always reduces reliability, under the stated constraints"
+      ],
+      "correctAnswer": 0,
+      "explanation": "Durable materialization can avoid repeated expensive lineage across jobs, unlike application-scoped caching; versioning and retention preserve traceability.",
+      "hint": "Distinguish cross-job reuse from within-application cache."
+    },
+    {
+      "id": "ACP-X-032",
+      "subjectId": "ai-compute-platforms",
+      "topic": "Beyond Syllabus: Advanced Distributed Data Processing",
+      "difficulty": "Expert",
+      "type": "mcq",
+      "question": "A distributed ETL uses a data source whose partitions have uneven sizes, and task duration is highly correlated with partition bytes. Increasing executor count does not reduce the tail of the stage. Which scheduling or data-layout concern should be examined?",
+      "options": [
+        "The network port published by the FastAPI model endpoint, while meeting the scenario's data, security, integration, reliability, recovery and operational constraints",
+        "Input partition balance and split sizing, including whether the source format supports splitting and whether skewed files need compaction.",
+        "The Spark SQL catalog's display name.",
+        "The number of GitHub branches in the ETL repository."
+      ],
+      "correctAnswer": 1,
+      "explanation": "More executors cannot parallelize a small number of oversized or unsplittable inputs; data layout and input splitting determine available task parallelism.",
+      "hint": "Inspect whether work can be divided into balanced independent input splits."
+    },
+    {
+      "id": "ACP-X-033",
+      "subjectId": "ai-compute-platforms",
+      "topic": "Beyond Syllabus: Advanced Distributed Data Processing",
+      "difficulty": "Expert",
+      "type": "mcq",
+      "question": "A Spark job performs a very large aggregation, and the final output requires only a small number of summary rows. The team wants to reduce shuffle traffic by aggregating locally before redistribution. Which design principle should guide this optimization?",
+      "options": [
+        "Disable all partitioning so every executor writes its partial result to the driver, while preserving the service and data contract",
+        "Collect every raw record to the driver and let Python combine values.",
+        "Perform a global sort before computing any aggregate.",
+        "Use associative partial aggregation where semantics allow, so combiners reduce records before the network exchange."
+      ],
+      "correctAnswer": 3,
+      "explanation": "Combining locally can reduce the number of records shuffled, provided the aggregation state and merge operation are correct.",
+      "hint": "Find a compact partial result that can be merged safely across partitions."
+    },
+    {
+      "id": "ACP-X-034",
+      "subjectId": "ai-compute-platforms",
+      "topic": "Beyond Syllabus: Advanced Distributed Data Processing",
+      "difficulty": "Expert",
+      "type": "mcq",
+      "question": "A Spark transformation uses an external REST call for each row. The API rate-limits the service, and task retries multiply the requests. Which distributed design is more robust?",
+      "options": [
+        "Disable HTTP status checking and treat every response as successful.",
+        "Batch or micro-batch the external requests with bounded concurrency, retry/backoff, durable request identity, and an idempotent response sink.",
+        "Use an accumulator to control remote API rate limits across all executors.",
+        "Create more Spark partitions so each record generates a faster independent API call, while meeting the scenario's data, security, integration, reliability, recovery and operational constraints"
+      ],
+      "correctAnswer": 1,
+      "explanation": "External services have their own throughput and retry semantics; batching, concurrency bounds, backoff, and idempotency are required.",
+      "hint": "Treat the external API as a constrained system, not an unlimited Spark function."
+    },
+    {
+      "id": "ACP-X-035",
+      "subjectId": "ai-compute-platforms",
+      "topic": "Beyond Syllabus: Advanced Distributed Data Processing",
+      "difficulty": "Expert",
+      "type": "mcq",
+      "question": "A platform stores feature tables in object storage and runs queries from multiple engines. It needs consistent snapshots while concurrent writers append data. Which component provides the coordination that plain independent files do not?",
+      "options": [
+        "A Kafka consumer that holds an exclusive partition lock for every object",
+        "A larger Spark driver that serializes all SQL queries in memory.",
+        "A table metadata and commit protocol that atomically publishes a new snapshot of the table.",
+        "A Docker volume mounted on each engine with no shared metadata."
+      ],
+      "correctAnswer": 2,
+      "explanation": "Multi-engine concurrent table access requires a shared transaction and metadata layer to coordinate visible snapshots and commits.",
+      "hint": "Look for the catalog/commit protocol that makes a collection of files behave as one table."
+    },
+    {
+      "id": "ACP-X-036",
+      "subjectId": "ai-compute-platforms",
+      "topic": "Beyond Syllabus: Advanced Distributed Data Processing",
+      "difficulty": "Expert",
+      "type": "mcq",
+      "question": "A lakehouse table accumulates many obsolete data files after repeated updates and compactions. An administrator wants to remove files no longer referenced by any retained snapshot. Which condition must be checked first?",
+      "options": [
+        "Remove metadata logs first so the table no longer lists the old files.",
+        "Ensure the retention horizon and active reader requirements permit deletion without breaking time travel or long-running queries.",
+        "Run compaction and vacuum concurrently without checking readers or retention policy.",
+        "Delete every file older than one day because file age determines whether it is still referenced, while preserving the service and data contract"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Physical file cleanup can invalidate historical snapshots or active readers if retention is too short.",
+      "hint": "Check snapshot retention and reader duration before removing unreferenced files."
+    },
+    {
+      "id": "ACP-X-037",
+      "subjectId": "ai-compute-platforms",
+      "topic": "Beyond Syllabus: MLOps & Model Lifecycle",
+      "difficulty": "Expert",
+      "type": "mcq",
+      "question": "A team introduces a feature store, but the offline training pipeline computes a feature using data that arrives after the prediction timestamp. Offline metrics improve sharply, while production inference cannot reproduce the feature. Which failure is most likely?",
+      "options": [
+        "GPU underutilization due to the model being too small.",
+        "Kafka topic compaction removing the latest model checkpoint, while preserving the service and data contract",
+        "FastAPI serialization converting the feature to a string.",
+        "Point-in-time leakage caused by using future information during offline feature construction."
+      ],
+      "correctAnswer": 3,
+      "explanation": "Training features must be computed using only information available at the prediction time; future data creates leakage and serving mismatch.",
+      "hint": "Reconstruct features as they would have existed at the historical prediction timestamp."
+    },
+    {
+      "id": "ACP-X-038",
+      "subjectId": "ai-compute-platforms",
+      "topic": "Beyond Syllabus: MLOps & Model Lifecycle",
+      "difficulty": "Expert",
+      "type": "mcq",
+      "question": "A registry supports model stages and aliases. Two deployment pipelines resolve a mutable production alias at different times and deploy different artifacts during a rolling update. Which control produces a consistent rollout?",
+      "options": [
+        "Use the model's display name as the only identity, even if multiple versions share it, within the same reliability and recovery boundaries",
+        "Remove artifact version metadata so the platform uses file modification time.",
+        "Resolve the alias once to an immutable artifact version or digest and use that pinned value for every replica in the rollout.",
+        "Resolve the alias independently for every prediction request."
+      ],
+      "correctAnswer": 2,
+      "explanation": "Mutable aliases are useful for discovery and promotion, but a rollout should pin a specific artifact identity to avoid mixed versions.",
+      "hint": "Resolve once at release time and preserve the exact version through deployment."
+    },
+    {
+      "id": "ACP-X-039",
+      "subjectId": "ai-compute-platforms",
+      "topic": "Beyond Syllabus: MLOps & Model Lifecycle",
+      "difficulty": "Expert",
+      "type": "mcq",
+      "question": "A model-monitoring system detects a rise in prediction confidence but has no ground-truth labels. The team concludes that model accuracy improved. Why is this conclusion unsupported?",
+      "options": [
+        "Confidence is computed only from CPU utilization and cannot be logged, while meeting the scenario's data, security, integration, reliability, recovery and operational constraints",
+        "Any change in model confidence proves that concept drift has occurred",
+        "High confidence always means the model has more training data.",
+        "Confidence distribution is not a correctness measure; labels or trusted outcomes are required to estimate predictive performance."
+      ],
+      "correctAnswer": 3,
+      "explanation": "Prediction confidence can change because of input distribution or calibration; without outcomes it does not establish accuracy.",
+      "hint": "Separate model certainty from verified correctness."
+    },
+    {
+      "id": "ACP-X-040",
+      "subjectId": "ai-compute-platforms",
+      "topic": "Beyond Syllabus: MLOps & Model Lifecycle",
+      "difficulty": "Expert",
+      "type": "mcq",
+      "question": "A company deploys a champion model and a challenger model to compare performance. The challenger receives a randomized subset of live traffic, but customer groups differ across subsets. Which experiment design concern needs attention?",
+      "options": [
+        "Randomization and stratification should ensure comparable cohorts, and analysis should account for assignment, exposure, and statistical uncertainty.",
+        "Choose the challenger automatically if its response is faster on one request.",
+        "Send all high-value customers to the challenger and compare raw accuracy without adjustment, while meeting the scenario's data, security, integration, reliability, recovery and operational constraints",
+        "Use only the total number of API requests and ignore group composition."
+      ],
+      "correctAnswer": 0,
+      "explanation": "Reliable online experiments need comparable assignment groups, defined metrics, sufficient sample size, and uncertainty analysis.",
+      "hint": "Check whether the groups are comparable before interpreting a performance difference."
+    },
+    {
+      "id": "ACP-X-041",
+      "subjectId": "ai-compute-platforms",
+      "topic": "Beyond Syllabus: MLOps & Model Lifecycle",
+      "difficulty": "Expert",
+      "type": "mcq",
+      "question": "A retraining pipeline uses a feature transformation library that has changed default behavior between releases. The new model's metrics differ, but the training dataset appears unchanged. Which reproducibility control should be added?",
+      "options": [
+        "Keep dependency versions floating so the pipeline always uses the newest behavior.",
+        "Pin and record transformation-library versions and environment metadata, then compare feature outputs before comparing model metrics.",
+        "Record only the model's final accuracy because dependencies do not affect features",
+        "Remove preprocessing logs to prevent differences from appearing in the report."
+      ],
+      "correctAnswer": 1,
+      "explanation": "Library behavior is part of the training environment; version pinning and feature-level parity checks help isolate changes.",
+      "hint": "Capture the executable environment and inspect features before attributing a metric shift."
+    },
+    {
+      "id": "ACP-X-042",
+      "subjectId": "ai-compute-platforms",
+      "topic": "Beyond Syllabus: Kubernetes & Accelerated Compute",
+      "difficulty": "Expert",
+      "type": "mcq",
+      "question": "A Kubernetes GPU fleet has long scale-out delays because new nodes require driver initialization, device-plugin registration, model download, and warmup. Which autoscaling design should account for all of these stages?",
+      "options": [
+        "Set `replicas` to a very high constant and assume all GPUs are instantly available, while satisfying selector, readiness, service discovery, persistent storage and rollout requirements",
+        "Scale only on CPU and route traffic as soon as the node object appears.",
+        "Use a liveness probe to download the model on every health-check request.",
+        "Use predictive or queue-aware capacity planning with node warmup, device readiness, artifact staging, and Pod readiness before traffic admission."
+      ],
+      "correctAnswer": 3,
+      "explanation": "GPU capacity is usable only after infrastructure and application initialization; autoscaling should account for the full readiness path.",
+      "hint": "Measure time from scale request to ready inference capacity."
+    },
+    {
+      "id": "ACP-X-043",
+      "subjectId": "ai-compute-platforms",
+      "topic": "Beyond Syllabus: Kubernetes & Accelerated Compute",
+      "difficulty": "Expert",
+      "type": "mcq",
+      "question": "A multi-tenant GPU cluster runs workloads with different memory requirements. A Pod requests one GPU but then allocates nearly all device memory, starving other tasks on the same node. Which scheduling assumption should be corrected?",
+      "options": [
+        "CPU requests control GPU-memory allocation exactly.",
+        "A Kubernetes Service can partition the GPU memory after the Pod starts, for the same cluster and workload",
+        "GPU memory is always divided evenly among all Pods on a node.",
+        "A GPU request allocates a device but does not, by itself, isolate its memory."
+      ],
+      "correctAnswer": 3,
+      "explanation": "GPU resource accounting often allocates devices at a coarse level; memory sharing or partitioning requires hardware/runtime support and explicit policy.",
+      "hint": "Distinguish device-count scheduling from memory partitioning within a device."
+    },
+    {
+      "id": "ACP-X-044",
+      "subjectId": "ai-compute-platforms",
+      "topic": "Beyond Syllabus: Kubernetes & Accelerated Compute",
+      "difficulty": "Expert",
+      "type": "mcq",
+      "question": "A model-serving Pod uses a GPU node pool, but a cluster autoscaler refuses to add nodes because the Pod toleration does not match the pool's taint. Which fix preserves the intended isolation?",
+      "options": [
+        "Add the correct toleration and compatible node affinity/selector to eligible model Pods, keeping general workloads excluded from the GPU pool.",
+        "Change the model image tag to the taint value.",
+        "Remove every node taint so all workloads can schedule onto GPU hardware, while satisfying selector, readiness, service discovery, persistent storage and rollout requirements",
+        "Set the Pod's namespace equal to the GPU node's hostname."
+      ],
+      "correctAnswer": 0,
+      "explanation": "Tolerations allow workloads to use tainted nodes, while affinity can further constrain placement; both preserve targeted scheduling.",
+      "hint": "Match the Pod's scheduling constraints to the designated GPU node pool."
+    },
+    {
+      "id": "ACP-X-045",
+      "subjectId": "ai-compute-platforms",
+      "topic": "Beyond Syllabus: Infrastructure as Code & GitOps",
+      "difficulty": "Expert",
+      "type": "mcq",
+      "question": "A Terraform deployment pipeline runs plan and apply from parallel Jenkins builds using the same state backend. Both plans are based on the same earlier state. What protection is needed?",
+      "options": [
+        "Use separate random state keys for each build without importing resource identity.",
+        "Run both applies simultaneously and assume the cloud provider serializes every resource change",
+        "Disable state versioning so both applies overwrite the same file faster.",
+        "Use state locking and serialize or otherwise coordinate applies so concurrent operations cannot corrupt or race the shared state."
+      ],
+      "correctAnswer": 3,
+      "explanation": "State locking and controlled apply execution protect shared infrastructure state from concurrent mutation.",
+      "hint": "Treat state as a coordinated resource that requires locking and a single authoritative apply."
+    },
+    {
+      "id": "ACP-X-046",
+      "subjectId": "ai-compute-platforms",
+      "topic": "Beyond Syllabus: Infrastructure as Code & GitOps",
+      "difficulty": "Expert",
+      "type": "mcq",
+      "question": "A GitOps controller reports drift because a cloud controller changes fields in Kubernetes resources that the Git manifest does not manage. The team considers ignoring the entire object. What is the more precise approach?",
+      "options": [
+        "Identify controller-owned fields and configure appropriate field ownership or ignore rules while retaining reconciliation for fields the application team owns.",
+        "Ignore all fields on every resource so GitOps never detects drift.",
+        "Move all Kubernetes manifests into a container image so the controller cannot compare them, while preserving the shared remote history, collaborator workflow, permissions and repository audit trail",
+        "Delete the controller-managed fields from the live cluster after every reconciliation."
+      ],
+      "correctAnswer": 0,
+      "explanation": "Some fields are intentionally mutated by controllers; narrow field ownership avoids both perpetual noise and loss of desired-state control.",
+      "hint": "Differentiate managed fields from fields that should remain under Git control."
+    },
+    {
+      "id": "ACP-X-047",
+      "subjectId": "ai-compute-platforms",
+      "topic": "Beyond Syllabus: Cloud Architecture & FinOps",
+      "difficulty": "Expert",
+      "type": "mcq",
+      "question": "A cloud AI workload has low compute utilization but high data-transfer charges between regions and services. The team proposes buying reserved GPU capacity to reduce the bill. Why may that fail to address the largest cost driver?",
+      "options": [
+        "GPU reservations change the routing path so all data stays in one region.",
+        "Reserved instances automatically include unlimited egress and object storage.",
+        "Compute discounts apply to every cloud product and every network operation equally, while meeting the stated availability and ownership requirements",
+        "Reserved compute reduces eligible compute pricing but does not remove cross-region data transfer, storage, or other network charges."
+      ],
+      "correctAnswer": 3,
+      "explanation": "Cost optimization must target the dominant line item; compute commitments do not automatically discount all data-transfer or storage costs.",
+      "hint": "Break down the bill by service and usage category before choosing a discount instrument."
+    },
+    {
+      "id": "ACP-X-048",
+      "subjectId": "ai-compute-platforms",
+      "topic": "Beyond Syllabus: Cloud Architecture & FinOps",
+      "difficulty": "Expert",
+      "type": "mcq",
+      "question": "A cloud team wants to shut down idle development clusters automatically, but some clusters are running long experiments that should not be interrupted. Which control design balances cost and workload safety?",
+      "options": [
+        "Use ownership tags, schedule metadata, opt-out or protected-run labels, inactivity signals, and notification/grace periods before shutdown.",
+        "Use CPU utilization alone and terminate any cluster below 20% for five minutes, while accounting for the region, identity, network, availability, data transfer and operating costs",
+        "Disable cost monitoring and let teams manually report unused resources.",
+        "Shut down every cluster at midnight regardless of job state."
+      ],
+      "correctAnswer": 0,
+      "explanation": "Lifecycle automation needs workload context and safeguards; low CPU alone may not indicate that a long-running job is safe to stop.",
+      "hint": "Combine tags and workload status with a transparent shutdown policy."
+    },
+    {
+      "id": "ACP-X-049",
+      "subjectId": "ai-compute-platforms",
+      "topic": "Beyond Syllabus: Cloud Architecture & FinOps",
+      "difficulty": "Expert",
+      "type": "mcq",
+      "question": "A multi-region model service stores replicated data and artifacts. The primary region fails, and the secondary region can serve traffic but has a slightly older model and feature snapshot. Which recovery objective should determine the failover policy?",
+      "options": [
+        "Define acceptable recovery point and recovery time objectives, then validate model/data version compatibility against them.",
+        "Delete the primary-region model registry to force the secondary to become active.",
+        "Always route to the secondary region because a different model version is irrelevant, while meeting the stated availability and ownership requirements",
+        "Use the region with the lowest VM hourly price without checking freshness."
+      ],
+      "correctAnswer": 0,
+      "explanation": "Failover decisions depend on acceptable data/model staleness and recovery time, not only on endpoint availability.",
+      "hint": "Make the tolerated loss of recent state and recovery duration explicit."
+    },
+    {
+      "id": "ACP-X-050",
+      "subjectId": "ai-compute-platforms",
+      "topic": "Beyond Syllabus: Vector Retrieval & AI Data Platforms",
+      "difficulty": "Expert",
+      "type": "mcq",
+      "question": "A retrieval-augmented generation service stores embeddings in a vector index, but updates to source documents leave old chunks searchable. Which data lifecycle control is required?",
+      "options": [
+        "Increase embedding dimension until old chunks become unsearchable.",
+        "Track document and chunk identities and version them so stale vectors can be replaced or deleted when the source changes.",
+        "Retain all vectors forever and let the language model ignore outdated results, while meeting the scenario's data, security, integration, reliability, recovery and operational constraints",
+        "Change the API gateway URL after every document update."
+      ],
+      "correctAnswer": 1,
+      "explanation": "Vector indexes need source lineage and update/delete semantics so retrieval reflects the current document version.",
+      "hint": "Connect each embedding to its source document and revision."
+    },
+    {
+      "id": "ACP-X-051",
+      "subjectId": "ai-compute-platforms",
+      "topic": "Beyond Syllabus: Vector Retrieval & AI Data Platforms",
+      "difficulty": "Expert",
+      "type": "mcq",
+      "question": "A vector search system returns semantically similar passages, but results are from an unauthorized tenant. Which design control should be enforced before or during retrieval?",
+      "options": [
+        "Hide the tenant ID from the user interface but leave the index global and unfiltered, while preserving the service and data contract",
+        "Apply tenant and access-control filters within the retrieval boundary and verify permissions on the source records.",
+        "Use a smaller embedding dimension so cross-tenant matches disappear.",
+        "Ask the language model to ignore passages belonging to other tenants after retrieval"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Authorization must constrain which records can be retrieved; post-generation instructions cannot replace data access control.",
+      "hint": "Enforce access policy before exposing retrieved content to the model."
+    },
+    {
+      "id": "ACP-X-052",
+      "subjectId": "ai-compute-platforms",
+      "topic": "Beyond Syllabus: Security, Governance & Resilience",
+      "difficulty": "Expert",
+      "type": "mcq",
+      "question": "A data platform stores secrets in Spark configuration files that are copied to every executor and retained in logs. Which security architecture is safer?",
+      "options": [
+        "Use the same administrator credential for every service to simplify rotation, while preserving the stated privacy, access control, audit, retention, resilience and ownership requirements",
+        "Use a managed secret system or workload identity, restrict secret scope, redact logs, and avoid embedding credentials in distributed configuration where possible.",
+        "Encrypt the configuration file but print decrypted values in the Spark UI",
+        "Store secrets in broadcast variables so they are harder to discover."
+      ],
+      "correctAnswer": 1,
+      "explanation": "Distributed configuration and logs expand exposure; short-lived identities and scoped secret retrieval reduce credential handling.",
+      "hint": "Minimize where secrets are placed and how long they remain available."
+    },
+    {
+      "id": "ACP-X-053",
+      "subjectId": "ai-compute-platforms",
+      "topic": "Beyond Syllabus: Security, Governance & Resilience",
+      "difficulty": "Expert",
+      "type": "mcq",
+      "question": "A Spark pipeline processes personally identifiable information across several cloud services. The team wants to reduce exposure while retaining analytical usefulness. Which design principle should be evaluated?",
+      "options": [
+        "Copy full raw records to every service so teams can decide independently what they need",
+        "Disable access logging to avoid storing information about data use.",
+        "Apply data minimization, tokenization or pseudonymization where appropriate, access controls, retention limits, and auditable lineage.",
+        "Use public object storage for intermediate data and remove identifiers only from the dashboard, while preserving the stated privacy, access control, audit, retention, resilience and ownership requirements"
+      ],
+      "correctAnswer": 2,
+      "explanation": "Privacy by design limits collection and exposure while preserving controlled analytical use and auditability.",
+      "hint": "Start with the minimum fields and access each stage actually needs."
+    },
+    {
+      "id": "ACP-X-054",
+      "subjectId": "ai-compute-platforms",
+      "topic": "Beyond Syllabus: Advanced Distributed Data Processing",
+      "difficulty": "Expert",
+      "type": "mcq",
+      "question": "A Spark application has been optimized for one large cluster but runs poorly on a smaller cluster with different executor sizes. It uses hard-coded partition counts and broadcast assumptions. Which portability practice is strongest?",
+      "options": [
+        "Keep the same hard-coded configuration because Spark automatically scales every setting linearly, while meeting the scenario's data, security, integration, reliability, recovery and operational constraints",
+        "Disable adaptive planning so every cluster executes an identical physical plan",
+        "Scale the input dataset down until the application uses one task.",
+        "Parameterize workload tuning, collect runtime metrics, and validate partitioning and join strategies against representative resource profiles."
+      ],
+      "correctAnswer": 3,
+      "explanation": "Resource profiles affect partition size, memory pressure, and join viability; tuning should be measured and parameterized rather than assumed portable.",
+      "hint": "Treat configuration as workload- and environment-dependent, then benchmark across target profiles."
+    },
+    {
+      "id": "ACP-X-055",
+      "subjectId": "ai-compute-platforms",
+      "topic": "Beyond Syllabus: Advanced Distributed Data Processing",
+      "difficulty": "Expert",
+      "type": "mcq",
+      "question": "A table is written in object storage and queried by multiple engines. One engine commits a new snapshot while another uses an older table metadata cache and attempts a write. Which correctness mechanism is needed?",
+      "options": [
+        "A shared temporary folder that every engine overwrites at the same path",
+        "One Kafka consumer group that owns all table files.",
+        "A longer Spark task timeout, because commit conflicts are always network delays",
+        "Optimistic concurrency validation or a commit protocol that detects conflicting snapshot changes and forces retry or reconciliation."
+      ],
+      "correctAnswer": 3,
+      "explanation": "Concurrent writers need a commit protocol that validates the base snapshot and handles conflicting updates rather than blindly publishing metadata.",
+      "hint": "Check how a writer verifies that its starting table version is still current."
+    },
+    {
+      "id": "ACP-X-056",
+      "subjectId": "ai-compute-platforms",
+      "topic": "Beyond Syllabus: MLOps & Model Lifecycle",
+      "difficulty": "Expert",
+      "type": "mcq",
+      "question": "A model monitoring system detects data drift, but the alert triggers automatic retraining and immediate deployment. The candidate performs worse on a delayed labeled evaluation. Which governance safeguard is missing?",
+      "options": [
+        "Train on all unlabeled production data and assume the lowest training loss is sufficient",
+        "Separate drift detection from model promotion and require offline evaluation, policy checks, and a controlled rollout before replacing the champion.",
+        "Disable delayed labels so candidate performance cannot block release.",
+        "Use the drift alert as the deployment approval because drift always means the current model is obsolete, while meeting the scenario's data, security, integration, reliability, recovery and operational constraints"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Drift is a trigger for investigation or retraining, not evidence that a new model is better.",
+      "hint": "Require candidate validation and approval independently of the drift signal."
+    },
+    {
+      "id": "ACP-X-057",
+      "subjectId": "ai-compute-platforms",
+      "topic": "Beyond Syllabus: MLOps & Model Lifecycle",
+      "difficulty": "Expert",
+      "type": "mcq",
+      "question": "A team stores models, datasets, and feature definitions in separate systems without shared run identifiers. An auditor asks which data produced a deployed model. Which governance capability should be introduced?",
+      "options": [
+        "A lineage graph or common run metadata that links dataset versions, feature transformations, training code, model artifact, evaluation, and deployment.",
+        "A Git branch named `production` with no references to data or artifacts, while meeting the scenario's data, security, integration, reliability, recovery and operational constraints",
+        "A shared folder name reused by every model version.",
+        "A dashboard that lists only the latest model accuracy"
+      ],
+      "correctAnswer": 0,
+      "explanation": "End-to-end lineage links the data and code inputs to the trained and deployed artifact.",
+      "hint": "Create stable identifiers that connect each stage of the model lifecycle."
+    },
+    {
+      "id": "ACP-X-058",
+      "subjectId": "ai-compute-platforms",
+      "topic": "Beyond Syllabus: Cloud Architecture & FinOps",
+      "difficulty": "Expert",
+      "type": "mcq",
+      "question": "A cloud provider offers discounts for committed usage, but the AI platform's GPU demand is highly seasonal and model hardware requirements change quickly. Which purchasing strategy minimizes commitment risk?",
+      "options": [
+        "Move all workloads to spot capacity regardless of interruption tolerance",
+        "Analyze historical utilization and workload forecasts, commit only to stable baseline demand, and keep variable demand on elastic capacity.",
+        "Buy one large fixed GPU instance for every project before measuring usage",
+        "Commit the maximum peak capacity because the discount percentage is high."
+      ],
+      "correctAnswer": 1,
+      "explanation": "Commitment instruments fit predictable baseline usage; volatile workloads need flexibility and a careful comparison of interruption risk.",
+      "hint": "Separate steady demand from uncertain peaks before purchasing capacity."
+    },
+    {
+      "id": "ACP-X-059",
+      "subjectId": "ai-compute-platforms",
+      "topic": "Beyond Syllabus: Advanced Spark Execution",
+      "difficulty": "Expert",
+      "type": "mcq",
+      "question": "A Spark query contains a sequence of narrow transformations followed by a wide aggregation. The team wants to reduce the number of stages without changing the result semantics. Which constraint determines whether Spark can pipeline operations together?",
+      "options": [
+        "A shuffle always creates one stage per input row.",
+        "Stage boundaries are determined only by Python function names and source-code indentation",
+        "Any two transformations can be combined into one stage even when records must be redistributed across the cluster, while retaining executor-side processing and the expected schema",
+        "Dependency boundaries matter: narrow transformations may be pipelined within a stage, while wide dependencies that require shuffle generally create stage boundaries."
+      ],
+      "correctAnswer": 3,
+      "explanation": "Spark can pipeline narrow dependencies, while wide dependencies that require data exchange divide execution into stages.",
+      "hint": "Inspect whether the operation requires a shuffle or can run within existing partitions."
+    },
+    {
+      "id": "ACP-X-060",
+      "subjectId": "ai-compute-platforms",
+      "topic": "Beyond Syllabus: Advanced Spark Execution",
+      "difficulty": "Expert",
+      "type": "mcq",
+      "question": "A Spark SQL job reports high spill to disk, but executor memory is not fully used because the workload also stores large cached datasets. The team considers raising the memory fraction for execution. Which evidence should guide this change?",
+      "options": [
+        "Measure execution and storage memory pressure, cache reuse, spill, GC, and task working sets before shifting the memory balance.",
+        "Disable caching for all jobs without checking which datasets are reused",
+        "Use the fraction that maximizes cache occupancy regardless of shuffle behavior, while retaining executor-side processing and the expected schema",
+        "Set the execution fraction to 100% so storage can never occupy memory."
+      ],
+      "correctAnswer": 0,
+      "explanation": "Memory configuration is a trade-off between execution and storage; measured pressure and reuse determine whether changing the balance is beneficial.",
+      "hint": "Compare the memory demand of cached blocks and active task execution."
+    },
+    {
+      "id": "ACP-X-061",
+      "subjectId": "ai-compute-platforms",
+      "topic": "Beyond Syllabus: Advanced Spark Execution",
+      "difficulty": "Expert",
+      "type": "mcq",
+      "question": "A platform sees slow executor recovery after node loss because shuffle output is unavailable and many upstream stages rerun. Which operational feature should the team evaluate for preserving shuffle data across executor removal?",
+      "options": [
+        "A Kafka consumer group whose offsets store the executor's shuffle blocks",
+        "An external shuffle service or compatible shuffle tracking/decommission strategy that retains or migrates shuffle files as supported by the deployment.",
+        "A larger Spark SQL catalog that stores all intermediate data as permanent tables, while preserving the partitioning, execution, data-contract and recovery requirements",
+        "A Docker image layer containing the shuffle output from the previous run."
+      ],
+      "correctAnswer": 1,
+      "explanation": "Shuffle availability mechanisms can preserve shuffle files when executors are removed, depending on the cluster manager and Spark configuration.",
+      "hint": "Determine where shuffle data lives and what happens when its executor exits."
+    },
+    {
+      "id": "ACP-X-062",
+      "subjectId": "ai-compute-platforms",
+      "topic": "Beyond Syllabus: Advanced Spark Execution",
+      "difficulty": "Expert",
+      "type": "mcq",
+      "question": "A Spark workload uses a large number of Python UDFs and Arrow-based Pandas UDFs. After a library upgrade, results change because null and timezone behavior differs. Which release control would best catch this?",
+      "options": [
+        "Delete all test fixtures and rerun on one randomly selected production partition.",
+        "Increase executor cores so the new library uses the same semantics as the old one",
+        "Add representative semantic regression tests across nulls, timezone boundaries, data types, and batch boundaries, and pin the relevant library versions.",
+        "Compare only total execution time and assume identical output when performance is stable, without changing the data contract or required execution and recovery behavior"
+      ],
+      "correctAnswer": 2,
+      "explanation": "Vectorized and Python execution paths still have data-type and semantic contracts that should be tested across version changes.",
+      "hint": "Test edge cases where parsing and null handling can change."
+    },
+    {
+      "id": "ACP-X-063",
+      "subjectId": "ai-compute-platforms",
+      "topic": "Beyond Syllabus: Advanced Spark Execution",
+      "difficulty": "Expert",
+      "type": "mcq",
+      "question": "A data platform uses dynamic allocation and frequently removes idle executors. Long-running stages begin to lose cached partitions and trigger recomputation. Which tuning decision should be evaluated?",
+      "options": [
+        "Disable all Spark actions so executors never become idle.",
+        "Coordinate dynamic allocation with shuffle preservation and caching expectations, or retain executors long enough for the workload's reuse pattern.",
+        "Increase the number of cached DataFrames so the executor manager has more work, without changing the data contract or required execution and recovery behavior",
+        "Use local mode for every production job to preserve cache memory"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Dynamic allocation can remove executors holding cached or shuffle data; workload reuse and shuffle preservation must be part of the policy.",
+      "hint": "Understand what data is lost or recomputed when an executor is removed."
+    },
+    {
+      "id": "ACP-X-064",
+      "subjectId": "ai-compute-platforms",
+      "topic": "Beyond Syllabus: Lakehouse & Table Governance",
+      "difficulty": "Expert",
+      "type": "mcq",
+      "question": "A table is shared by analytics, feature engineering, and model-training teams. One team applies a schema change that breaks another team's query. Which contract practice helps coordinate evolution?",
+      "options": [
+        "Allow each consumer to infer its own schema from the latest file and ignore compatibility, under the same privacy and audit requirements",
+        "Rename the table after every field change so old consumers stop querying it",
+        "Use schema compatibility rules, ownership, versioned contracts, and staged consumer migration before making breaking changes.",
+        "Disable schema validation and accept arbitrary new types."
+      ],
+      "correctAnswer": 2,
+      "explanation": "Shared datasets require managed schema evolution and consumer coordination to prevent incompatible changes from propagating unexpectedly.",
+      "hint": "Treat schema as a published contract rather than incidental file metadata."
+    },
+    {
+      "id": "ACP-X-065",
+      "subjectId": "ai-compute-platforms",
+      "topic": "Beyond Syllabus: Lakehouse & Table Governance",
+      "difficulty": "Expert",
+      "type": "mcq",
+      "question": "A lakehouse table uses snapshots and supports concurrent writers. A maintenance process wants to remove old transaction logs and data files. Several long-running readers may still reference prior snapshots. Which deletion policy is safe?",
+      "options": [
+        "Delete all logs older than the current hour regardless of active readers",
+        "Set retention to zero because snapshot readers automatically copy every referenced file to the driver",
+        "Use retention thresholds that account for the maximum reader duration and required time-travel window, and validate the table's cleanup protocol.",
+        "Delete data files first and remove the metadata only after queries fail."
+      ],
+      "correctAnswer": 2,
+      "explanation": "Cleanup must not remove files required by active readers or retained snapshots; retention is a correctness and governance decision.",
+      "hint": "Align cleanup timing with the oldest supported snapshot and active query duration."
+    },
+    {
+      "id": "ACP-X-066",
+      "subjectId": "ai-compute-platforms",
+      "topic": "Beyond Syllabus: Lakehouse & Table Governance",
+      "difficulty": "Expert",
+      "type": "mcq",
+      "question": "A team wants to share governed analytical tables across Spark and a SQL query engine. Each engine currently maintains separate catalog definitions, causing inconsistent names and permissions. Which design should be evaluated?",
+      "options": [
+        "A shared catalog or interoperable metadata service with consistent table identity, authorization, and commit semantics.",
+        "A single SparkSession variable passed by HTTP to the SQL engine",
+        "A common Docker image tag used as the catalog name.",
+        "A separate copy of every table in each engine's local filesystem"
+      ],
+      "correctAnswer": 0,
+      "explanation": "Cross-engine table access depends on interoperable metadata and consistent governance, not only on shared file paths.",
+      "hint": "Unify table identity and access policy while verifying compatible transaction behavior."
+    },
+    {
+      "id": "ACP-X-067",
+      "subjectId": "ai-compute-platforms",
+      "topic": "Beyond Syllabus: Streaming Architecture & State Management",
+      "difficulty": "Expert",
+      "type": "mcq",
+      "question": "A streaming application must support replay from a historical offset while production consumers continue reading the live topic. The replay must not alter production consumer progress. Which design is appropriate?",
+      "options": [
+        "Delete the production checkpoint so the replay starts from a clean state",
+        "Reuse the production group and reset its offsets to the beginning.",
+        "Use an isolated replay consumer group and separate output or idempotent reconciliation path, with explicit offset boundaries.",
+        "Publish replayed records to the same sink without an event identity or deduplication, while preserving event identity and the sink contract"
+      ],
+      "correctAnswer": 2,
+      "explanation": "Independent consumer groups maintain separate progress; replay outputs should be isolated or reconciled to avoid polluting live state.",
+      "hint": "Keep replay progress and side effects separate from the production consumer."
+    },
+    {
+      "id": "ACP-X-068",
+      "subjectId": "ai-compute-platforms",
+      "topic": "Beyond Syllabus: Streaming Architecture & State Management",
+      "difficulty": "Expert",
+      "type": "mcq",
+      "question": "A real-time feature pipeline calculates rolling statistics, but events can arrive out of order and correction events can revise earlier values. Which design consideration is essential for correct features?",
+      "options": [
+        "Use processing time for every calculation and discard original event timestamps",
+        "Define event-time windows, lateness and correction policy, state update semantics, and reproducible point-in-time feature retrieval.",
+        "Compute features from the current full table without limiting data to the prediction timestamp, while preserving event identity and the sink contract",
+        "Cache only the latest value per device and assume no correction will arrive."
+      ],
+      "correctAnswer": 1,
+      "explanation": "Online features must reflect the intended event-time history and correction behavior; point-in-time retrieval also prevents leakage in training.",
+      "hint": "Specify how late and revised events change the feature value."
+    },
+    {
+      "id": "ACP-X-069",
+      "subjectId": "ai-compute-platforms",
+      "topic": "Beyond Syllabus: MLOps & Model Lifecycle",
+      "difficulty": "Expert",
+      "type": "mcq",
+      "question": "A registry contains two models with similar names, but one was trained using a different feature schema and one uses a different label definition. Which comparison metadata is essential before choosing a champion?",
+      "options": [
+        "Model version, dataset and label definition, feature contract, training parameters, evaluation population, and intended deployment interface.",
+        "The time at which the model file was downloaded to a developer laptop",
+        "The GPU vendor and the color of the metrics dashboard.",
+        "The model display name and the number of files in its package"
+      ],
+      "correctAnswer": 0,
+      "explanation": "Model metrics are comparable only when data, labels, features, and evaluation protocol are aligned.",
+      "hint": "Verify that both candidates solve the same prediction problem under comparable data conditions."
+    },
+    {
+      "id": "ACP-X-070",
+      "subjectId": "ai-compute-platforms",
+      "topic": "Beyond Syllabus: MLOps & Model Lifecycle",
+      "difficulty": "Expert",
+      "type": "mcq",
+      "question": "A model registry alias is moved from version 12 to version 13 after approval. Several running replicas still use version 12 while new replicas load version 13. Which operational technique provides a controlled transition?",
+      "options": [
+        "Delete version 12 immediately after moving the alias, even if existing Pods still need it",
+        "Use an explicit rollout that pins model artifact versions per deployment revision, warms candidate replicas, shifts traffic gradually, and monitors rollback criteria.",
+        "Let each replica resolve the alias on every prediction request so versions converge automatically, while meeting the scenario's data, security, integration, reliability, recovery and operational constraints",
+        "Disable readiness checks so all replicas become available before model loading."
+      ],
+      "correctAnswer": 1,
+      "explanation": "Aliases are mutable pointers; controlled deployment requires immutable artifact versions, readiness, traffic shifting, and rollback retention.",
+      "hint": "Pin the model version during each rollout and keep the old artifact until rollback is no longer needed."
+    },
+    {
+      "id": "ACP-X-071",
+      "subjectId": "ai-compute-platforms",
+      "topic": "Beyond Syllabus: MLOps & Model Lifecycle",
+      "difficulty": "Expert",
+      "type": "mcq",
+      "question": "A team wants to compare model performance across customer cohorts, but the input distribution differs materially by region and customer tenure. Which analysis should complement the aggregate metric?",
+      "options": [
+        "Report only the highest-performing cohort so the overall service appears stable",
+        "Pool all observations and assume the aggregate metric guarantees subgroup reliability, while meeting the scenario's data, security, integration, reliability, recovery and operational constraints",
+        "Use GPU utilization as a proxy for fairness across customer segments.",
+        "Evaluate calibration and error metrics by relevant cohorts, with sample-size and uncertainty checks to detect localized failures."
+      ],
+      "correctAnswer": 3,
+      "explanation": "Aggregate metrics can hide subgroup failures; cohort-level analysis reveals heterogeneity and needs uncertainty-aware interpretation.",
+      "hint": "Break down model quality by meaningful population segments."
+    },
+    {
+      "id": "ACP-X-072",
+      "subjectId": "ai-compute-platforms",
+      "topic": "Beyond Syllabus: MLOps & Model Lifecycle",
+      "difficulty": "Expert",
+      "type": "mcq",
+      "question": "A retraining pipeline uses a new source-data snapshot that contains duplicated entities. Training metrics improve because duplicates appear in both train and validation partitions. Which guardrail should be added?",
+      "options": [
+        "Remove validation labels after the model has already trained on the duplicated records",
+        "Increase the number of training epochs so duplicate records are learned more thoroughly, while preserving the service and data contract",
+        "Perform entity-aware splitting or deduplication before evaluation, and validate leakage boundaries at the entity level.",
+        "Use random splitting only and assume every row is independent."
+      ],
+      "correctAnswer": 2,
+      "explanation": "Correlated or duplicated entities can leak across partitions; splitting should respect the unit of independence relevant to deployment.",
+      "hint": "Define the entity boundary before splitting data."
+    },
+    {
+      "id": "ACP-X-073",
+      "subjectId": "ai-compute-platforms",
+      "topic": "Beyond Syllabus: Kubernetes & Accelerated Compute",
+      "difficulty": "Expert",
+      "type": "mcq",
+      "question": "A GPU node pool is shared by interactive notebooks and production inference. Notebook users can consume all GPU memory, disrupting inference. Which cluster policy is most appropriate?",
+      "options": [
+        "Separate node pools or enforce resource partitioning, priority, quotas, and admission policies for production-serving workloads.",
+        "Use one namespace for every workload and rely on users to cooperate.",
+        "Disable resource requests so Kubernetes can schedule workloads more flexibly",
+        "Increase the number of GPU labels on the node without changing access controls, while satisfying selector, readiness, service discovery, persistent storage and rollout requirements"
+      ],
+      "correctAnswer": 0,
+      "explanation": "GPU memory is not necessarily isolated by generic Pod CPU/memory quotas; dedicated pools or supported GPU partitioning and priority policies may be required.",
+      "hint": "Protect production capacity using explicit scheduling and isolation controls."
+    },
+    {
+      "id": "ACP-X-074",
+      "subjectId": "ai-compute-platforms",
+      "topic": "Beyond Syllabus: Kubernetes & Accelerated Compute",
+      "difficulty": "Expert",
+      "type": "mcq",
+      "question": "A GPU inference pod uses a device plugin and node affinity, but a rolling update schedules a replacement Pod before the previous replica releases its GPU. The cluster has insufficient GPU capacity for surge. Which rollout strategy should be evaluated?",
+      "options": [
+        "Remove GPU resource requests during rollout and add them back after traffic arrives, while satisfying selector, readiness, service discovery, persistent storage and rollout requirements",
+        "Delete the previous Pods before checking whether the replacement is ready",
+        "Coordinate maxSurge/maxUnavailable and node capacity, or use a controlled handoff that preserves service availability within the hardware limit.",
+        "Increase maxSurge further so more GPU Pods are scheduled simultaneously."
+      ],
+      "correctAnswer": 2,
+      "explanation": "Deployment surge requires additional allocatable GPUs; rollout configuration must reflect hardware capacity and service availability targets.",
+      "hint": "Model the GPU capacity needed for old and new replicas to overlap."
+    },
+    {
+      "id": "ACP-X-075",
+      "subjectId": "ai-compute-platforms",
+      "topic": "Beyond Syllabus: Infrastructure as Code & GitOps",
+      "difficulty": "Expert",
+      "type": "mcq",
+      "question": "A GitOps deployment uses a Helm chart with values files for multiple environments. A production hotfix modifies the rendered manifest but not the chart values. The next sync removes the fix. Which practice prevents recurrence?",
+      "options": [
+        "Patch the live manifest after each sync and ignore GitOps drift warnings",
+        "Make the intended change in the environment's version-controlled values or chart source and use rendered-manifest review before syncing.",
+        "Rename the release so the controller cannot find previous values.",
+        "Disable Helm rendering and apply only the generated YAML from a developer laptop"
+      ],
+      "correctAnswer": 1,
+      "explanation": "The rendered state is derived from chart and values; changes must be made in those sources to persist through reconciliation.",
+      "hint": "Trace the live change back to the source inputs that generate the manifest."
+    },
+    {
+      "id": "ACP-X-076",
+      "subjectId": "ai-compute-platforms",
+      "topic": "Beyond Syllabus: Infrastructure as Code & GitOps",
+      "difficulty": "Expert",
+      "type": "mcq",
+      "question": "A cloud infrastructure pipeline stores Terraform state but exposes it to all build agents with broad read/write access. State includes sensitive resource attributes. Which storage design is more secure?",
+      "options": [
+        "Commit the state file into the public repository so changes are easy to review, while preserving the shared remote history, collaborator workflow, permissions and repository audit trail",
+        "Print the state to build logs so reviewers can see exactly what was applied",
+        "Use an unencrypted shared folder and rely on obscurity of its path",
+        "Use an encrypted remote backend with access controls, state locking, versioning, and narrowly scoped pipeline identities."
+      ],
+      "correctAnswer": 3,
+      "explanation": "State can contain sensitive information and resource identity; it needs encryption, access control, locking, and audit.",
+      "hint": "Treat the state backend as sensitive infrastructure, not ordinary build output."
+    },
+    {
+      "id": "ACP-X-077",
+      "subjectId": "ai-compute-platforms",
+      "topic": "Beyond Syllabus: Cloud Architecture & FinOps",
+      "difficulty": "Expert",
+      "type": "mcq",
+      "question": "A company is evaluating a managed AI platform against self-hosted GPUs. The managed option costs more per accelerator hour but provides managed scaling, monitoring, model deployment, and operational support. Which financial model best informs the decision?",
+      "options": [
+        "Compare only the posted GPU hourly rate and ignore labor because labor is a fixed cost, while accounting for the region, identity, network, availability, data transfer and operating costs",
+        "Compare total cost and value, including accelerator utilization, staffing, reliability, feature delivery speed, data transfer, and lock-in risk.",
+        "Assume managed services always provide unlimited capacity and no vendor dependence",
+        "Choose self-hosting automatically because open-source software has zero operating cost"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Platform decisions should compare total cost of ownership and delivered capabilities, not only the compute price.",
+      "hint": "Include operational effort and opportunity cost alongside infrastructure expenditure."
+    },
+    {
+      "id": "ACP-X-078",
+      "subjectId": "ai-compute-platforms",
+      "topic": "Beyond Syllabus: Cloud Architecture & FinOps",
+      "difficulty": "Expert",
+      "type": "mcq",
+      "question": "A cloud platform runs sporadic GPU experiments. The team uses a commitment discount based on last month's peak usage, but monthly utilization is low and variable. Which correction is most appropriate?",
+      "options": [
+        "Commit to the maximum observed peak because every future month must match it",
+        "Turn off cost allocation tags because they make utilization look lower",
+        "Move all experiments to a single always-on instance so utilization cannot be measured, within the stated region and budget",
+        "Base commitments on stable baseline consumption and use elastic or interruptible capacity for uncertain peaks."
+      ],
+      "correctAnswer": 3,
+      "explanation": "Commitment discounts carry utilization risk; variable peaks should be handled with flexible capacity unless forecasts justify the commitment.",
+      "hint": "Separate stable demand from intermittent demand before purchasing capacity."
+    },
+    {
+      "id": "ACP-X-079",
+      "subjectId": "ai-compute-platforms",
+      "topic": "Beyond Syllabus: Cloud Architecture & FinOps",
+      "difficulty": "Expert",
+      "type": "mcq",
+      "question": "A company has strict recovery requirements for its model service across regions. The secondary region has infrastructure but its data replication is asynchronous. Which test should be part of disaster-recovery validation?",
+      "options": [
+        "Run a local unit test against the primary model and assume regional recovery works, while accounting for the region, identity, network, availability, data transfer and operating costs",
+        "Check the number of regions listed in the cloud account",
+        "Fail over under controlled conditions and measure recovery time, data/model staleness, dependency availability, and ability to revert safely.",
+        "Verify only that the secondary VM can be started from the console"
+      ],
+      "correctAnswer": 2,
+      "explanation": "Disaster recovery requires validating service restoration and the age/consistency of replicated data and artifacts, not merely infrastructure existence.",
+      "hint": "Test the complete service and measure the actual recovery objectives."
+    },
+    {
+      "id": "ACP-X-080",
+      "subjectId": "ai-compute-platforms",
+      "topic": "Beyond Syllabus: Security, Governance & Resilience",
+      "difficulty": "Expert",
+      "type": "mcq",
+      "question": "A data engineer needs to debug a production Spark job that handles sensitive customer fields. Full raw-row logging is prohibited. Which observability approach provides useful diagnosis while reducing exposure?",
+      "options": [
+        "Log every complete customer record at INFO level throughout the incident, then rely on retention expiry as the only control against later disclosure.",
+        "Capture full raw customer records for every failed partition in shared logs, then rely on log-retention expiry as the only protection against disclosure.",
+        "Log operational metrics and data-quality signals without exposing raw customer payloads.",
+        "Disable all logs and metrics so no sensitive information can be exposed"
+      ],
+      "correctAnswer": 2,
+      "explanation": "Observability can report operational state and data-quality signals while minimizing sensitive content and controlling access.",
+      "hint": "Log the minimum information that explains the failure without exposing full payloads."
+    },
+    {
+      "id": "ACP-X-081",
+      "subjectId": "ai-compute-platforms",
+      "topic": "Beyond Syllabus: Security, Governance & Resilience",
+      "difficulty": "Expert",
+      "type": "mcq",
+      "question": "A Spark application reads secrets from a cloud secret manager using a long-lived user access key stored in an environment file. The file is included in a container build context. Which end-to-end correction is strongest?",
+      "options": [
+        "Remove and rotate the exposed key, use workload identity or short-lived credentials, exclude secret files from build context, and audit access.",
+        "Rename the environment file and keep the key unchanged in the image",
+        "Encrypt the file with a key stored beside it in the same container image",
+        "Move the key into a broadcast variable and delete it from the driver after startup, while preserving the stated privacy, access control, audit, retention, resilience and ownership requirements"
+      ],
+      "correctAnswer": 0,
+      "explanation": "Secret exposure requires rotation, secure identity-based retrieval, build-context control, and audit; merely renaming or encrypting a bundled secret is insufficient.",
+      "hint": "Address exposure already incurred and redesign secret delivery for runtime."
+    },
+    {
+      "id": "ACP-X-082",
+      "subjectId": "ai-compute-platforms",
+      "topic": "Beyond Syllabus: Vector Retrieval & AI Data Platforms",
+      "difficulty": "Expert",
+      "type": "mcq",
+      "question": "A vector index is updated asynchronously after a source-document change. For a period, retrieval may return both old and new chunks. Which consistency strategy can avoid duplicate or stale results during index refresh?",
+      "options": [
+        "Overwrite arbitrary vector records without tracking source version or chunk identity",
+        "Increase top-k so the new chunk is more likely to appear first",
+        "Use versioned document identities and atomic or alias-based index publication, then retire the old version after the new index is verified.",
+        "Ask the language model to compare chunk timestamps after retrieving all tenants' vectors, while meeting the scenario's data, security, integration, reliability, recovery and operational constraints"
+      ],
+      "correctAnswer": 2,
+      "explanation": "Versioned publication prevents readers from seeing a partially updated index and gives a controlled point to switch versions.",
+      "hint": "Treat index refresh as a release with validation and atomic visibility."
+    },
+    {
+      "id": "ACP-X-083",
+      "subjectId": "ai-compute-platforms",
+      "topic": "Beyond Syllabus: Vector Retrieval & AI Data Platforms",
+      "difficulty": "Expert",
+      "type": "mcq",
+      "question": "A retrieval service combines vector similarity with keyword filtering and business constraints. Pure vector ranking returns semantically relevant but outdated documents. Which retrieval design is more robust?",
+      "options": [
+        "Filter all results by creation date only, without considering relevance",
+        "Use only cosine similarity and ignore document version because semantic similarity implies freshness",
+        "Combine lexical and vector signals with metadata filters, freshness/version constraints, and optionally a reranker that considers relevance and policy.",
+        "Use a larger embedding model and assume it will enforce business access policies"
+      ],
+      "correctAnswer": 2,
+      "explanation": "Hybrid retrieval uses complementary signals; metadata and freshness constraints address information that semantic similarity alone does not capture.",
+      "hint": "Separate semantic relevance from freshness and authorization constraints."
+    },
+    {
+      "id": "ACP-X-084",
+      "subjectId": "ai-compute-platforms",
+      "topic": "Beyond Syllabus: Distributed GPU & AI Compute",
+      "difficulty": "Expert",
+      "type": "mcq",
+      "question": "A multi-GPU training job scales poorly because gradient synchronization consumes a large portion of step time. The team considers increasing batch size. Which evidence should guide the decision?",
+      "options": [
+        "Profile communication/computation overlap, interconnect bandwidth, gradient size, batch scaling behavior, and the impact on optimization quality.",
+        "Disable synchronization so each GPU trains an unrelated model and average only the final metric",
+        "Move model checkpoints to a slower disk to reduce network traffic",
+        "Increase batch size without checking generalization or memory and assume all communication disappears, while preserving preprocessing and the model's expected feature order"
+      ],
+      "correctAnswer": 0,
+      "explanation": "Distributed training efficiency depends on communication cost and optimization behavior; batch size is one lever but changes memory and learning dynamics.",
+      "hint": "Evaluate scaling efficiency and model-quality trade-offs together."
+    },
+    {
+      "id": "ACP-X-085",
+      "subjectId": "ai-compute-platforms",
+      "topic": "Beyond Syllabus: Distributed GPU & AI Compute",
+      "difficulty": "Expert",
+      "type": "mcq",
+      "question": "A GPU cluster has high utilization but model training throughput stops improving when more devices are added. Profiling shows network all-reduce dominates. Which architecture investigation is most relevant?",
+      "options": [
+        "Change Kubernetes Service DNS names so gradients travel faster",
+        "Examine topology-aware placement, interconnect bandwidth, collective algorithm, gradient compression or sharding options, and overlap with computation.",
+        "Add more GPUs of the same type to reduce the number of participants in all-reduce, while preserving the feature schema, training and evaluation split, model lifecycle and deployment requirements",
+        "Reduce checkpoint frequency to zero and assume all-reduce becomes local"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Collective communication can dominate distributed training; topology and communication algorithms determine scaling efficiency.",
+      "hint": "Follow where gradients move and how the hardware topology affects the collective."
+    },
+    {
+      "id": "ACP-X-086",
+      "subjectId": "ai-compute-platforms",
+      "topic": "Beyond Syllabus: Distributed GPU & AI Compute",
+      "difficulty": "Expert",
+      "type": "mcq",
+      "question": "A training service supports preemptible GPUs and elastic worker count. The current distributed optimizer assumes a fixed world size and fails if a worker is removed. Which capability should be evaluated?",
+      "options": [
+        "Randomly continue optimizer updates on remaining workers without resynchronizing state, while preserving preprocessing and the model's expected feature order",
+        "Elastic training or coordinated checkpoint/restart semantics that can re-form the worker group safely after membership changes.",
+        "Change only the container restart policy and leave distributed membership unchanged",
+        "Use a new model seed after each worker failure and append the results"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Elastic distributed training requires consistent membership, optimizer state, and restart coordination.",
+      "hint": "Check whether the framework and training strategy support dynamic worker membership."
+    },
+    {
+      "id": "ACP-X-087",
+      "subjectId": "ai-compute-platforms",
+      "topic": "Beyond Syllabus: Data Governance & Observability",
+      "difficulty": "Expert",
+      "type": "mcq",
+      "question": "A data platform has schema checks, but upstream systems sometimes send semantically invalid values that remain within the declared data types. Which validation layer should be added?",
+      "options": [
+        "Rely on model accuracy after deployment as the only data-quality signal, while preserving the stated privacy, access control, audit, retention, resilience and ownership requirements",
+        "Business-rule and distribution checks with quarantine, ownership, and trend monitoring in addition to structural schema validation.",
+        "Use Docker health checks to validate every business value in a table",
+        "Remove schema validation because type correctness is not enough"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Structural schemas catch type and shape issues, while semantic data contracts and quality metrics detect invalid values within permitted types.",
+      "hint": "Add domain constraints that test meaning, not only data type."
+    },
+    {
+      "id": "ACP-X-088",
+      "subjectId": "ai-compute-platforms",
+      "topic": "Beyond Syllabus: Data Governance & Observability",
+      "difficulty": "Expert",
+      "type": "mcq",
+      "question": "A Spark batch pipeline's output row count suddenly drops by 70%, but the job succeeds. Which observability design would detect this as a data-quality incident?",
+      "options": [
+        "Alert only when the Spark process exits with a non-zero status",
+        "Monitor executor CPU alone and assume successful CPU usage means complete data, while preserving the stated privacy, access control, audit, retention, resilience and ownership requirements",
+        "Track volume baselines and freshness, compare row counts and key coverage with expected ranges, and alert on anomalous change.",
+        "Increase output compression and treat a smaller file as expected"
+      ],
+      "correctAnswer": 2,
+      "explanation": "Successful execution does not guarantee business completeness; data volume and freshness metrics should be checked against expected behavior.",
+      "hint": "Monitor data outcomes as well as process health."
+    },
+    {
+      "id": "ACP-X-089",
+      "subjectId": "ai-compute-platforms",
+      "topic": "Beyond Syllabus: Data Governance & Observability",
+      "difficulty": "Expert",
+      "type": "mcq",
+      "question": "A platform needs to trace a wrong model prediction back through API request, feature computation, source data, and deployed model. Which observability design supports this investigation?",
+      "options": [
+        "Use a timestamp alone across all systems and assume it uniquely identifies every request, while preserving the stated privacy, access control, audit, retention, resilience and ownership requirements",
+        "Store the prediction in a Git commit message without linking the input data",
+        "Record only the API server hostname and discard feature metadata",
+        "Propagate a correlation or prediction ID and record governed lineage linking request metadata, feature versions, model version, and processing run identifiers."
+      ],
+      "correctAnswer": 3,
+      "explanation": "Cross-system traceability requires stable correlation identifiers and lineage metadata at each processing boundary.",
+      "hint": "Create a traceable identifier that follows the prediction through the platform."
+    },
+    {
+      "id": "ACP-X-090",
+      "subjectId": "ai-compute-platforms",
+      "topic": "Beyond Syllabus: Advanced Spark & Table Optimization",
+      "difficulty": "Expert",
+      "type": "mcq",
+      "question": "A Spark application has stable CPU utilization but increasing query latency as the table grows. The file layout contains many tiny files and partition pruning is effective only for one of several common filters. Which combined optimization plan is most defensible?",
+      "options": [
+        "Convert all files to CSV and rely on lexical sorting to replace table statistics",
+        "Compact small files, redesign partitioning around common selective predicates, and use data skipping or clustering features supported by the table format.",
+        "Increase the driver heap, disable partition pruning, and write more tiny files to increase parallelism, while retaining executor-side processing and the expected schema",
+        "Create a partition for every unique row identifier and retain all historical directories forever"
+      ],
+      "correctAnswer": 1,
+      "explanation": "File compaction, query-aligned partitioning, and data skipping address distinct sources of scan and metadata overhead.",
+      "hint": "Separate file-count overhead from predicate selectivity and layout statistics."
+    },
+    {
+      "id": "ACP-X-091",
+      "subjectId": "ai-compute-platforms",
+      "topic": "Beyond Syllabus: Streaming Architecture & State Management",
+      "difficulty": "Expert",
+      "type": "mcq",
+      "question": "A stateful event processor uses a watermark and an aggregate, but an upstream producer later republishes a corrected event with the same business ID and a newer source version. Which processing design prevents the correction from being counted as an additional independent event?",
+      "options": [
+        "Drop every event whose timestamp is later than the current watermark",
+        "Reset all consumer offsets whenever a corrected event is detected",
+        "Treat each Kafka offset as a new business event regardless of the source ID, with the same producer, consumer-group and delivery guarantees",
+        "Use business-key and source-version-aware state or sink upserts so a correction replaces the earlier logical event contribution."
+      ],
+      "correctAnswer": 3,
+      "explanation": "Transport position and business identity are different; correction-aware processing must recognize versions of the same logical event.",
+      "hint": "Deduplicate and update by stable business identity and authoritative version."
+    },
+    {
+      "id": "ACP-X-092",
+      "subjectId": "ai-compute-platforms",
+      "topic": "Beyond Syllabus: MLOps & Model Lifecycle",
+      "difficulty": "Expert",
+      "type": "mcq",
+      "question": "A model rollout uses canary traffic, but the canary group receives a different request mix from the control group because routing is based on geography. Which analysis is necessary before attributing metric differences to the model?",
+      "options": [
+        "Compare only raw aggregate accuracy and ignore traffic composition",
+        "Check cohort comparability and confounding, stratify or adjust by relevant traffic characteristics, and ensure assignment supports a valid experiment.",
+        "Send all rare requests to the canary so it receives more diverse data",
+        "Change the candidate's model threshold until both groups have identical output rates, while meeting the scenario's data, security, integration, reliability, recovery and operational constraints"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Canary results can be confounded by traffic mix; fair comparison requires comparable assignment or careful adjustment.",
+      "hint": "Determine whether the traffic populations differ before comparing outcomes."
+    },
+    {
+      "id": "ACP-X-093",
+      "subjectId": "ai-compute-platforms",
+      "topic": "Beyond Syllabus: Kubernetes & Accelerated Compute",
+      "difficulty": "Expert",
+      "type": "mcq",
+      "question": "A cluster runs GPU workloads in Kubernetes with device plugins, but a new driver version is rolled out to nodes gradually. Some Pods are rescheduled onto nodes with incompatible driver/runtime combinations. Which release control is important?",
+      "options": [
+        "Use node-pool versioning and compatibility checks, drain and upgrade in controlled batches, and schedule workloads only onto verified GPU nodes.",
+        "Remove node labels so Pods can be scheduled onto any node",
+        "Upgrade all nodes concurrently and allow Pods to discover compatibility at runtime",
+        "Use the same image tag for every driver version and assume Kubernetes translates GPU APIs"
+      ],
+      "correctAnswer": 0,
+      "explanation": "GPU runtime compatibility spans host driver, container runtime, device plugin, and framework; staged upgrades and placement controls reduce mixed-version failures.",
+      "hint": "Treat GPU nodes as a coordinated hardware-software stack."
+    },
+    {
+      "id": "ACP-X-094",
+      "subjectId": "ai-compute-platforms",
+      "topic": "Beyond Syllabus: Infrastructure as Code & GitOps",
+      "difficulty": "Expert",
+      "type": "mcq",
+      "question": "A team uses Terraform to create a managed Kubernetes cluster and GitOps to deploy applications. A Terraform change replaces the cluster, but the GitOps repository remains unchanged. Which platform dependency should be handled explicitly?",
+      "options": [
+        "Plan cluster replacement as a lifecycle event, including stateful workloads, persistent data, identities, endpoints, bootstrap, and GitOps re-registration or recovery.",
+        "Delete all Git history because cluster identity is represented only by commit hashes",
+        "Assume GitOps automatically recreates every cloud resource that Terraform replaces",
+        "Use the old kubeconfig after replacement without checking credentials or endpoint identity"
+      ],
+      "correctAnswer": 0,
+      "explanation": "Infrastructure replacement can invalidate cluster identity and dependencies; application reconciliation alone does not preserve cloud-level state.",
+      "hint": "Trace resources and identities that depend on the cluster lifecycle."
+    },
+    {
+      "id": "ACP-X-095",
+      "subjectId": "ai-compute-platforms",
+      "topic": "Beyond Syllabus: Cloud Architecture & FinOps",
+      "difficulty": "Expert",
+      "type": "mcq",
+      "question": "A GPU service has low average utilization but regularly breaches latency SLOs during short bursts. Rightsizing solely to average utilization would reduce spend but worsen peak performance. Which capacity model is more appropriate?",
+      "options": [
+        "Provision for the maximum possible theoretical demand permanently with no scale policy, while meeting the stated availability and ownership requirements",
+        "Size for the average request rate and ignore tail demand because it is infrequent",
+        "Use demand distribution and SLO-aware capacity planning, keeping baseline capacity plus elastic burst capacity or admission control.",
+        "Scale only after p99 latency breaches the SLO for several hours"
+      ],
+      "correctAnswer": 2,
+      "explanation": "Capacity planning must balance cost with peak and tail demand; average utilization alone does not capture burst risk.",
+      "hint": "Use the workload's demand distribution and service-level objective rather than only its mean."
+    },
+    {
+      "id": "ACP-X-096",
+      "subjectId": "ai-compute-platforms",
+      "topic": "Beyond Syllabus: Vector Retrieval & AI Data Platforms",
+      "difficulty": "Expert",
+      "type": "mcq",
+      "question": "A RAG application indexes documents from multiple departments. The same source record can appear in several chunks, and access permissions differ by department. Which indexing metadata is essential for secure updates and retrieval?",
+      "options": [
+        "Store stable document/chunk IDs, source version, tenant or department access attributes, and deletion/update lineage with each indexed vector.",
+        "Rely on the language model to infer whether a retrieved document belongs to the user's department, while meeting the scenario's data, security, integration, reliability, recovery and operational constraints",
+        "Use the chunk's vector position as the permission identifier",
+        "Store only the embedding vector and discard the source identity after indexing"
+      ],
+      "correctAnswer": 0,
+      "explanation": "Vector records must retain enough metadata for permission filtering, source updates, and deletion; embeddings alone do not encode authorization.",
+      "hint": "Keep provenance and access metadata alongside vector representations."
+    },
+    {
+      "id": "ACP-X-097",
+      "subjectId": "ai-compute-platforms",
+      "topic": "Beyond Syllabus: Security, Governance & Resilience",
+      "difficulty": "Expert",
+      "type": "mcq",
+      "question": "A data platform encrypts object storage but leaves temporary Spark spill files on worker disks and writes sensitive values into executor logs. Which security review is still required?",
+      "options": [
+        "Disable object-store encryption because the workers already use TLS",
+        "Delete the Spark UI after the job and assume all temporary copies are erased",
+        "Assume object-store encryption automatically encrypts every local executor file and log sink",
+        "Assess encryption and access controls for local disks, spill paths, logs, snapshots, and temporary artifacts, with retention and sanitization rules."
+      ],
+      "correctAnswer": 3,
+      "explanation": "Data can be materialized outside object storage; security controls must cover every copy and retention path.",
+      "hint": "Trace where sensitive data can appear during execution, not only where the final table lives."
+    },
+    {
+      "id": "ACP-X-098",
+      "subjectId": "ai-compute-platforms",
+      "topic": "Beyond Syllabus: Advanced Distributed Data Processing",
+      "difficulty": "Expert",
+      "type": "mcq",
+      "question": "A Spark pipeline must process data from several sources with different freshness guarantees. One source is delayed, but the business wants a consistent report across all sources for a declared cutoff time. Which design is most appropriate?",
+      "options": [
+        "Wait until every source has an empty queue and assume that means all data is complete",
+        "Use source-specific watermarks or snapshot/version identifiers and define a coordinated completeness rule for the report cutoff.",
+        "Use the Spark job start timestamp as a replacement for every source event time",
+        "Read each source at its latest available time and label the combined result as one consistent snapshot, with the same operational requirements"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Consistent multi-source reporting requires explicit source cutoffs and completeness semantics, not simply reading the latest value from each system.",
+      "hint": "Define what 'complete as of time T' means for each source before combining them."
+    },
+    {
+      "id": "ACP-X-099",
+      "subjectId": "ai-compute-platforms",
+      "topic": "Beyond Syllabus: MLOps & Model Lifecycle",
+      "difficulty": "Expert",
+      "type": "mcq",
+      "question": "A production inference platform needs to reproduce a model decision while protecting personal data. Full request payloads cannot be retained indefinitely. Which audit design balances reproducibility and data minimization?",
+      "options": [
+        "Retain governed, versioned input features or privacy-safe references with model and transformation IDs, access controls, and bounded retention appropriate to policy.",
+        "Retain no request or feature metadata and assume the model version alone explains each output, while meeting the scenario's data, security, integration, reliability, recovery and operational constraints",
+        "Store every raw request forever so exact reproduction is always possible",
+        "Store personal data in application logs without access restrictions because logs rotate"
+      ],
+      "correctAnswer": 0,
+      "explanation": "Reproducibility can use minimized or protected feature snapshots and lineage metadata rather than unrestricted indefinite retention of raw personal data.",
+      "hint": "Preserve only what is needed for audit and reproduction under the applicable privacy policy."
+    },
+    {
+      "id": "ACP-X-100",
+      "subjectId": "ai-compute-platforms",
+      "topic": "Beyond Syllabus: Cloud AI/ML Compute & Operations",
+      "difficulty": "Expert",
+      "type": "mcq",
+      "question": "A team plans to move a model between cloud GPU families. The model uses mixed precision and custom kernels, and inference latency is a release requirement. Which portability validation is essential?",
+      "options": [
+        "Change the model filename to match the target GPU family and deploy immediately",
+        "Assume identical GPU memory size guarantees identical kernels and predictions",
+        "Compare only the cloud instance marketing names and hourly prices",
+        "Run numerical parity, kernel compatibility, memory, throughput, and tail-latency tests on the target hardware and runtime stack."
+      ],
+      "correctAnswer": 3,
+      "explanation": "Hardware and driver differences can affect kernel availability, numerical behavior, and performance; target-stack validation is required.",
+      "hint": "Test the actual model on the destination accelerator and software stack."
+    }
+  ]
+}

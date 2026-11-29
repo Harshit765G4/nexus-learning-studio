@@ -26,6 +26,16 @@
         "warningCount": 25
       },
       "difficultyTolerance": 0.3
+    },
+      "ai-compute-platforms": {
+      "similarity": {
+        "stemThreshold": 0.91,
+        "optionThreshold": 0.90
+      },
+      "patterns": {
+        "warningCount": 25
+      },
+      "difficultyTolerance": 0.3
     }
   },
   "difficultyTargets": {
@@ -42,6 +52,12 @@
       "Expert": 26.6667
     },
     "nlp-computer-vision": {
+      "Basic": 13.3333,
+      "Medium": 33.3333,
+      "Hard": 26.6667,
+      "Expert": 26.6667
+    },
+    "ai-compute-platforms": {
       "Basic": 13.3333,
       "Medium": 33.3333,
       "Hard": 26.6667,
@@ -95,6 +111,84 @@
         "Transfer Learning, ImageNet, AlexNet & ResNet",
         "Vision Transformers & Patch Representations",
         "Object Detection: YOLO & R-CNN Family"
+      ]
+    },
+    "ai-compute-platforms": {
+      "minimumQuestionCount": 600,
+      "requiredTopicPrefixes": [
+        "Beyond Syllabus: Advanced Distributed Data Processing",
+        "Beyond Syllabus: Advanced Spark & Table Optimization",
+        "Beyond Syllabus: Advanced Spark Execution",
+        "Beyond Syllabus: Advanced Spark SQL & Query Optimization",
+        "Beyond Syllabus: Cloud AI/ML Compute & Operations",
+        "Beyond Syllabus: Cloud Architecture & FinOps",
+        "Beyond Syllabus: Data Governance & Observability",
+        "Beyond Syllabus: Distributed GPU & AI Compute",
+        "Beyond Syllabus: Infrastructure as Code & GitOps",
+        "Beyond Syllabus: Kubernetes & Accelerated Compute",
+        "Beyond Syllabus: Lakehouse & Table Governance",
+        "Beyond Syllabus: Lakehouse Table Formats",
+        "Beyond Syllabus: MLOps & Model Lifecycle",
+        "Beyond Syllabus: Security, Governance & Resilience",
+        "Beyond Syllabus: Streaming Architecture & State Management",
+        "Beyond Syllabus: Vector Retrieval & AI Data Platforms",
+        "Cloud AI/ML Compute & Operations",
+        "Cloud Computing Foundations",
+        "Cloud Service Models & Pricing",
+        "Docker & Container Fundamentals",
+        "FastAPI for AI/ML Serving",
+        "Git & GitHub Foundations",
+        "Jenkins & CI/CD Foundations",
+        "Kafka Connect & Integration",
+        "Kafka Fundamentals & Spark Streaming",
+        "Kubernetes Foundations",
+        "MLlib & Model Deployment Foundations",
+        "Practical Cloud AI/ML",
+        "Practical Cloud Deployment",
+        "Practical DataFrames & EDA",
+        "Practical Docker",
+        "Practical Expert: Cloud Model Serving Capacity",
+        "Practical Expert: Practical Cloud AI/ML",
+        "Practical Expert: Practical Cloud Deployment",
+        "Practical Expert: Practical DataFrames & EDA",
+        "Practical Expert: Practical Docker",
+        "Practical Expert: Practical FastAPI Model Serving",
+        "Practical Expert: Practical Git & GitHub",
+        "Practical Expert: Practical Jenkins & CI/CD",
+        "Practical Expert: Practical Kafka & Streaming",
+        "Practical Expert: Practical Kafka Connect",
+        "Practical Expert: Practical Kubernetes",
+        "Practical Expert: Practical MLlib",
+        "Practical Expert: Practical PySpark ETL",
+        "Practical Expert: Practical PySpark Performance",
+        "Practical Expert: Practical RDD & Pair Operations",
+        "Practical Expert: Practical Spark SQL & Database Connectivity",
+        "Practical Expert: Spark and Kafka End-to-End Recovery",
+        "Practical FastAPI Model Serving",
+        "Practical Git & GitHub",
+        "Practical Jenkins & CI/CD",
+        "Practical Jenkins & Cloud",
+        "Practical Kafka & Streaming",
+        "Practical Kafka Connect",
+        "Practical Kubernetes",
+        "Practical MLlib",
+        "Practical MLlib & Deployment",
+        "Practical PySpark EDA",
+        "Practical PySpark ETL",
+        "Practical PySpark Performance",
+        "Practical PySpark Setup & Initialization",
+        "Practical RDD & Pair Operations",
+        "Practical RDD Key-Value Operations",
+        "Practical RDD Performance",
+        "Practical RDD Transformations & Actions",
+        "Practical Spark SQL & Database Connectivity",
+        "PySpark EDA & ETL",
+        "PySpark Foundations & Spark Architecture",
+        "RDD Key-Value Operations & Shuffle",
+        "RDD Persistence & Shared Variables",
+        "RDDs, Transformations & Actions",
+        "Spark DataFrames & Spark SQL",
+        "Spark SQL & Database Connectivity"
       ]
     }
   }

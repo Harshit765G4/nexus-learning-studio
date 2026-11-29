@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-11-28T21:25:44.527Z",
+  "generatedAt": "2026-11-29T09:15:56.150Z",
   "input": "C:\\Users\\Hey_Nerd\\Downloads\\nexus-learning-studio\\src\\data\\seed.json",
   "config": "C:\\Users\\Hey_Nerd\\Downloads\\nexus-learning-studio\\src\\data\\validation-config.json",
   "summary": {
-    "subjects": 6,
-    "questions": 1240,
+    "subjects": 7,
+    "questions": 1840,
     "errors": 0,
     "warnings": 5
   },
@@ -14,7 +14,8 @@
     "data-analytics": 10,
     "machine-learning": 10,
     "deep-learning": 600,
-    "nlp-computer-vision": 600
+    "nlp-computer-vision": 600,
+    "ai-compute-platforms": 600
   },
   "errors": [],
   "warnings": [
@@ -171,6 +172,27 @@
         "Hard": 26.6667,
         "Expert": 26.6667
       }
+    },
+    "ai-compute-platforms": {
+      "total": 600,
+      "counts": {
+        "Basic": 80,
+        "Medium": 200,
+        "Hard": 160,
+        "Expert": 160
+      },
+      "percentages": {
+        "Basic": 13.33,
+        "Medium": 33.33,
+        "Hard": 26.67,
+        "Expert": 26.67
+      },
+      "targets": {
+        "Basic": 13.3333,
+        "Medium": 33.3333,
+        "Hard": 26.6667,
+        "Expert": 26.6667
+      }
     }
   },
   "topicCoverage": {
@@ -181,6 +203,12 @@
       "passed": true
     },
     "nlp-computer-vision": {
+      "actualCount": 600,
+      "minimumQuestionCount": 600,
+      "missingTopics": [],
+      "passed": true
+    },
+    "ai-compute-platforms": {
       "actualCount": 600,
       "minimumQuestionCount": 600,
       "missingTopics": [],

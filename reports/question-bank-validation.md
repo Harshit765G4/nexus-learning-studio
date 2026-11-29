@@ -1,11 +1,11 @@
 # NEXUS Question Bank Validation
 
-Generated: 2026-11-28T21:25:44.527Z
+Generated: 2026-11-29T09:15:56.150Z
 
 ## Summary
 
-- Subjects: 6
-- Questions: 1240
+- Subjects: 7
+- Questions: 1840
 - Errors: 0
 - Warnings: 5
 - Duplicate candidates: 0
@@ -80,6 +80,15 @@ Total: 600
 - Hard: 26.67% (160)
 - Expert: 26.67% (160)
 
+### ai-compute-platforms
+
+Total: 600
+
+- Basic: 13.33% (80)
+- Medium: 33.33% (200)
+- Hard: 26.67% (160)
+- Expert: 26.67% (160)
+
 
 ## Topic Coverage
 
@@ -90,6 +99,12 @@ Total: 600
 - Passed: Yes
 
 ### nlp-computer-vision
+
+- Questions: 600
+- Minimum: 600
+- Passed: Yes
+
+### ai-compute-platforms
 
 - Questions: 600
 - Minimum: 600
