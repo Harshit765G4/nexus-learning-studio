@@ -1,0 +1,3402 @@
+[
+  {
+    "id": "AEC-P-001",
+    "subjectId": "aptitude-effective-communication",
+    "topic": "Aptitude: Practical Time, Speed, Distance & Trains",
+    "difficulty": "Medium",
+    "type": "mcq",
+    "question": "A train of length 240 m travels at 72 km/h and crosses a platform 360 m long. How many seconds pass from the moment the train's front enters the platform until its rear leaves it?",
+    "options": [
+      "30 seconds",
+      "35 seconds",
+      "12 seconds",
+      "18 seconds"
+    ],
+    "correctAnswer": 0,
+    "explanation": "The train covers its own length plus the platform: 600 m. Speed=20 m/s, so time=30 s.",
+    "hint": "The whole train must clear the platform, so use combined length."
+  },
+  {
+    "id": "AEC-P-002",
+    "subjectId": "aptitude-effective-communication",
+    "topic": "Aptitude: Practical Ratio, Proportion & Partnership",
+    "difficulty": "Hard",
+    "type": "mcq",
+    "question": "Two partners fund a learning centre. Partner A invests ₹8,000 for 6 months and Partner B invests ₹4,000 for 12 months. If the annual profit is shared in proportion to capital multiplied by time, what percentage belongs to A?",
+    "options": [
+      "40%",
+      "Insufficient information to determine the result",
+      "60%",
+      "50%"
+    ],
+    "correctAnswer": 3,
+    "explanation": "Capital-time products are 48000 and 48000; A's share = 48000/(48000+48000)×100=50%.",
+    "hint": "Multiply each capital contribution by the time it remains invested."
+  },
+  {
+    "id": "AEC-P-003",
+    "subjectId": "aptitude-effective-communication",
+    "topic": "Aptitude: Practical Percentages, Profit & Loss",
+    "difficulty": "Expert",
+    "type": "mcq",
+    "question": "A professional course costs ₹5,400. The institute offers a 18% discount and then adds 5% tax to the discounted fee. What is the final amount payable, rounded to two decimals?",
+    "options": [
+      "₹4698.00",
+      "₹4649.40",
+      "₹5670.00",
+      "₹4206.60"
+    ],
+    "correctAnswer": 1,
+    "explanation": "Discounted fee = 5400×0.8200000000000001; applying tax gives ₹4649.40.",
+    "hint": "Apply the discount first, then calculate tax on the reduced amount."
+  },
+  {
+    "id": "AEC-P-004",
+    "subjectId": "aptitude-effective-communication",
+    "topic": "Communication: Practical Interviews, Introductions & Elevator Pitches",
+    "difficulty": "Hard",
+    "type": "mcq",
+    "question": "A candidate wants to discuss salary before understanding the role. What is the most professional approach?",
+    "options": [
+      "Ask the interviewer to reveal private salary details even though the answer is unsupported and unrelated to the role",
+      "Avoid all compensation discussion forever without addressing the question asked",
+      "First clarify role scope and expectations, then discuss compensation when the process reaches that stage",
+      "Demand a fixed amount before greeting the interviewer"
+    ],
+    "correctAnswer": 2,
+    "explanation": "Understanding scope gives context for a reasonable compensation conversation while retaining professionalism.",
+    "hint": "Establish the role's responsibilities and process before negotiating details."
+  },
+  {
+    "id": "AEC-P-005",
+    "subjectId": "aptitude-effective-communication",
+    "topic": "Aptitude: Practical Probability & Permutations",
+    "difficulty": "Hard",
+    "type": "mcq",
+    "question": "A review panel must select 2 people from 11 eligible specialists. The selected members have no ranked roles, so their order is irrelevant. How many panels are possible?",
+    "options": [
+      "110",
+      "55",
+      "54",
+      "57"
+    ],
+    "correctAnswer": 1,
+    "explanation": "The selection is unordered, so use C(11,2)=55.",
+    "hint": "Use combinations when rearranging the same selected members does not create a new group."
+  },
+  {
+    "id": "AEC-P-006",
+    "subjectId": "aptitude-effective-communication",
+    "topic": "Aptitude: Practical Number System & Remainder Problems",
+    "difficulty": "Basic",
+    "type": "mcq",
+    "question": "A batch-processing system groups sequential record IDs into blocks of 8. If the current record ID is 337, what is its remainder on division by 8, which indicates its offset within the block?",
+    "options": [
+      "2",
+      "7",
+      "1",
+      "3"
+    ],
+    "correctAnswer": 2,
+    "explanation": "337=42×8+1, so the remainder is 1.",
+    "hint": "Use quotient-remainder form and retain the remainder."
+  },
+  {
+    "id": "AEC-P-007",
+    "subjectId": "aptitude-effective-communication",
+    "topic": "Aptitude: Practical Time, Speed, Distance & Trains",
+    "difficulty": "Basic",
+    "type": "mcq",
+    "question": "A candidate must travel 275 km to an examination centre. If the vehicle averages 55 km/h and does not stop, what is the expected travel time?",
+    "options": [
+      "5.5 hours",
+      "4.5 hours",
+      "15125 hours",
+      "5 hours"
+    ],
+    "correctAnswer": 3,
+    "explanation": "Time = distance/speed = 275/55=5 hours.",
+    "hint": "Use time = distance divided by average speed."
+  },
+  {
+    "id": "AEC-P-008",
+    "subjectId": "aptitude-effective-communication",
+    "topic": "Aptitude: Practical Time, Speed, Distance & Trains",
+    "difficulty": "Basic",
+    "type": "mcq",
+    "question": "A candidate must travel 252 km to an examination centre. If the vehicle averages 84 km/h and does not stop, what is the expected travel time?",
+    "options": [
+      "3 hours",
+      "21168 hours",
+      "2.5 hours",
+      "3.5 hours"
+    ],
+    "correctAnswer": 0,
+    "explanation": "Time = distance/speed = 252/84=3 hours.",
+    "hint": "Use time = distance divided by average speed."
+  },
+  {
+    "id": "AEC-P-009",
+    "subjectId": "aptitude-effective-communication",
+    "topic": "Communication: Practical Personality, Fluency & Questioning",
+    "difficulty": "Expert",
+    "type": "mcq",
+    "question": "A person receives feedback that they interrupt others. Which action can improve the behaviour?",
+    "options": [
+      "Avoid all group discussions while ignoring professional boundaries",
+      "Speak louder to hold the floor even though the action disregards honesty and respect",
+      "Prepare a reply while ignoring the speaker",
+      "Pause, let the speaker finish and summarise before responding"
+    ],
+    "correctAnswer": 3,
+    "explanation": "Deliberate turn-taking and summarising demonstrate listening and reduce interruptions.",
+    "hint": "Choose an observable behaviour that changes the interaction."
+  },
+  {
+    "id": "AEC-P-010",
+    "subjectId": "aptitude-effective-communication",
+    "topic": "Communication: Practical Public Speaking, Presentation & GD",
+    "difficulty": "Hard",
+    "type": "mcq",
+    "question": "During a group discussion, you have spoken twice and another participant has not contributed. What is the best next move?",
+    "options": [
+      "Change the subject without allowing balanced participation",
+      "Tell the participant their silence is unhelpful",
+      "Speak a third time to reinforce your view even though the discussion needs balanced evidence and input",
+      "Invite that participant's perspective and listen to the response"
+    ],
+    "correctAnswer": 3,
+    "explanation": "Inviting participation supports inclusion and demonstrates awareness of group dynamics.",
+    "hint": "Contribute to balanced participation rather than maximising airtime."
+  },
+  {
+    "id": "AEC-P-011",
+    "subjectId": "aptitude-effective-communication",
+    "topic": "Communication: Practical Interviews, Introductions & Elevator Pitches",
+    "difficulty": "Medium",
+    "type": "mcq",
+    "question": "An interviewer asks, 'Tell me about yourself.' Which structure is most effective for a recent graduate?",
+    "options": [
+      "Present current profile, relevant skills or projects, and the role-related direction sought",
+      "List every school subject from childhood even though the answer is unsupported and unrelated to the role",
+      "Describe unrelated family details without addressing the question asked",
+      "Recite a memorised paragraph with no role connection"
+    ],
+    "correctAnswer": 0,
+    "explanation": "A concise professional introduction links the candidate's present profile and evidence to the opportunity.",
+    "hint": "Move from who you are to relevant evidence and why this role fits."
+  },
+  {
+    "id": "AEC-P-012",
+    "subjectId": "aptitude-effective-communication",
+    "topic": "Aptitude: Practical Time & Work and Wages",
+    "difficulty": "Medium",
+    "type": "mcq",
+    "question": "Two analysts complete a data-cleaning task individually in 16 and 24 hours. If they work simultaneously at constant rates, how many hours are required to complete the task?",
+    "options": [
+      "9.6 hours",
+      "20 hours",
+      "40 hours",
+      "16 hours"
+    ],
+    "correctAnswer": 0,
+    "explanation": "Combined hourly rate=1/16+1/24; time=9.6 hours.",
+    "hint": "Add the rates of work rather than the individual completion times."
+  },
+  {
+    "id": "AEC-P-013",
+    "subjectId": "aptitude-effective-communication",
+    "topic": "Communication: Practical Grammar & Sentence Correction",
+    "difficulty": "Medium",
+    "type": "mcq",
+    "question": "Choose the correct completion: 'Neither the supervisor nor the trainees ___ available at the time.'",
+    "options": [
+      "be",
+      "were",
+      "is",
+      "was"
+    ],
+    "correctAnswer": 1,
+    "explanation": "With neither...nor, the verb commonly agrees with the nearer subject; trainees is plural, so were is used.",
+    "hint": "Check the subject nearest to the verb in this construction."
+  },
+  {
+    "id": "AEC-P-014",
+    "subjectId": "aptitude-effective-communication",
+    "topic": "Communication: Practical Interviews, Introductions & Elevator Pitches",
+    "difficulty": "Expert",
+    "type": "mcq",
+    "question": "A candidate is asked a technical question and does not know the exact answer. What should they do?",
+    "options": [
+      "Claim that the question is irrelevant",
+      "Change the subject immediately even though the answer is unsupported and unrelated to the role",
+      "State what they know, explain a reasonable approach and be clear about the uncertainty",
+      "Invent a confident answer without addressing the question asked"
+    ],
+    "correctAnswer": 2,
+    "explanation": "Honest reasoning reveals problem-solving ability without presenting speculation as fact.",
+    "hint": "Separate established knowledge from an inference or uncertainty."
+  },
+  {
+    "id": "AEC-P-015",
+    "subjectId": "aptitude-effective-communication",
+    "topic": "Communication: Practical Personality, Fluency & Questioning",
+    "difficulty": "Expert",
+    "type": "mcq",
+    "question": "A participant is asked to greet a new group at the start of a formal workshop. Which opening is appropriate?",
+    "options": [
+      "I will speak only if someone asks even though the action disregards honesty and respect",
+      "You all know why we are here while ignoring professional boundaries",
+      "Good morning. I am pleased to meet you, and I look forward to working with you today.",
+      "Hey folks, let's just get this over with"
+    ],
+    "correctAnswer": 2,
+    "explanation": "The greeting is courteous, clear and suitable for a formal learning setting.",
+    "hint": "Match the greeting to the audience and occasion."
+  },
+  {
+    "id": "AEC-P-016",
+    "subjectId": "aptitude-effective-communication",
+    "topic": "Aptitude: Practical Pipes, Cisterns & Boats",
+    "difficulty": "Basic",
+    "type": "mcq",
+    "question": "Two inlet pipes fill a reservoir independently in 30 and 45 hours. If both operate together from empty at constant rates, how long will filling take?",
+    "options": [
+      "18 hours",
+      "37.5 hours",
+      "30 hours",
+      "75 hours"
+    ],
+    "correctAnswer": 0,
+    "explanation": "Combined rate=1/30+1/45 tank/hour; time=18 hours.",
+    "hint": "Convert each filling time into a rate, then add rates."
+  },
+  {
+    "id": "AEC-P-017",
+    "subjectId": "aptitude-effective-communication",
+    "topic": "Communication: Practical Group Discussion & Presentation Skills",
+    "difficulty": "Medium",
+    "type": "mcq",
+    "question": "A group is discussing whether a company should adopt a four-day workweek. Which contribution is most useful early in the discussion?",
+    "options": [
+      "Repeat the topic without adding a dimension",
+      "Introduce an unrelated personal complaint without allowing balanced participation",
+      "Insist that one side is obviously correct even though the discussion needs balanced evidence and input",
+      "Define the decision criteria, such as productivity, employee wellbeing and customer coverage"
+    ],
+    "correctAnswer": 3,
+    "explanation": "Agreeing on relevant criteria helps the group compare arguments rather than exchange unsupported opinions.",
+    "hint": "Establish what evidence or outcomes should guide the discussion."
+  },
+  {
+    "id": "AEC-P-018",
+    "subjectId": "aptitude-effective-communication",
+    "topic": "Aptitude: Practical Percentages, Profit & Loss",
+    "difficulty": "Medium",
+    "type": "mcq",
+    "question": "A professional course costs ₹1,600. The institute offers a 7.5% discount and then adds 12% tax to the discounted fee. What is the final amount payable, rounded to two decimals?",
+    "options": [
+      "₹1657.60",
+      "₹1302.40",
+      "₹1792.00",
+      "₹1672.00"
+    ],
+    "correctAnswer": 0,
+    "explanation": "Discounted fee = 1600×0.925; applying tax gives ₹1657.60.",
+    "hint": "Apply the discount first, then calculate tax on the reduced amount."
+  },
+  {
+    "id": "AEC-P-019",
+    "subjectId": "aptitude-effective-communication",
+    "topic": "Aptitude: Practical Time, Speed, Distance & Trains",
+    "difficulty": "Medium",
+    "type": "mcq",
+    "question": "A train of length 100 m travels at 54 km/h and crosses a platform 200 m long. How many seconds pass from the moment the train's front enters the platform until its rear leaves it?",
+    "options": [
+      "25 seconds",
+      "20 seconds",
+      "13.3333 seconds",
+      "6.66667 seconds"
+    ],
+    "correctAnswer": 1,
+    "explanation": "The train covers its own length plus the platform: 300 m. Speed=15 m/s, so time=20 s.",
+    "hint": "The whole train must clear the platform, so use combined length."
+  },
+  {
+    "id": "AEC-P-020",
+    "subjectId": "aptitude-effective-communication",
+    "topic": "Communication: Practical Listening & Reading",
+    "difficulty": "Medium",
+    "type": "mcq",
+    "question": "A speaker gives a room number and then repeats it slowly. What should a listener do?",
+    "options": [
+      "Assume the speaker changed the topic",
+      "Record only the first sound even though that detail changes the message heard",
+      "Ignore the repetition without checking the speaker's correction",
+      "Confirm the repeated number and record the final clear version"
+    ],
+    "correctAnswer": 3,
+    "explanation": "Repetition and slower delivery often signal important information or clarification.",
+    "hint": "Use repetition as a cue to verify an exact detail."
+  },
+  {
+    "id": "AEC-P-021",
+    "subjectId": "aptitude-effective-communication",
+    "topic": "Aptitude: Practical Simple & Compound Interest",
+    "difficulty": "Hard",
+    "type": "mcq",
+    "question": "A student deposits ₹22,000 in an account paying 9% per annum compounded annually. What will the balance be after 2 years, rounded to the nearest rupee?",
+    "options": [
+      "₹25,960",
+      "₹26,638",
+      "₹26,138",
+      "₹25,638"
+    ],
+    "correctAnswer": 2,
+    "explanation": "Balance = 22000(1+9/100)^2=₹26138.20, approximately ₹26,138.",
+    "hint": "Compound each year's interest into the balance before calculating the next year."
+  },
+  {
+    "id": "AEC-P-022",
+    "subjectId": "aptitude-effective-communication",
+    "topic": "Aptitude: Practical Averages, Mixtures & Alligation",
+    "difficulty": "Hard",
+    "type": "mcq",
+    "question": "A learner has scored 45, 55 and 65 in three assessments. What score is needed in the fourth assessment to make the four-test average exactly 57?",
+    "options": [
+      "59",
+      "57",
+      "67",
+      "63"
+    ],
+    "correctAnswer": 3,
+    "explanation": "Required total=57.0×4=228; subtract 165 to get 63.",
+    "hint": "Convert the target average to a total before finding the missing score."
+  },
+  {
+    "id": "AEC-P-023",
+    "subjectId": "aptitude-effective-communication",
+    "topic": "Aptitude: Practical Probability & Permutations",
+    "difficulty": "Expert",
+    "type": "mcq",
+    "question": "A review panel must select 3 people from 10 eligible specialists. The selected members have no ranked roles, so their order is irrelevant. How many panels are possible?",
+    "options": [
+      "119",
+      "122",
+      "120",
+      "720"
+    ],
+    "correctAnswer": 2,
+    "explanation": "The selection is unordered, so use C(10,3)=120.",
+    "hint": "Use combinations when rearranging the same selected members does not create a new group."
+  },
+  {
+    "id": "AEC-P-024",
+    "subjectId": "aptitude-effective-communication",
+    "topic": "Aptitude: Practical Percentages, Profit & Loss",
+    "difficulty": "Expert",
+    "type": "mcq",
+    "question": "A professional course costs ₹8,400. The institute offers a 15% discount and then adds 12% tax to the discounted fee. What is the final amount payable, rounded to two decimals?",
+    "options": [
+      "₹7996.80",
+      "₹6283.20",
+      "₹8148.00",
+      "₹9408.00"
+    ],
+    "correctAnswer": 0,
+    "explanation": "Discounted fee = 8400×0.85; applying tax gives ₹7996.80.",
+    "hint": "Apply the discount first, then calculate tax on the reduced amount."
+  },
+  {
+    "id": "AEC-P-025",
+    "subjectId": "aptitude-effective-communication",
+    "topic": "Aptitude: Practical Time, Speed, Distance & Trains",
+    "difficulty": "Medium",
+    "type": "mcq",
+    "question": "A candidate must travel 156 km to an examination centre. If the vehicle averages 52 km/h and does not stop, what is the expected travel time?",
+    "options": [
+      "3 hours",
+      "2.5 hours",
+      "3.5 hours",
+      "8112 hours"
+    ],
+    "correctAnswer": 0,
+    "explanation": "Time = distance/speed = 156/52=3 hours.",
+    "hint": "Use time = distance divided by average speed."
+  },
+  {
+    "id": "AEC-P-026",
+    "subjectId": "aptitude-effective-communication",
+    "topic": "Aptitude: Practical Time, Speed, Distance & Trains",
+    "difficulty": "Medium",
+    "type": "mcq",
+    "question": "A train of length 210 m travels at 90 km/h and crosses a platform 290 m long. How many seconds pass from the moment the train's front enters the platform until its rear leaves it?",
+    "options": [
+      "20 seconds",
+      "25 seconds",
+      "8.4 seconds",
+      "11.6 seconds"
+    ],
+    "correctAnswer": 0,
+    "explanation": "The train covers its own length plus the platform: 500 m. Speed=25 m/s, so time=20 s.",
+    "hint": "The whole train must clear the platform, so use combined length."
+  },
+  {
+    "id": "AEC-P-027",
+    "subjectId": "aptitude-effective-communication",
+    "topic": "Aptitude: Practical Number System & Remainder Problems",
+    "difficulty": "Basic",
+    "type": "mcq",
+    "question": "A batch-processing system groups sequential record IDs into blocks of 12. If the current record ID is 2045, what is its remainder on division by 12, which indicates its offset within the block?",
+    "options": [
+      "5",
+      "6",
+      "Insufficient information to determine the result",
+      "7"
+    ],
+    "correctAnswer": 0,
+    "explanation": "2045=170×12+5, so the remainder is 5.",
+    "hint": "Use quotient-remainder form and retain the remainder."
+  },
+  {
+    "id": "AEC-P-028",
+    "subjectId": "aptitude-effective-communication",
+    "topic": "Communication: Practical Personal & Online Interview",
+    "difficulty": "Hard",
+    "type": "mcq",
+    "question": "A candidate needs repetition because audio briefly breaks up. Which phrase is best?",
+    "options": [
+      "Your connection is terrible even though that detail changes the message heard",
+      "I did not listen without checking the speaker's correction",
+      "Could you please repeat the last part? The audio briefly cut out.",
+      "Say everything again from the beginning"
+    ],
+    "correctAnswer": 2,
+    "explanation": "The request is specific and courteous and explains why repetition is needed.",
+    "hint": "Ask for the missing portion clearly and politely."
+  },
+  {
+    "id": "AEC-P-029",
+    "subjectId": "aptitude-effective-communication",
+    "topic": "Aptitude: Practical Percentages, Profit & Loss",
+    "difficulty": "Expert",
+    "type": "mcq",
+    "question": "A professional course costs ₹6,400. The institute offers a 25% discount and then adds 5% tax to the discounted fee. What is the final amount payable, rounded to two decimals?",
+    "options": [
+      "₹5120.00",
+      "₹6720.00",
+      "₹4560.00",
+      "₹5040.00"
+    ],
+    "correctAnswer": 3,
+    "explanation": "Discounted fee = 6400×0.75; applying tax gives ₹5040.00.",
+    "hint": "Apply the discount first, then calculate tax on the reduced amount."
+  },
+  {
+    "id": "AEC-P-030",
+    "subjectId": "aptitude-effective-communication",
+    "topic": "Communication: Practical Interviews, Introductions & Elevator Pitches",
+    "difficulty": "Medium",
+    "type": "mcq",
+    "question": "An interviewer asks about a failure. Which response is strongest?",
+    "options": [
+      "Describe a specific setback, explain the learning and show what changed afterward",
+      "Claim that no failure has ever occurred even though the answer is unsupported and unrelated to the role",
+      "Avoid explaining the outcome without addressing the question asked",
+      "Blame the entire team without reflection"
+    ],
+    "correctAnswer": 0,
+    "explanation": "A credible answer demonstrates accountability, reflection and subsequent action.",
+    "hint": "Use an example that shows learning rather than defensiveness."
+  },
+  {
+    "id": "AEC-P-031",
+    "subjectId": "aptitude-effective-communication",
+    "topic": "Aptitude: Practical Percentages, Profit & Loss",
+    "difficulty": "Medium",
+    "type": "mcq",
+    "question": "A professional course costs ₹2,750. The institute offers a 8% discount and then adds 18% tax to the discounted fee. What is the final amount payable, rounded to two decimals?",
+    "options": [
+      "₹2074.60",
+      "₹3245.00",
+      "₹2985.40",
+      "₹3025.00"
+    ],
+    "correctAnswer": 2,
+    "explanation": "Discounted fee = 2750×0.92; applying tax gives ₹2985.40.",
+    "hint": "Apply the discount first, then calculate tax on the reduced amount."
+  },
+  {
+    "id": "AEC-P-032",
+    "subjectId": "aptitude-effective-communication",
+    "topic": "Aptitude: Practical Probability & Permutations",
+    "difficulty": "Medium",
+    "type": "mcq",
+    "question": "A four-member committee is selected from six women and four men. The committee must contain exactly two women and two men. How many committees satisfy the requirement?",
+    "options": [
+      "60",
+      "120",
+      "210",
+      "90"
+    ],
+    "correctAnswer": 3,
+    "explanation": "Choose two women from six and two men from four: C(6,2)×C(4,2)=15×6=90.",
+    "hint": "Count the choices within each required group and multiply them."
+  },
+  {
+    "id": "AEC-P-033",
+    "subjectId": "aptitude-effective-communication",
+    "topic": "Aptitude: Practical Percentages, Profit & Loss",
+    "difficulty": "Hard",
+    "type": "mcq",
+    "question": "A professional course costs ₹2,500. The institute offers a 12% discount and then adds 5% tax to the discounted fee. What is the final amount payable, rounded to two decimals?",
+    "options": [
+      "₹2090.00",
+      "₹2325.00",
+      "₹2310.00",
+      "₹2625.00"
+    ],
+    "correctAnswer": 2,
+    "explanation": "Discounted fee = 2500×0.88; applying tax gives ₹2310.00.",
+    "hint": "Apply the discount first, then calculate tax on the reduced amount."
+  },
+  {
+    "id": "AEC-P-034",
+    "subjectId": "aptitude-effective-communication",
+    "topic": "Aptitude: Practical Time, Speed, Distance & Trains",
+    "difficulty": "Hard",
+    "type": "mcq",
+    "question": "A train of length 250 m travels at 108 km/h and crosses a platform 350 m long. How many seconds pass from the moment the train's front enters the platform until its rear leaves it?",
+    "options": [
+      "11.6667 seconds",
+      "25 seconds",
+      "8.33333 seconds",
+      "20 seconds"
+    ],
+    "correctAnswer": 3,
+    "explanation": "The train covers its own length plus the platform: 600 m. Speed=30 m/s, so time=20 s.",
+    "hint": "The whole train must clear the platform, so use combined length."
+  },
+  {
+    "id": "AEC-P-035",
+    "subjectId": "aptitude-effective-communication",
+    "topic": "Aptitude: Practical Ratio, Proportion & Partnership",
+    "difficulty": "Medium",
+    "type": "mcq",
+    "question": "Two partners fund a learning centre. Partner A invests ₹6,000 for 10 months and Partner B invests ₹9,000 for 4 months. If the annual profit is shared in proportion to capital multiplied by time, what percentage belongs to A?",
+    "options": [
+      "72.5%",
+      "62.5%",
+      "37.5%",
+      "52.5%"
+    ],
+    "correctAnswer": 1,
+    "explanation": "Capital-time products are 60000 and 36000; A's share = 60000/(60000+36000)×100=62.5%.",
+    "hint": "Multiply each capital contribution by the time it remains invested."
+  },
+  {
+    "id": "AEC-P-036",
+    "subjectId": "aptitude-effective-communication",
+    "topic": "Aptitude: Practical Probability & Permutations",
+    "difficulty": "Medium",
+    "type": "mcq",
+    "question": "A quality-control box has 4 acceptable samples and 8 defective samples. One is selected at random. What is the probability that it is acceptable?",
+    "options": [
+      "4/12",
+      "8/12",
+      "1/13",
+      "4/8"
+    ],
+    "correctAnswer": 0,
+    "explanation": "Favourable samples=4; total samples=12; probability=4/12.",
+    "hint": "Count favourable cases and divide by all equally likely cases."
+  },
+  {
+    "id": "AEC-P-037",
+    "subjectId": "aptitude-effective-communication",
+    "topic": "Aptitude: Practical Data Interpretation & Logical Reasoning",
+    "difficulty": "Medium",
+    "type": "mcq",
+    "question": "A candidate checks a wall clock at 5:40. What is the smaller angle between the hour hand and minute hand at that exact time?",
+    "options": [
+      "90°",
+      "290°",
+      "70°",
+      "100°"
+    ],
+    "correctAnswer": 2,
+    "explanation": "Minute hand=240°; hour hand=170.0°; smaller difference=70°.",
+    "hint": "The hour hand moves continuously, so include half a degree per minute."
+  },
+  {
+    "id": "AEC-P-038",
+    "subjectId": "aptitude-effective-communication",
+    "topic": "Communication: Practical Tenses, Voice & Reported Speech",
+    "difficulty": "Hard",
+    "type": "mcq",
+    "question": "A trainer wants to emphasise the action rather than the person who performed it. Which revision best changes 'The technician repaired the projector' into passive voice?",
+    "options": [
+      "The projector has repairing by the technician",
+      "The projector repaired the technician",
+      "The technician was repaired by the projector",
+      "The projector was repaired by the technician"
+    ],
+    "correctAnswer": 3,
+    "explanation": "The object becomes the subject and the past simple passive uses was plus repaired.",
+    "hint": "Move the object to subject position and form the passive with the correct tense."
+  },
+  {
+    "id": "AEC-P-039",
+    "subjectId": "aptitude-effective-communication",
+    "topic": "Communication: Practical Personal & Online Interview",
+    "difficulty": "Hard",
+    "type": "mcq",
+    "question": "A panel asks why there is a gap in your resume. Which response is most appropriate?",
+    "options": [
+      "Avoid answering and change the subject",
+      "Criticise every previous organisation even though the answer is unsupported and unrelated to the role",
+      "Give a truthful, concise explanation and focus on readiness for the role",
+      "Invent an employer without addressing the question asked"
+    ],
+    "correctAnswer": 2,
+    "explanation": "Honesty and a forward-looking explanation address the question without unnecessary detail.",
+    "hint": "Be factual, concise and return to your readiness."
+  },
+  {
+    "id": "AEC-P-040",
+    "subjectId": "aptitude-effective-communication",
+    "topic": "Aptitude: Practical Data Interpretation & Logical Reasoning",
+    "difficulty": "Medium",
+    "type": "mcq",
+    "question": "A service dashboard reports an average of 150 tickets resolved per day over 24 working days. Assuming the rate was constant, what was the total number of resolved tickets?",
+    "options": [
+      "3700",
+      "3600",
+      "3576",
+      "174"
+    ],
+    "correctAnswer": 1,
+    "explanation": "Total resolved=150×24=3600 tickets.",
+    "hint": "Multiply the daily rate by the number of working days."
+  },
+  {
+    "id": "AEC-P-041",
+    "subjectId": "aptitude-effective-communication",
+    "topic": "Aptitude: Practical Probability & Permutations",
+    "difficulty": "Hard",
+    "type": "mcq",
+    "question": "Nine applicants are considered for a three-person project group. One named specialist must be included, and the remaining two places can be filled by any of the other applicants. How many groups are possible?",
+    "options": [
+      "28",
+      "36",
+      "56",
+      "84"
+    ],
+    "correctAnswer": 0,
+    "explanation": "The named specialist is fixed, so choose two of the remaining eight: C(8,2)=28.",
+    "hint": "Fix the required member first, then select the remaining places."
+  },
+  {
+    "id": "AEC-P-042",
+    "subjectId": "aptitude-effective-communication",
+    "topic": "Aptitude: Practical Time, Speed, Distance & Trains",
+    "difficulty": "Basic",
+    "type": "mcq",
+    "question": "A candidate must travel 315 km to an examination centre. If the vehicle averages 70 km/h and does not stop, what is the expected travel time?",
+    "options": [
+      "22050 hours",
+      "4 hours",
+      "5 hours",
+      "4.5 hours"
+    ],
+    "correctAnswer": 3,
+    "explanation": "Time = distance/speed = 315/70=4.5 hours.",
+    "hint": "Use time = distance divided by average speed."
+  },
+  {
+    "id": "AEC-P-043",
+    "subjectId": "aptitude-effective-communication",
+    "topic": "Communication: Practical Personality, Fluency & Questioning",
+    "difficulty": "Expert",
+    "type": "mcq",
+    "question": "A candidate gives a correct answer but avoids eye contact, folds their arms tightly and speaks too quietly to be heard. What should be improved first?",
+    "options": [
+      "Speak much faster without addressing the question asked",
+      "Avoid answering follow-up questions",
+      "Use a more open, comfortable posture and an audible speaking volume",
+      "Add more technical jargon even though the answer is unsupported and unrelated to the role"
+    ],
+    "correctAnswer": 2,
+    "explanation": "Posture and volume affect how accessible and confident the message appears; they should be adjusted without forcing unnatural behaviour.",
+    "hint": "Focus on visible and audible behaviours that support the message."
+  },
+  {
+    "id": "AEC-P-044",
+    "subjectId": "aptitude-effective-communication",
+    "topic": "Aptitude: Practical Number System & Remainder Problems",
+    "difficulty": "Medium",
+    "type": "mcq",
+    "question": "A batch-processing system groups sequential record IDs into blocks of 7. If the current record ID is 583, what is its remainder on division by 7, which indicates its offset within the block?",
+    "options": [
+      "3",
+      "4",
+      "5",
+      "2"
+    ],
+    "correctAnswer": 3,
+    "explanation": "583=83×7+2, so the remainder is 2.",
+    "hint": "Use quotient-remainder form and retain the remainder."
+  },
+  {
+    "id": "AEC-P-045",
+    "subjectId": "aptitude-effective-communication",
+    "topic": "Communication: Practical Personal & Online Interview",
+    "difficulty": "Hard",
+    "type": "mcq",
+    "question": "Before an online interview, a candidate plans to use a virtual background. What should be checked?",
+    "options": [
+      "Whether it is stable, professional and does not obscure the candidate",
+      "Whether it makes the connection slower without notifying the interview panel",
+      "Whether it hides all facial expressions even though the interviewer cannot hear the answer or see the issue",
+      "Whether it contains animated distractions"
+    ],
+    "correctAnswer": 0,
+    "explanation": "The background should support a professional setting without distracting or obscuring the speaker.",
+    "hint": "Test appearance and performance before the meeting."
+  },
+  {
+    "id": "AEC-P-046",
+    "subjectId": "aptitude-effective-communication",
+    "topic": "Aptitude: Practical Time & Work and Wages",
+    "difficulty": "Medium",
+    "type": "mcq",
+    "question": "Two analysts complete a data-cleaning task individually in 10 and 15 hours. If they work simultaneously at constant rates, how many hours are required to complete the task?",
+    "options": [
+      "12.5 hours",
+      "6 hours",
+      "25 hours",
+      "10 hours"
+    ],
+    "correctAnswer": 1,
+    "explanation": "Combined hourly rate=1/10+1/15; time=6 hours.",
+    "hint": "Add the rates of work rather than the individual completion times."
+  },
+  {
+    "id": "AEC-P-047",
+    "subjectId": "aptitude-effective-communication",
+    "topic": "Aptitude: Practical Ratio, Proportion & Partnership",
+    "difficulty": "Expert",
+    "type": "mcq",
+    "question": "Two partners fund a learning centre. Partner A invests ₹7,500 for 8 months and Partner B invests ₹5,000 for 12 months. If the annual profit is shared in proportion to capital multiplied by time, what percentage belongs to A?",
+    "options": [
+      "60%",
+      "40%",
+      "Insufficient information to determine the result",
+      "50%"
+    ],
+    "correctAnswer": 3,
+    "explanation": "Capital-time products are 60000 and 60000; A's share = 60000/(60000+60000)×100=50%.",
+    "hint": "Multiply each capital contribution by the time it remains invested."
+  },
+  {
+    "id": "AEC-P-048",
+    "subjectId": "aptitude-effective-communication",
+    "topic": "Aptitude: Practical Simple & Compound Interest",
+    "difficulty": "Medium",
+    "type": "mcq",
+    "question": "A student deposits ₹24,000 in an account paying 7% per annum compounded annually. What will the balance be after 3 years, rounded to the nearest rupee?",
+    "options": [
+      "₹29,901",
+      "₹29,401",
+      "₹29,040",
+      "₹28,901"
+    ],
+    "correctAnswer": 1,
+    "explanation": "Balance = 24000(1+7/100)^3=₹29401.03, approximately ₹29,401.",
+    "hint": "Compound each year's interest into the balance before calculating the next year."
+  },
+  {
+    "id": "AEC-P-049",
+    "subjectId": "aptitude-effective-communication",
+    "topic": "Communication: Practical Vocabulary, Idioms, Synonyms & Spelling",
+    "difficulty": "Expert",
+    "type": "mcq",
+    "question": "A project update says that the team will 'mitigate' a delivery risk. Which replacement preserves the meaning most closely?",
+    "options": [
+      "Reduce the likelihood or impact of the risk",
+      "Ignore the risk until delivery",
+      "Transfer every task to another team",
+      "Guarantee that the risk will occur"
+    ],
+    "correctAnswer": 0,
+    "explanation": "To mitigate a risk is to make it less severe or less likely, not necessarily eliminate it.",
+    "hint": "Look for a word meaning lessen or make less harmful."
+  },
+  {
+    "id": "AEC-P-050",
+    "subjectId": "aptitude-effective-communication",
+    "topic": "Aptitude: Practical Pipes, Cisterns & Boats",
+    "difficulty": "Basic",
+    "type": "mcq",
+    "question": "Two inlet pipes fill a reservoir independently in 18 and 27 hours. If both operate together from empty at constant rates, how long will filling take?",
+    "options": [
+      "22.5 hours",
+      "45 hours",
+      "10.8 hours",
+      "18 hours"
+    ],
+    "correctAnswer": 2,
+    "explanation": "Combined rate=1/18+1/27 tank/hour; time=10.8 hours.",
+    "hint": "Convert each filling time into a rate, then add rates."
+  },
+  {
+    "id": "AEC-P-051",
+    "subjectId": "aptitude-effective-communication",
+    "topic": "Aptitude: Practical Probability & Permutations",
+    "difficulty": "Medium",
+    "type": "mcq",
+    "question": "A quality-control box has 5 acceptable samples and 7 defective samples. One is selected at random. What is the probability that it is acceptable?",
+    "options": [
+      "1/13",
+      "7/12",
+      "5/12",
+      "5/7"
+    ],
+    "correctAnswer": 2,
+    "explanation": "Favourable samples=5; total samples=12; probability=5/12.",
+    "hint": "Count favourable cases and divide by all equally likely cases."
+  },
+  {
+    "id": "AEC-P-052",
+    "subjectId": "aptitude-effective-communication",
+    "topic": "Aptitude: Practical Ratio, Proportion & Partnership",
+    "difficulty": "Hard",
+    "type": "mcq",
+    "question": "Partner A invests ₹6,000 for 8 months and Partner B invests ₹9,000 for 4 months. If the venture earns ₹28,000 and profit is distributed in proportion to capital-time, how much does A receive?",
+    "options": [
+      "₹12,000",
+      "₹14,000",
+      "₹18,000",
+      "₹16,000"
+    ],
+    "correctAnswer": 3,
+    "explanation": "Capital-time values are 48,000 and 36,000, giving A a 4:3 share. A receives 4/7×₹28,000=₹16,000.",
+    "hint": "Multiply capital by months for each partner, simplify the ratio and apply it to profit."
+  },
+  {
+    "id": "AEC-P-053",
+    "subjectId": "aptitude-effective-communication",
+    "topic": "Communication: Practical Vocabulary, Idioms, Synonyms & Spelling",
+    "difficulty": "Medium",
+    "type": "mcq",
+    "question": "A team lead says, 'We should not reinvent the wheel.' What does the idiom mean in this context?",
+    "options": [
+      "Build a new machine despite the mismatch with the context",
+      "Avoid creating a solution that already exists and works",
+      "Repeat every mistake made before even though the selected word changes the intended meaning",
+      "Delay the project until equipment arrives"
+    ],
+    "correctAnswer": 1,
+    "explanation": "The idiom advises using an adequate existing solution instead of unnecessarily duplicating effort.",
+    "hint": "Interpret the expression figuratively in the project context."
+  },
+  {
+    "id": "AEC-P-054",
+    "subjectId": "aptitude-effective-communication",
+    "topic": "Communication: Practical Grammar & Sentence Correction",
+    "difficulty": "Medium",
+    "type": "mcq",
+    "question": "A candidate writes, 'I am interested to apply for the role.' Which edit is standard?",
+    "options": [
+      "I am interested for applying the role",
+      "I am interested on apply for the role",
+      "I interested to applying",
+      "I am interested in applying for the role"
+    ],
+    "correctAnswer": 3,
+    "explanation": "Interested in is followed by a noun or gerund; applying is appropriate.",
+    "hint": "Use the preposition in with interested in this construction."
+  },
+  {
+    "id": "AEC-P-055",
+    "subjectId": "aptitude-effective-communication",
+    "topic": "Communication: Practical Email, Letter & Essay Writing",
+    "difficulty": "Expert",
+    "type": "mcq",
+    "question": "A formal complaint letter should identify a remedy. Which sentence is most appropriate?",
+    "options": [
+      "Fix this somehow while omitting the requested action",
+      "You must give me anything I demand even though the wording obscures the purpose and request",
+      "I would appreciate a replacement or refund in accordance with the applicable policy.",
+      "I am angry and will not explain why"
+    ],
+    "correctAnswer": 2,
+    "explanation": "The sentence specifies reasonable remedies and remains respectful.",
+    "hint": "Make the requested outcome concrete and proportionate."
+  },
+  {
+    "id": "AEC-P-056",
+    "subjectId": "aptitude-effective-communication",
+    "topic": "Aptitude: Practical Time, Speed, Distance & Trains",
+    "difficulty": "Basic",
+    "type": "mcq",
+    "question": "A candidate must travel 420 km to an examination centre. If the vehicle averages 80 km/h and does not stop, what is the expected travel time?",
+    "options": [
+      "33600 hours",
+      "5.25 hours",
+      "4.75 hours",
+      "5.75 hours"
+    ],
+    "correctAnswer": 1,
+    "explanation": "Time = distance/speed = 420/80=5.25 hours.",
+    "hint": "Use time = distance divided by average speed."
+  },
+  {
+    "id": "AEC-P-057",
+    "subjectId": "aptitude-effective-communication",
+    "topic": "Aptitude: Practical Time & Work and Wages",
+    "difficulty": "Medium",
+    "type": "mcq",
+    "question": "Two analysts complete a data-cleaning task individually in 9 and 18 hours. If they work simultaneously at constant rates, how many hours are required to complete the task?",
+    "options": [
+      "6 hours",
+      "27 hours",
+      "9 hours",
+      "13.5 hours"
+    ],
+    "correctAnswer": 0,
+    "explanation": "Combined hourly rate=1/9+1/18; time=6 hours.",
+    "hint": "Add the rates of work rather than the individual completion times."
+  },
+  {
+    "id": "AEC-P-058",
+    "subjectId": "aptitude-effective-communication",
+    "topic": "Aptitude: Practical Time & Work and Wages",
+    "difficulty": "Expert",
+    "type": "mcq",
+    "question": "Two analysts complete a data-cleaning task individually in 14 and 21 hours. If they work simultaneously at constant rates, how many hours are required to complete the task?",
+    "options": [
+      "17.5 hours",
+      "8.4 hours",
+      "14 hours",
+      "35 hours"
+    ],
+    "correctAnswer": 1,
+    "explanation": "Combined hourly rate=1/14+1/21; time=8.4 hours.",
+    "hint": "Add the rates of work rather than the individual completion times."
+  },
+  {
+    "id": "AEC-P-059",
+    "subjectId": "aptitude-effective-communication",
+    "topic": "Aptitude: Practical Number System & Remainder Problems",
+    "difficulty": "Medium",
+    "type": "mcq",
+    "question": "A batch-processing system groups sequential record IDs into blocks of 11. If the current record ID is 1256, what is its remainder on division by 11, which indicates its offset within the block?",
+    "options": [
+      "9",
+      "4",
+      "2",
+      "3"
+    ],
+    "correctAnswer": 2,
+    "explanation": "1256=114×11+2, so the remainder is 2.",
+    "hint": "Use quotient-remainder form and retain the remainder."
+  },
+  {
+    "id": "AEC-P-060",
+    "subjectId": "aptitude-effective-communication",
+    "topic": "Communication: Practical Tenses, Voice & Reported Speech",
+    "difficulty": "Hard",
+    "type": "mcq",
+    "question": "A supervisor says, 'Submit the revised report by Friday.' Which reported version preserves the instruction?",
+    "options": [
+      "The supervisor instructed us to submit the revised report by Friday",
+      "The supervisor said us submit the report by Friday while leaving the grammar rule unresolved",
+      "The supervisor instructed that we submitted the report yesterday",
+      "The supervisor asked whether the report was Friday even though the wording changes the intended meaning"
+    ],
+    "correctAnswer": 0,
+    "explanation": "An imperative is commonly reported with a reporting verb followed by an object and to-infinitive.",
+    "hint": "Convert the imperative into a reported instruction."
+  },
+  {
+    "id": "AEC-P-061",
+    "subjectId": "aptitude-effective-communication",
+    "topic": "Communication: Practical Listening & Reading",
+    "difficulty": "Hard",
+    "type": "mcq",
+    "question": "A speaker gives an opinion and says, 'The survey results support this view.' What role do the survey results play?",
+    "options": [
+      "They are a greeting",
+      "They replace the topic",
+      "They contradict the speaker automatically",
+      "They are presented as supporting evidence"
+    ],
+    "correctAnswer": 3,
+    "explanation": "The phrase explicitly connects the results to support for the claim.",
+    "hint": "Identify how the speaker connects evidence to the claim."
+  },
+  {
+    "id": "AEC-P-062",
+    "subjectId": "aptitude-effective-communication",
+    "topic": "Communication: Practical Public Speaking, Presentation & GD",
+    "difficulty": "Expert",
+    "type": "mcq",
+    "question": "A presenter sees that the last row cannot read a chart label. What is the best correction?",
+    "options": [
+      "Enlarge the label and simplify the chart",
+      "Add more detail in a smaller font",
+      "Turn off the projector",
+      "Keep it because the presenter can read it"
+    ],
+    "correctAnswer": 0,
+    "explanation": "Legibility is essential; simplify and enlarge visual information for the viewing distance.",
+    "hint": "Design for the audience's ability to see and interpret the slide."
+  },
+  {
+    "id": "AEC-P-063",
+    "subjectId": "aptitude-effective-communication",
+    "topic": "Communication: Practical Grammar & Sentence Correction",
+    "difficulty": "Medium",
+    "type": "mcq",
+    "question": "A manager writes, 'Please revert back to me.' Which edit is clearest for requesting a response?",
+    "options": [
+      "Please reply to me",
+      "Please revert me back",
+      "Please revert again back to me",
+      "Please return back to me"
+    ],
+    "correctAnswer": 0,
+    "explanation": "Reply states the intended action directly and avoids the redundant back.",
+    "hint": "Choose the verb that precisely describes the requested action."
+  },
+  {
+    "id": "AEC-P-064",
+    "subjectId": "aptitude-effective-communication",
+    "topic": "Communication: Practical Grammar & Sentence Correction",
+    "difficulty": "Medium",
+    "type": "mcq",
+    "question": "Choose the sentence with parallel structure.",
+    "options": [
+      "The role requires to analyse, report preparation and presenting findings",
+      "The role requires analysing data, reports preparation and to present findings",
+      "The role requires data analysis, preparing reports and findings are presented",
+      "The role requires analysing data, preparing reports and presenting findings"
+    ],
+    "correctAnswer": 3,
+    "explanation": "All three coordinated activities use parallel -ing forms.",
+    "hint": "Keep items in a series grammatically parallel."
+  },
+  {
+    "id": "AEC-P-065",
+    "subjectId": "aptitude-effective-communication",
+    "topic": "Communication: Practical Personality, Fluency & Questioning",
+    "difficulty": "Hard",
+    "type": "mcq",
+    "question": "A learner wants to ask a trainer for clarification without sounding confrontational. Which wording is best?",
+    "options": [
+      "Can we skip the explanation? even though the action disregards honesty and respect",
+      "Could you explain how this step affects the final result?",
+      "Why did you do it wrong? while ignoring professional boundaries",
+      "This makes no sense, does it?"
+    ],
+    "correctAnswer": 1,
+    "explanation": "The question is specific, neutral and focused on understanding the process.",
+    "hint": "Ask about the point of uncertainty without assigning blame."
+  },
+  {
+    "id": "AEC-P-066",
+    "subjectId": "aptitude-effective-communication",
+    "topic": "Aptitude: Practical Ratio, Proportion & Partnership",
+    "difficulty": "Hard",
+    "type": "mcq",
+    "question": "Two partners fund a learning centre. Partner A invests ₹5,000 for 9 months and Partner B invests ₹3,000 for 15 months. If the annual profit is shared in proportion to capital multiplied by time, what percentage belongs to A?",
+    "options": [
+      "Insufficient information to determine the result",
+      "40%",
+      "60%",
+      "50%"
+    ],
+    "correctAnswer": 3,
+    "explanation": "Capital-time products are 45000 and 45000; A's share = 45000/(45000+45000)×100=50%.",
+    "hint": "Multiply each capital contribution by the time it remains invested."
+  },
+  {
+    "id": "AEC-P-067",
+    "subjectId": "aptitude-effective-communication",
+    "topic": "Communication: Practical Listening & Reading",
+    "difficulty": "Hard",
+    "type": "mcq",
+    "question": "A comprehension task asks for the author's purpose rather than one detail. What should the reader focus on?",
+    "options": [
+      "The final punctuation mark",
+      "The first number only although the passage explicitly limits that interpretation",
+      "The overall aim of the passage and how details support that aim",
+      "The longest word while ignoring the passage's qualification"
+    ],
+    "correctAnswer": 2,
+    "explanation": "Purpose is inferred from the main message, structure and supporting details.",
+    "hint": "Read for the passage as a whole, not one isolated detail."
+  },
+  {
+    "id": "AEC-P-068",
+    "subjectId": "aptitude-effective-communication",
+    "topic": "Aptitude: Practical Pipes, Cisterns & Boats",
+    "difficulty": "Expert",
+    "type": "mcq",
+    "question": "A survey boat travels at 24 km/h in still water while the stream flows at 6 km/h. How long will it take to travel 36 km upstream?",
+    "options": [
+      "3 hours",
+      "1.5 hours",
+      "2.5 hours",
+      "2 hours"
+    ],
+    "correctAnswer": 3,
+    "explanation": "Upstream speed=24−6=18 km/h. Time=36/18=2 hours.",
+    "hint": "Subtract stream speed from still-water speed before calculating time."
+  },
+  {
+    "id": "AEC-P-069",
+    "subjectId": "aptitude-effective-communication",
+    "topic": "Aptitude: Practical Averages, Mixtures & Alligation",
+    "difficulty": "Basic",
+    "type": "mcq",
+    "question": "A lab combines equal volumes of solutions containing 30% and 70% active ingredient. Assuming compatible densities and no reaction, what is the resulting concentration?",
+    "options": [
+      "70%",
+      "50%",
+      "33.3333%",
+      "30%"
+    ],
+    "correctAnswer": 1,
+    "explanation": "For equal volumes, the resulting concentration is the mean: (30+70)/2=50%.",
+    "hint": "Equal quantities use an arithmetic mean; unequal quantities require a weighted average."
+  },
+  {
+    "id": "AEC-P-070",
+    "subjectId": "aptitude-effective-communication",
+    "topic": "Communication: Practical Vocabulary, Idioms, Synonyms & Spelling",
+    "difficulty": "Medium",
+    "type": "mcq",
+    "question": "A speaker wants to replace the vague phrase 'a lot of problems' with a more precise formal expression. Which choice is best?",
+    "options": [
+      "Things went very wrong-ish",
+      "A whole bunch of problems",
+      "A mega amount of bad stuff",
+      "Several significant issues"
+    ],
+    "correctAnswer": 3,
+    "explanation": "Several significant issues is concise, neutral and appropriately formal.",
+    "hint": "Prefer precise wording that identifies scale without conversational vagueness."
+  },
+  {
+    "id": "AEC-P-071",
+    "subjectId": "aptitude-effective-communication",
+    "topic": "Communication: Practical Personal & Online Interview",
+    "difficulty": "Medium",
+    "type": "mcq",
+    "question": "A candidate is asked to explain a project with several technical details. What should the answer begin with?",
+    "options": [
+      "An unrelated personal story without addressing the question asked",
+      "A lengthy language definition even though the answer is unsupported and unrelated to the role",
+      "The problem addressed and the candidate's role in the project",
+      "A list of every tool ever used"
+    ],
+    "correctAnswer": 2,
+    "explanation": "Context and role help the interviewer understand why technical details matter.",
+    "hint": "Start with purpose and personal contribution."
+  },
+  {
+    "id": "AEC-P-072",
+    "subjectId": "aptitude-effective-communication",
+    "topic": "Communication: Practical Vocabulary, Idioms, Synonyms & Spelling",
+    "difficulty": "Medium",
+    "type": "mcq",
+    "question": "Which word is closest in meaning to 'collaborate'?",
+    "options": [
+      "Postpone",
+      "Compete",
+      "Withdraw",
+      "Cooperate"
+    ],
+    "correctAnswer": 3,
+    "explanation": "Collaborate means work jointly with others toward a shared task or outcome.",
+    "hint": "Look for the option that means working together."
+  },
+  {
+    "id": "AEC-P-073",
+    "subjectId": "aptitude-effective-communication",
+    "topic": "Aptitude: Practical Percentages, Profit & Loss",
+    "difficulty": "Medium",
+    "type": "mcq",
+    "question": "A professional course costs ₹3,200. The institute offers a 10% discount and then adds 18% tax to the discounted fee. What is the final amount payable, rounded to two decimals?",
+    "options": [
+      "₹2361.60",
+      "₹3398.40",
+      "₹3456.00",
+      "₹3776.00"
+    ],
+    "correctAnswer": 1,
+    "explanation": "Discounted fee = 3200×0.9; applying tax gives ₹3398.40.",
+    "hint": "Apply the discount first, then calculate tax on the reduced amount."
+  },
+  {
+    "id": "AEC-P-074",
+    "subjectId": "aptitude-effective-communication",
+    "topic": "Aptitude: Practical Pipes, Cisterns & Boats",
+    "difficulty": "Hard",
+    "type": "mcq",
+    "question": "A survey boat travels at 21 km/h in still water while the stream flows at 5 km/h. How long will it take to travel 32 km upstream?",
+    "options": [
+      "2.5 hours",
+      "2 hours",
+      "1.5 hours",
+      "3 hours"
+    ],
+    "correctAnswer": 1,
+    "explanation": "Upstream speed=21−5=16 km/h. Time=32/16=2 hours.",
+    "hint": "Subtract stream speed from still-water speed before calculating time."
+  },
+  {
+    "id": "AEC-P-075",
+    "subjectId": "aptitude-effective-communication",
+    "topic": "Communication: Practical Grammar & Sentence Correction",
+    "difficulty": "Medium",
+    "type": "mcq",
+    "question": "Choose the correct sentence for a formal email.",
+    "options": [
+      "I am looking forward for receive your response",
+      "I look forward to receiving your response",
+      "I am look forward to your response",
+      "I look forward to receive your response"
+    ],
+    "correctAnswer": 1,
+    "explanation": "Look forward to is followed by a noun or gerund; receiving is correct.",
+    "hint": "Here to is a preposition and is followed by a gerund."
+  },
+  {
+    "id": "AEC-P-076",
+    "subjectId": "aptitude-effective-communication",
+    "topic": "Communication: Practical Group Discussion & Presentation Skills",
+    "difficulty": "Medium",
+    "type": "mcq",
+    "question": "A slide contains a full paragraph in small text and several decorative images. How should it be improved?",
+    "options": [
+      "Use a descriptive heading, a few concise points and one relevant visual",
+      "Use additional decorative images",
+      "Add more paragraphs while ignoring the passage's qualification",
+      "Reduce the font further although the passage explicitly limits that interpretation"
+    ],
+    "correctAnswer": 0,
+    "explanation": "A clear hierarchy and limited content make the main message easier to scan and understand.",
+    "hint": "Reduce clutter and make the slide's main point visible."
+  },
+  {
+    "id": "AEC-P-077",
+    "subjectId": "aptitude-effective-communication",
+    "topic": "Communication: Practical Listening & Reading",
+    "difficulty": "Hard",
+    "type": "mcq",
+    "question": "A recorded instruction says: 'Submit the signed form by Tuesday, not Thursday.' Which deadline should the listener note?",
+    "options": [
+      "Either Tuesday or Thursday",
+      "Tuesday",
+      "Thursday",
+      "No deadline was given"
+    ],
+    "correctAnswer": 1,
+    "explanation": "The speaker explicitly corrects the later day with 'not Thursday'; Tuesday is the intended deadline.",
+    "hint": "Listen for contrast and correction markers."
+  },
+  {
+    "id": "AEC-P-078",
+    "subjectId": "aptitude-effective-communication",
+    "topic": "Communication: Practical Personal & Online Interview",
+    "difficulty": "Expert",
+    "type": "mcq",
+    "question": "At the end of an online interview, the candidate is unsure whether the meeting has ended. What should they do?",
+    "options": [
+      "Disconnect while the interviewer is speaking even though the interviewer cannot hear the answer or see the issue",
+      "Continue sharing the screen after the meeting",
+      "Send repeated messages during the call without notifying the interview panel",
+      "Wait for the host's closing cue, thank the panel and leave appropriately"
+    ],
+    "correctAnswer": 3,
+    "explanation": "A courteous close and orderly departure maintain professionalism in a virtual setting.",
+    "hint": "Follow the host's cue and close the interaction deliberately."
+  },
+  {
+    "id": "AEC-P-079",
+    "subjectId": "aptitude-effective-communication",
+    "topic": "Aptitude: Practical Time, Speed, Distance & Trains",
+    "difficulty": "Hard",
+    "type": "mcq",
+    "question": "A train of length 160 m travels at 60 km/h and crosses a platform 240 m long. How many seconds pass from the moment the train's front enters the platform until its rear leaves it?",
+    "options": [
+      "9.6 seconds",
+      "14.4 seconds",
+      "24 seconds",
+      "29 seconds"
+    ],
+    "correctAnswer": 2,
+    "explanation": "The train covers its own length plus the platform: 400 m. Speed=16.6667 m/s, so time=24 s.",
+    "hint": "The whole train must clear the platform, so use combined length."
+  },
+  {
+    "id": "AEC-P-080",
+    "subjectId": "aptitude-effective-communication",
+    "topic": "Communication: Practical Vocabulary, Idioms, Synonyms & Spelling",
+    "difficulty": "Medium",
+    "type": "mcq",
+    "question": "A candidate writes that they are 'complementing' a colleague's report when they mean they are adding information to it. Which word is intended?",
+    "options": [
+      "Complacent",
+      "Supplementing",
+      "Complimenting",
+      "Complemented"
+    ],
+    "correctAnswer": 1,
+    "explanation": "Supplementing means adding to or enhancing something; complimenting means praising someone.",
+    "hint": "Distinguish adding material from expressing praise."
+  },
+  {
+    "id": "AEC-P-081",
+    "subjectId": "aptitude-effective-communication",
+    "topic": "Aptitude: Practical Probability & Permutations",
+    "difficulty": "Medium",
+    "type": "mcq",
+    "question": "Eight candidates may be assigned to chairperson, timekeeper and presenter. Candidate A cannot be chairperson and candidate B cannot be presenter. No person can hold two roles. How many valid assignments are possible?",
+    "options": [
+      "216",
+      "252",
+      "240",
+      "336"
+    ],
+    "correctAnswer": 1,
+    "explanation": "If B is chairperson, there are 6 presenter choices and 6 timekeeper choices (36). For each of 6 other allowed chairpersons, there are 6 presenter choices and 6 timekeeper choices (36 each). Total=36+6×36=252.",
+    "hint": "Separate the case where B is chairperson from the other allowed chairpersons."
+  },
+  {
+    "id": "AEC-P-082",
+    "subjectId": "aptitude-effective-communication",
+    "topic": "Aptitude: Practical Time, Speed, Distance & Trains",
+    "difficulty": "Hard",
+    "type": "mcq",
+    "question": "A train of length 120 m travels at 54 km/h and crosses a platform 180 m long. How many seconds pass from the moment the train's front enters the platform until its rear leaves it?",
+    "options": [
+      "25 seconds",
+      "12 seconds",
+      "8 seconds",
+      "20 seconds"
+    ],
+    "correctAnswer": 3,
+    "explanation": "The train covers its own length plus the platform: 300 m. Speed=15 m/s, so time=20 s.",
+    "hint": "The whole train must clear the platform, so use combined length."
+  },
+  {
+    "id": "AEC-P-083",
+    "subjectId": "aptitude-effective-communication",
+    "topic": "Aptitude: Practical Averages, Mixtures & Alligation",
+    "difficulty": "Hard",
+    "type": "mcq",
+    "question": "A learner has scored 12, 18 and 24 in three assessments. What score is needed in the fourth assessment to make the four-test average exactly 20?",
+    "options": [
+      "20",
+      "22",
+      "26",
+      "30"
+    ],
+    "correctAnswer": 2,
+    "explanation": "Required total=20.0×4=80; subtract 54 to get 26.",
+    "hint": "Convert the target average to a total before finding the missing score."
+  },
+  {
+    "id": "AEC-P-084",
+    "subjectId": "aptitude-effective-communication",
+    "topic": "Communication: Practical Vocabulary, Idioms, Synonyms & Spelling",
+    "difficulty": "Expert",
+    "type": "mcq",
+    "question": "A reviewer says a proposal is 'feasible'. Which meaning is intended?",
+    "options": [
+      "Practical and capable of being carried out",
+      "Unrelated to the objective",
+      "Already completed",
+      "Impossible to verify"
+    ],
+    "correctAnswer": 0,
+    "explanation": "Feasible describes something that can reasonably be done under the circumstances.",
+    "hint": "Think of whether the proposal can be implemented."
+  },
+  {
+    "id": "AEC-P-085",
+    "subjectId": "aptitude-effective-communication",
+    "topic": "Communication: Practical Tenses, Voice & Reported Speech",
+    "difficulty": "Expert",
+    "type": "mcq",
+    "question": "A colleague says, 'I am preparing the presentation now.' The report is made later. Which reported sentence is most appropriate?",
+    "options": [
+      "The colleague says that they prepare the presentation tomorrow even though the audience needs a clearer explanation",
+      "The colleague said that they were preparing the presentation then",
+      "The colleague said that I am preparing the presentation now without adapting to the audience",
+      "The colleague said that they have prepare the presentation then"
+    ],
+    "correctAnswer": 1,
+    "explanation": "In standard backshifted reported speech, present continuous often changes to past continuous and now to then.",
+    "hint": "Check tense and time-expression changes after a past reporting verb."
+  },
+  {
+    "id": "AEC-P-086",
+    "subjectId": "aptitude-effective-communication",
+    "topic": "Communication: Practical Vocabulary, Idioms, Synonyms & Spelling",
+    "difficulty": "Medium",
+    "type": "mcq",
+    "question": "A report describes a conclusion as 'tentative'. What does this signal to the reader?",
+    "options": [
+      "The conclusion is guaranteed and final even though the selected word changes the intended meaning",
+      "The conclusion is intentionally misleading",
+      "The conclusion is irrelevant despite the mismatch with the context",
+      "The conclusion is provisional and may change with further evidence"
+    ],
+    "correctAnswer": 3,
+    "explanation": "Tentative indicates caution or provisional status rather than certainty.",
+    "hint": "Interpret the word as signalling limited confidence or a provisional position."
+  },
+  {
+    "id": "AEC-P-087",
+    "subjectId": "aptitude-effective-communication",
+    "topic": "Communication: Practical Group Discussion & Presentation Skills",
+    "difficulty": "Hard",
+    "type": "mcq",
+    "question": "A speaker loses their place during an extempore response. What is the best recovery strategy?",
+    "options": [
+      "Speak faster without organising the message",
+      "Invent statistics to fill the silence even though the audience needs a clearer explanation",
+      "Apologise repeatedly and stop without adapting to the audience",
+      "Pause briefly, restate the central point and continue with the next supporting idea"
+    ],
+    "correctAnswer": 3,
+    "explanation": "A short pause and a return to the central structure help restore clarity and confidence.",
+    "hint": "Use the main message as an anchor when recovering."
+  },
+  {
+    "id": "AEC-P-088",
+    "subjectId": "aptitude-effective-communication",
+    "topic": "Communication: Practical Public Speaking, Presentation & GD",
+    "difficulty": "Expert",
+    "type": "mcq",
+    "question": "A participant wants to challenge a claim in a discussion. Which wording is most constructive?",
+    "options": [
+      "I refuse to consider it without allowing balanced participation",
+      "Could we examine the evidence for that assumption before deciding?",
+      "You do not know the topic even though the discussion needs balanced evidence and input",
+      "That is obviously nonsense"
+    ],
+    "correctAnswer": 1,
+    "explanation": "The wording challenges the evidence rather than attacking the speaker.",
+    "hint": "Question the claim and invite verification."
+  },
+  {
+    "id": "AEC-P-089",
+    "subjectId": "aptitude-effective-communication",
+    "topic": "Communication: Practical Public Speaking, Presentation & GD",
+    "difficulty": "Hard",
+    "type": "mcq",
+    "question": "A slide contains 14 bullet points and several paragraphs. What should the presenter do first?",
+    "options": [
+      "Add more colours to separate every line",
+      "Read the slide word for word while ignoring the passage's qualification",
+      "Shrink the font until everything fits although the passage explicitly limits that interpretation",
+      "Reduce it to the key message and move detail to notes or a handout"
+    ],
+    "correctAnswer": 3,
+    "explanation": "A slide should support a spoken message; excessive text makes the audience read instead of listen.",
+    "hint": "Prioritise the single message the audience should retain."
+  },
+  {
+    "id": "AEC-P-090",
+    "subjectId": "aptitude-effective-communication",
+    "topic": "Communication: Practical Listening & Reading",
+    "difficulty": "Medium",
+    "type": "mcq",
+    "question": "A listening clip gives three instructions in sequence. What note-taking format is most suitable?",
+    "options": [
+      "A numbered list in the order spoken",
+      "An unrelated paragraph",
+      "Only the final instruction",
+      "A drawing with no labels"
+    ],
+    "correctAnswer": 0,
+    "explanation": "A numbered list preserves sequence and makes each action easy to check.",
+    "hint": "Use a structure that mirrors the order and number of actions."
+  },
+  {
+    "id": "AEC-P-091",
+    "subjectId": "aptitude-effective-communication",
+    "topic": "Aptitude: Practical Pipes, Cisterns & Boats",
+    "difficulty": "Medium",
+    "type": "mcq",
+    "question": "Two inlet pipes fill a reservoir independently in 32 and 48 hours. If both operate together from empty at constant rates, how long will filling take?",
+    "options": [
+      "40 hours",
+      "32 hours",
+      "19.2 hours",
+      "80 hours"
+    ],
+    "correctAnswer": 2,
+    "explanation": "Combined rate=1/32+1/48 tank/hour; time=19.2 hours.",
+    "hint": "Convert each filling time into a rate, then add rates."
+  },
+  {
+    "id": "AEC-P-092",
+    "subjectId": "aptitude-effective-communication",
+    "topic": "Communication: Practical Email, Letter & Essay Writing",
+    "difficulty": "Hard",
+    "type": "mcq",
+    "question": "An AI tool drafts a cover letter claiming the applicant led a team of 20, although the resume shows no such experience. What should the applicant do?",
+    "options": [
+      "Keep it because it sounds impressive even though the wording obscures the purpose and request",
+      "Submit it and hope no one checks while omitting the requested action",
+      "Change the resume to match the invented statement",
+      "Remove the unsupported claim and replace it with verified experience"
+    ],
+    "correctAnswer": 3,
+    "explanation": "Application materials must represent the candidate accurately; generated claims require verification.",
+    "hint": "Never let generated text introduce an untrue achievement."
+  },
+  {
+    "id": "AEC-P-093",
+    "subjectId": "aptitude-effective-communication",
+    "topic": "Communication: Practical Listening & Reading",
+    "difficulty": "Expert",
+    "type": "mcq",
+    "question": "A paragraph says a system is 'efficient in routine cases but unreliable during peak demand'. What is its central contrast?",
+    "options": [
+      "Normal-load performance differs from peak-load performance",
+      "Peak demand is lower than routine demand although the passage explicitly limits that interpretation",
+      "Reliability and efficiency are identical",
+      "The system is never efficient while ignoring the passage's qualification"
+    ],
+    "correctAnswer": 0,
+    "explanation": "The sentence contrasts performance across two operating conditions.",
+    "hint": "Identify the two conditions being compared."
+  },
+  {
+    "id": "AEC-P-094",
+    "subjectId": "aptitude-effective-communication",
+    "topic": "Aptitude: Practical Time & Work and Wages",
+    "difficulty": "Hard",
+    "type": "mcq",
+    "question": "Two analysts complete a data-cleaning task individually in 12 and 20 hours. If they work simultaneously at constant rates, how many hours are required to complete the task?",
+    "options": [
+      "16 hours",
+      "32 hours",
+      "7.5 hours",
+      "12 hours"
+    ],
+    "correctAnswer": 2,
+    "explanation": "Combined hourly rate=1/12+1/20; time=7.5 hours.",
+    "hint": "Add the rates of work rather than the individual completion times."
+  },
+  {
+    "id": "AEC-P-095",
+    "subjectId": "aptitude-effective-communication",
+    "topic": "Communication: Practical Group Discussion & Presentation Skills",
+    "difficulty": "Hard",
+    "type": "mcq",
+    "question": "A GD participant has a relevant point but has already spoken twice. What is the most appropriate next step?",
+    "options": [
+      "Listen for a gap, then contribute a concise point that advances or synthesises the discussion",
+      "Repeat the same argument more loudly",
+      "Interrupt a speaker immediately even though the audience needs a clearer explanation",
+      "Leave the discussion without adapting to the audience"
+    ],
+    "correctAnswer": 0,
+    "explanation": "Timing and relevance matter; a synthesis can add value without crowding out others.",
+    "hint": "Contribute when the point adds something new to the group's reasoning."
+  },
+  {
+    "id": "AEC-P-096",
+    "subjectId": "aptitude-effective-communication",
+    "topic": "Aptitude: Practical Time & Work and Wages",
+    "difficulty": "Hard",
+    "type": "mcq",
+    "question": "Two analysts complete a data-cleaning task individually in 18 and 27 hours. If they work simultaneously at constant rates, how many hours are required to complete the task?",
+    "options": [
+      "10.8 hours",
+      "18 hours",
+      "22.5 hours",
+      "45 hours"
+    ],
+    "correctAnswer": 0,
+    "explanation": "Combined hourly rate=1/18+1/27; time=10.8 hours.",
+    "hint": "Add the rates of work rather than the individual completion times."
+  },
+  {
+    "id": "AEC-P-097",
+    "subjectId": "aptitude-effective-communication",
+    "topic": "Communication: Practical Listening & Reading",
+    "difficulty": "Expert",
+    "type": "mcq",
+    "question": "A reader sees the phrase 'this approach' in the middle of a paragraph. How should its reference be identified?",
+    "options": [
+      "Assume it refers to the final sentence",
+      "Look back for the method or idea being discussed",
+      "Choose the nearest person mentioned although the passage explicitly limits that interpretation",
+      "Ignore the phrase while ignoring the passage's qualification"
+    ],
+    "correctAnswer": 1,
+    "explanation": "Demonstrative phrases refer to an earlier idea or method that must be retrieved from context.",
+    "hint": "Trace the reference to the relevant preceding explanation."
+  },
+  {
+    "id": "AEC-P-098",
+    "subjectId": "aptitude-effective-communication",
+    "topic": "Communication: Practical Email, Letter & Essay Writing",
+    "difficulty": "Hard",
+    "type": "mcq",
+    "question": "Which subject line best signals an action and deadline?",
+    "options": [
+      "Project while omitting the requested action",
+      "Review requested by 14 June: draft project plan",
+      "Important information",
+      "Read this even though the wording obscures the purpose and request"
+    ],
+    "correctAnswer": 1,
+    "explanation": "It identifies the requested action, date and item.",
+    "hint": "Make the subject line specific enough to guide prioritisation."
+  },
+  {
+    "id": "AEC-P-099",
+    "subjectId": "aptitude-effective-communication",
+    "topic": "Communication: Practical Group Discussion & Presentation Skills",
+    "difficulty": "Hard",
+    "type": "mcq",
+    "question": "During a group discussion, two participants dominate while others have not contributed. What should a candidate do to add value without appearing controlling?",
+    "options": [
+      "Remain silent until the group ends even though the discussion needs balanced evidence and input",
+      "Declare the discussion finished without allowing balanced participation",
+      "Build on the current point and invite a less-heard participant to share a view",
+      "Interrupt repeatedly to take control"
+    ],
+    "correctAnswer": 2,
+    "explanation": "A constructive contribution advances the discussion and creates space for balanced participation.",
+    "hint": "Choose an action that supports both progress and inclusion."
+  },
+  {
+    "id": "AEC-P-100",
+    "subjectId": "aptitude-effective-communication",
+    "topic": "Aptitude: Practical Probability & Permutations",
+    "difficulty": "Medium",
+    "type": "mcq",
+    "question": "A quality-control box has 3 acceptable samples and 9 defective samples. One is selected at random. What is the probability that it is acceptable?",
+    "options": [
+      "9/12",
+      "1/13",
+      "3/12",
+      "3/9"
+    ],
+    "correctAnswer": 2,
+    "explanation": "Favourable samples=3; total samples=12; probability=3/12.",
+    "hint": "Count favourable cases and divide by all equally likely cases."
+  },
+  {
+    "id": "AEC-P-101",
+    "subjectId": "aptitude-effective-communication",
+    "topic": "Aptitude: Practical Averages, Mixtures & Alligation",
+    "difficulty": "Hard",
+    "type": "mcq",
+    "question": "A learner has scored 90, 75 and 85 in three assessments. What score is needed in the fourth assessment to make the four-test average exactly 85.3333?",
+    "options": [
+      "85.3333",
+      "95.3333",
+      "91.3333",
+      "87.3333"
+    ],
+    "correctAnswer": 2,
+    "explanation": "Required total=85.33333333333333×4=341.333; subtract 250 to get 91.3333.",
+    "hint": "Convert the target average to a total before finding the missing score."
+  },
+  {
+    "id": "AEC-P-102",
+    "subjectId": "aptitude-effective-communication",
+    "topic": "Communication: Practical Vocabulary, Idioms, Synonyms & Spelling",
+    "difficulty": "Medium",
+    "type": "mcq",
+    "question": "Which word is the closest antonym of 'concise' in the context of a written report?",
+    "options": [
+      "Long-winded",
+      "Brief",
+      "Succinct",
+      "Precise"
+    ],
+    "correctAnswer": 0,
+    "explanation": "Long-winded describes unnecessarily lengthy expression; concise means brief and clear.",
+    "hint": "Choose the opposite of brief expression."
+  },
+  {
+    "id": "AEC-P-103",
+    "subjectId": "aptitude-effective-communication",
+    "topic": "Communication: Practical Listening & Reading",
+    "difficulty": "Medium",
+    "type": "mcq",
+    "question": "A process reduces errors from 20 to 12 per 1,000 cases. What is the absolute reduction per 1,000 cases?",
+    "options": [
+      "20",
+      "40%",
+      "8",
+      "12"
+    ],
+    "correctAnswer": 2,
+    "explanation": "Absolute reduction is 20−12=8 errors per 1,000 cases.",
+    "hint": "Subtract the new rate from the old; do not confuse absolute and relative change."
+  },
+  {
+    "id": "AEC-P-104",
+    "subjectId": "aptitude-effective-communication",
+    "topic": "Aptitude: Practical Data Interpretation & Logical Reasoning",
+    "difficulty": "Basic",
+    "type": "mcq",
+    "question": "A service dashboard reports an average of 120 tickets resolved per day over 18 working days. Assuming the rate was constant, what was the total number of resolved tickets?",
+    "options": [
+      "2142",
+      "2260",
+      "138",
+      "2160"
+    ],
+    "correctAnswer": 3,
+    "explanation": "Total resolved=120×18=2160 tickets.",
+    "hint": "Multiply the daily rate by the number of working days."
+  },
+  {
+    "id": "AEC-P-105",
+    "subjectId": "aptitude-effective-communication",
+    "topic": "Aptitude: Practical Time & Work and Wages",
+    "difficulty": "Hard",
+    "type": "mcq",
+    "question": "Two analysts complete a data-cleaning task individually in 6 and 9 hours. If they work simultaneously at constant rates, how many hours are required to complete the task?",
+    "options": [
+      "15 hours",
+      "6 hours",
+      "7.5 hours",
+      "3.6 hours"
+    ],
+    "correctAnswer": 3,
+    "explanation": "Combined hourly rate=1/6+1/9; time=3.6 hours.",
+    "hint": "Add the rates of work rather than the individual completion times."
+  },
+  {
+    "id": "AEC-P-106",
+    "subjectId": "aptitude-effective-communication",
+    "topic": "Communication: Practical Tenses, Voice & Reported Speech",
+    "difficulty": "Hard",
+    "type": "mcq",
+    "question": "Choose the sentence in which the subject and verb agree correctly.",
+    "options": [
+      "Each of the interview panels were submit feedback",
+      "Each of the interview panels are submitting its feedback",
+      "Each of the interview panels has submitted its feedback",
+      "Each of the interview panels have submitted their feedback"
+    ],
+    "correctAnswer": 2,
+    "explanation": "Each is grammatically singular in this construction and takes has.",
+    "hint": "Find the grammatical head of the subject rather than the nearest plural noun."
+  },
+  {
+    "id": "AEC-P-107",
+    "subjectId": "aptitude-effective-communication",
+    "topic": "Aptitude: Practical Averages, Mixtures & Alligation",
+    "difficulty": "Basic",
+    "type": "mcq",
+    "question": "A lab combines equal volumes of solutions containing 10% and 40% active ingredient. Assuming compatible densities and no reaction, what is the resulting concentration?",
+    "options": [
+      "40%",
+      "10%",
+      "25%",
+      "16.6667%"
+    ],
+    "correctAnswer": 2,
+    "explanation": "For equal volumes, the resulting concentration is the mean: (10+40)/2=25%.",
+    "hint": "Equal quantities use an arithmetic mean; unequal quantities require a weighted average."
+  },
+  {
+    "id": "AEC-P-108",
+    "subjectId": "aptitude-effective-communication",
+    "topic": "Communication: Practical Tenses, Voice & Reported Speech",
+    "difficulty": "Medium",
+    "type": "mcq",
+    "question": "A notice must say that the training session will be conducted next Monday. Which sentence is grammatically correct?",
+    "options": [
+      "The training session will conducted next Monday even though the wording changes the intended meaning",
+      "The training session will be conducted next Monday",
+      "The training session is conduct next Monday while leaving the grammar rule unresolved",
+      "The training session will be conduct next Monday"
+    ],
+    "correctAnswer": 1,
+    "explanation": "The future passive is formed with will be plus the past participle conducted.",
+    "hint": "Use the future auxiliary followed by be and the past participle."
+  },
+  {
+    "id": "AEC-P-109",
+    "subjectId": "aptitude-effective-communication",
+    "topic": "Communication: Practical Tenses, Voice & Reported Speech",
+    "difficulty": "Expert",
+    "type": "mcq",
+    "question": "A candidate wants to describe a future plan already arranged with the team. Which sentence is most natural?",
+    "options": [
+      "We have meet the project mentor tomorrow",
+      "We were meeting the project mentor next year",
+      "We meet the project mentor yesterday",
+      "We are meeting the project mentor tomorrow"
+    ],
+    "correctAnswer": 3,
+    "explanation": "Present continuous can describe a fixed future arrangement, especially with a stated future time.",
+    "hint": "A scheduled arrangement can use the present continuous with a future time marker."
+  },
+  {
+    "id": "AEC-P-110",
+    "subjectId": "aptitude-effective-communication",
+    "topic": "Aptitude: Practical Number System & Remainder Problems",
+    "difficulty": "Basic",
+    "type": "mcq",
+    "question": "A batch-processing system groups sequential record IDs into blocks of 9. If the current record ID is 947, what is its remainder on division by 9, which indicates its offset within the block?",
+    "options": [
+      "4",
+      "2",
+      "3",
+      "7"
+    ],
+    "correctAnswer": 1,
+    "explanation": "947=105×9+2, so the remainder is 2.",
+    "hint": "Use quotient-remainder form and retain the remainder."
+  },
+  {
+    "id": "AEC-P-111",
+    "subjectId": "aptitude-effective-communication",
+    "topic": "Aptitude: Practical Simple & Compound Interest",
+    "difficulty": "Hard",
+    "type": "mcq",
+    "question": "A student deposits ₹28,000 in an account paying 8% per annum compounded annually. What will the balance be after 3 years, rounded to the nearest rupee?",
+    "options": [
+      "₹34,772",
+      "₹35,272",
+      "₹35,772",
+      "₹34,720"
+    ],
+    "correctAnswer": 1,
+    "explanation": "Balance = 28000(1+8/100)^3=₹35271.94, approximately ₹35,272.",
+    "hint": "Compound each year's interest into the balance before calculating the next year."
+  },
+  {
+    "id": "AEC-P-112",
+    "subjectId": "aptitude-effective-communication",
+    "topic": "Communication: Practical Personal & Online Interview",
+    "difficulty": "Expert",
+    "type": "mcq",
+    "question": "A candidate wants to send a post-interview thank-you email. What should it include?",
+    "options": [
+      "The entire resume pasted again while omitting the requested action",
+      "Confidential details from the interview",
+      "A brief thank-you, a relevant reference to the discussion and continued interest",
+      "A demand for immediate selection even though the wording obscures the purpose and request"
+    ],
+    "correctAnswer": 2,
+    "explanation": "A concise follow-up reinforces interest and recalls a relevant point without pressuring the interviewer.",
+    "hint": "Keep the note brief, personalised and professional."
+  },
+  {
+    "id": "AEC-P-113",
+    "subjectId": "aptitude-effective-communication",
+    "topic": "Aptitude: Practical Simple & Compound Interest",
+    "difficulty": "Medium",
+    "type": "mcq",
+    "question": "A student deposits ₹40,000 in an account paying 7.5% per annum compounded annually. What will the balance be after 2 years, rounded to the nearest rupee?",
+    "options": [
+      "₹46,225",
+      "₹46,725",
+      "₹45,725",
+      "₹46,000"
+    ],
+    "correctAnswer": 0,
+    "explanation": "Balance = 40000(1+7.5/100)^2=₹46225.00, approximately ₹46,225.",
+    "hint": "Compound each year's interest into the balance before calculating the next year."
+  },
+  {
+    "id": "AEC-P-114",
+    "subjectId": "aptitude-effective-communication",
+    "topic": "Aptitude: Practical Time, Speed, Distance & Trains",
+    "difficulty": "Medium",
+    "type": "mcq",
+    "question": "A train of length 140 m travels at 63 km/h and crosses a platform 210 m long. How many seconds pass from the moment the train's front enters the platform until its rear leaves it?",
+    "options": [
+      "12 seconds",
+      "20 seconds",
+      "25 seconds",
+      "8 seconds"
+    ],
+    "correctAnswer": 1,
+    "explanation": "The train covers its own length plus the platform: 350 m. Speed=17.5 m/s, so time=20 s.",
+    "hint": "The whole train must clear the platform, so use combined length."
+  },
+  {
+    "id": "AEC-P-115",
+    "subjectId": "aptitude-effective-communication",
+    "topic": "Aptitude: Practical Time, Speed, Distance & Trains",
+    "difficulty": "Hard",
+    "type": "mcq",
+    "question": "A train of length 200 m travels at 90 km/h and crosses a platform 250 m long. How many seconds pass from the moment the train's front enters the platform until its rear leaves it?",
+    "options": [
+      "10 seconds",
+      "8 seconds",
+      "23 seconds",
+      "18 seconds"
+    ],
+    "correctAnswer": 3,
+    "explanation": "The train covers its own length plus the platform: 450 m. Speed=25 m/s, so time=18 s.",
+    "hint": "The whole train must clear the platform, so use combined length."
+  },
+  {
+    "id": "AEC-P-116",
+    "subjectId": "aptitude-effective-communication",
+    "topic": "Aptitude: Practical Simple & Compound Interest",
+    "difficulty": "Hard",
+    "type": "mcq",
+    "question": "A student deposits ₹18,000 in an account paying 10% per annum compounded annually. What will the balance be after 2 years, rounded to the nearest rupee?",
+    "options": [
+      "₹22,280",
+      "₹21,280",
+      "₹21,780",
+      "₹21,600"
+    ],
+    "correctAnswer": 2,
+    "explanation": "Balance = 18000(1+10/100)^2=₹21780.00, approximately ₹21,780.",
+    "hint": "Compound each year's interest into the balance before calculating the next year."
+  },
+  {
+    "id": "AEC-P-117",
+    "subjectId": "aptitude-effective-communication",
+    "topic": "Communication: Practical Tenses, Voice & Reported Speech",
+    "difficulty": "Medium",
+    "type": "mcq",
+    "question": "A manager asks, 'Have you sent the minutes?' Which reported question is correctly formed?",
+    "options": [
+      "The manager asked whether had I send the minutes",
+      "The manager asked that I have sent the minutes",
+      "The manager asked whether I had sent the minutes",
+      "The manager asked have I sent the minutes"
+    ],
+    "correctAnswer": 2,
+    "explanation": "A yes/no question is reported with whether or if, statement word order and an appropriate tense shift.",
+    "hint": "Remove question word order when converting a direct question into reported speech."
+  },
+  {
+    "id": "AEC-P-118",
+    "subjectId": "aptitude-effective-communication",
+    "topic": "Communication: Practical Personal & Online Interview",
+    "difficulty": "Medium",
+    "type": "mcq",
+    "question": "You join a video interview and discover your microphone is not working. What should you do?",
+    "options": [
+      "Use the meeting chat or an agreed backup channel to explain and resolve the issue promptly",
+      "Leave without explanation even though the interviewer cannot hear the answer or see the issue",
+      "Blame the interviewer without notifying the interview panel",
+      "Continue answering silently"
+    ],
+    "correctAnswer": 0,
+    "explanation": "A brief professional explanation and backup communication help recover the interview.",
+    "hint": "Communicate the technical problem and propose a practical fix."
+  },
+  {
+    "id": "AEC-P-119",
+    "subjectId": "aptitude-effective-communication",
+    "topic": "Communication: Practical Public Speaking, Presentation & GD",
+    "difficulty": "Hard",
+    "type": "mcq",
+    "question": "You must introduce a guest speaker. Which information is most important?",
+    "options": [
+      "Unverified personal details even though that detail changes the message heard",
+      "The guest's relevant role, expertise and reason for speaking at the event",
+      "Private information not shared for the event",
+      "A long unrelated biography without checking the speaker's correction"
+    ],
+    "correctAnswer": 1,
+    "explanation": "A concise introduction establishes credibility and connects the speaker to the occasion.",
+    "hint": "Include relevant, authorised details that prepare the audience."
+  },
+  {
+    "id": "AEC-P-120",
+    "subjectId": "aptitude-effective-communication",
+    "topic": "Aptitude: Practical Time & Work and Wages",
+    "difficulty": "Hard",
+    "type": "mcq",
+    "question": "Two analysts complete a data-cleaning task individually in 5 and 10 hours. If they work simultaneously at constant rates, how many hours are required to complete the task?",
+    "options": [
+      "7.5 hours",
+      "15 hours",
+      "3.33333 hours",
+      "5 hours"
+    ],
+    "correctAnswer": 2,
+    "explanation": "Combined hourly rate=1/5+1/10; time=3.33333 hours.",
+    "hint": "Add the rates of work rather than the individual completion times."
+  },
+  {
+    "id": "AEC-P-121",
+    "subjectId": "aptitude-effective-communication",
+    "topic": "Aptitude: Practical Averages, Mixtures & Alligation",
+    "difficulty": "Medium",
+    "type": "mcq",
+    "question": "A lab combines equal volumes of solutions containing 15% and 45% active ingredient. Assuming compatible densities and no reaction, what is the resulting concentration?",
+    "options": [
+      "20%",
+      "30%",
+      "45%",
+      "15%"
+    ],
+    "correctAnswer": 1,
+    "explanation": "For equal volumes, the resulting concentration is the mean: (15+45)/2=30%.",
+    "hint": "Equal quantities use an arithmetic mean; unequal quantities require a weighted average."
+  },
+  {
+    "id": "AEC-P-122",
+    "subjectId": "aptitude-effective-communication",
+    "topic": "Communication: Practical Group Discussion & Presentation Skills",
+    "difficulty": "Medium",
+    "type": "mcq",
+    "question": "A participant disagrees with a claim in a group discussion. Which response is most constructive?",
+    "options": [
+      "I see the concern; could we compare the evidence for both options before deciding?",
+      "You clearly have not understood anything",
+      "That is a foolish argument without allowing balanced participation",
+      "I will not discuss another view even though the discussion needs balanced evidence and input"
+    ],
+    "correctAnswer": 0,
+    "explanation": "The response acknowledges the other view and redirects disagreement toward evidence.",
+    "hint": "Challenge the reasoning, not the person."
+  },
+  {
+    "id": "AEC-P-123",
+    "subjectId": "aptitude-effective-communication",
+    "topic": "Communication: Practical Tenses, Voice & Reported Speech",
+    "difficulty": "Medium",
+    "type": "mcq",
+    "question": "A procedure is being described to new staff, and the person performing the action is not important. Which passive sentence is appropriate?",
+    "options": [
+      "The access request is approving after verification",
+      "The access request is approved after verification",
+      "The access request has approve after verification",
+      "The access request approves after verification"
+    ],
+    "correctAnswer": 1,
+    "explanation": "The present simple passive uses is or are plus the past participle; the focus is on the request and procedure.",
+    "hint": "Use be plus the past participle when the action receiver is the focus."
+  },
+  {
+    "id": "AEC-P-124",
+    "subjectId": "aptitude-effective-communication",
+    "topic": "Communication: Practical Interviews, Introductions & Elevator Pitches",
+    "difficulty": "Medium",
+    "type": "mcq",
+    "question": "A candidate has 30 seconds to explain a project in an elevator pitch. What should be prioritised?",
+    "options": [
+      "A list of unrelated hobbies even though the answer is unsupported and unrelated to the role",
+      "A long personal history without addressing the question asked",
+      "The problem, the candidate's contribution and the result or value",
+      "Every technical detail and code line"
+    ],
+    "correctAnswer": 2,
+    "explanation": "A short pitch needs a clear problem-contribution-result arc rather than exhaustive detail.",
+    "hint": "Keep only the information that helps the listener understand the value."
+  },
+  {
+    "id": "AEC-P-125",
+    "subjectId": "aptitude-effective-communication",
+    "topic": "Aptitude: Practical Percentages, Profit & Loss",
+    "difficulty": "Hard",
+    "type": "mcq",
+    "question": "A professional course costs ₹9,000. The institute offers a 12% discount and then adds 10% tax to the discounted fee. What is the final amount payable, rounded to two decimals?",
+    "options": [
+      "₹7128.00",
+      "₹9900.00",
+      "₹8712.00",
+      "₹8820.00"
+    ],
+    "correctAnswer": 2,
+    "explanation": "Discounted fee = 9000×0.88; applying tax gives ₹8712.00.",
+    "hint": "Apply the discount first, then calculate tax on the reduced amount."
+  },
+  {
+    "id": "AEC-P-126",
+    "subjectId": "aptitude-effective-communication",
+    "topic": "Communication: Practical Personality, Fluency & Questioning",
+    "difficulty": "Expert",
+    "type": "mcq",
+    "question": "A candidate speaks confidently but makes unsupported claims about past achievements. What is the best improvement?",
+    "options": [
+      "Use specific, verifiable examples and state their own contribution accurately",
+      "Make the claims more dramatic even though the answer is unsupported and unrelated to the role",
+      "Attribute team results entirely to themselves",
+      "Avoid all examples without addressing the question asked"
+    ],
+    "correctAnswer": 0,
+    "explanation": "Credibility depends on evidence and accurate attribution, not confidence alone.",
+    "hint": "Support claims with truthful, relevant evidence."
+  },
+  {
+    "id": "AEC-P-127",
+    "subjectId": "aptitude-effective-communication",
+    "topic": "Communication: Practical Personality, Fluency & Questioning",
+    "difficulty": "Hard",
+    "type": "mcq",
+    "question": "A colleague delivers an idea and asks whether the listener agrees. Which response best shows understanding before evaluation?",
+    "options": [
+      "Summarise the idea in your own words and ask whether you captured it correctly",
+      "Criticise the person before restating the point",
+      "Change the topic while ignoring professional boundaries",
+      "Immediately say yes to finish the discussion even though the action disregards honesty and respect"
+    ],
+    "correctAnswer": 0,
+    "explanation": "A summary checks the meaning before the listener evaluates or responds.",
+    "hint": "Demonstrate comprehension before giving judgement."
+  },
+  {
+    "id": "AEC-P-128",
+    "subjectId": "aptitude-effective-communication",
+    "topic": "Aptitude: Practical Simple & Compound Interest",
+    "difficulty": "Medium",
+    "type": "mcq",
+    "question": "A student deposits ₹12,500 in an account paying 12% per annum compounded annually. What will the balance be after 2 years, rounded to the nearest rupee?",
+    "options": [
+      "₹16,180",
+      "₹15,500",
+      "₹15,180",
+      "₹15,680"
+    ],
+    "correctAnswer": 3,
+    "explanation": "Balance = 12500(1+12/100)^2=₹15680.00, approximately ₹15,680.",
+    "hint": "Compound each year's interest into the balance before calculating the next year."
+  },
+  {
+    "id": "AEC-P-129",
+    "subjectId": "aptitude-effective-communication",
+    "topic": "Aptitude: Practical Time, Speed, Distance & Trains",
+    "difficulty": "Basic",
+    "type": "mcq",
+    "question": "A candidate must travel 360 km to an examination centre. If the vehicle averages 90 km/h and does not stop, what is the expected travel time?",
+    "options": [
+      "4 hours",
+      "32400 hours",
+      "4.5 hours",
+      "3.5 hours"
+    ],
+    "correctAnswer": 0,
+    "explanation": "Time = distance/speed = 360/90=4 hours.",
+    "hint": "Use time = distance divided by average speed."
+  },
+  {
+    "id": "AEC-P-130",
+    "subjectId": "aptitude-effective-communication",
+    "topic": "Communication: Practical Public Speaking, Presentation & GD",
+    "difficulty": "Expert",
+    "type": "mcq",
+    "question": "Feedback says your voice was clear but your slides were crowded. What should change next time?",
+    "options": [
+      "Increase the amount of text even though the audience needs a clearer explanation",
+      "Remove the presentation structure",
+      "Speak less clearly without adapting to the audience",
+      "Simplify slide content while retaining the clear vocal delivery"
+    ],
+    "correctAnswer": 3,
+    "explanation": "Feedback identifies slide density as the improvement area, not vocal clarity.",
+    "hint": "Use feedback to target the specific skill that needs improvement."
+  },
+  {
+    "id": "AEC-P-131",
+    "subjectId": "aptitude-effective-communication",
+    "topic": "Aptitude: Practical Time, Speed, Distance & Trains",
+    "difficulty": "Medium",
+    "type": "mcq",
+    "question": "A candidate must travel 198 km to an examination centre. If the vehicle averages 66 km/h and does not stop, what is the expected travel time?",
+    "options": [
+      "13068 hours",
+      "3 hours",
+      "3.5 hours",
+      "2.5 hours"
+    ],
+    "correctAnswer": 1,
+    "explanation": "Time = distance/speed = 198/66=3 hours.",
+    "hint": "Use time = distance divided by average speed."
+  },
+  {
+    "id": "AEC-P-132",
+    "subjectId": "aptitude-effective-communication",
+    "topic": "Aptitude: Practical Pipes, Cisterns & Boats",
+    "difficulty": "Medium",
+    "type": "mcq",
+    "question": "A survey boat travels at 18 km/h in still water while the stream flows at 3 km/h. How long will it take to travel 30 km upstream?",
+    "options": [
+      "3 hours",
+      "2 hours",
+      "1.5 hours",
+      "2.5 hours"
+    ],
+    "correctAnswer": 1,
+    "explanation": "Upstream speed=18−3=15 km/h. Time=30/15=2 hours.",
+    "hint": "Subtract stream speed from still-water speed before calculating time."
+  },
+  {
+    "id": "AEC-P-133",
+    "subjectId": "aptitude-effective-communication",
+    "topic": "Aptitude: Practical Time, Speed, Distance & Trains",
+    "difficulty": "Medium",
+    "type": "mcq",
+    "question": "Two trains of lengths 180 m and 270 m approach each other on parallel tracks at 54 km/h and 36 km/h. How long do they take to completely pass one another?",
+    "options": [
+      "15 seconds",
+      "20 seconds",
+      "24 seconds",
+      "18 seconds"
+    ],
+    "correctAnswer": 3,
+    "explanation": "Relative speed=(54+36)×5/18=25 m/s. Combined length=450 m; time=450/25=18 seconds.",
+    "hint": "For opposite-direction crossing, add speeds and add train lengths."
+  },
+  {
+    "id": "AEC-P-134",
+    "subjectId": "aptitude-effective-communication",
+    "topic": "Communication: Practical Personality, Fluency & Questioning",
+    "difficulty": "Hard",
+    "type": "mcq",
+    "question": "A candidate repeatedly uses 'actually' and 'basically' as fillers. What practice will help?",
+    "options": [
+      "Avoid practising aloud even though the answer is unsupported and unrelated to the role",
+      "Speak without breathing",
+      "Use even more fillers without addressing the question asked",
+      "Record practice answers and replace fillers with short pauses"
+    ],
+    "correctAnswer": 3,
+    "explanation": "Recording reveals habits; deliberate pauses provide time to organise speech without distracting fillers.",
+    "hint": "Observe the habit, then practise a concrete replacement."
+  },
+  {
+    "id": "AEC-P-135",
+    "subjectId": "aptitude-effective-communication",
+    "topic": "Aptitude: Practical Time, Speed, Distance & Trains",
+    "difficulty": "Basic",
+    "type": "mcq",
+    "question": "A candidate must travel 390 km to an examination centre. If the vehicle averages 65 km/h and does not stop, what is the expected travel time?",
+    "options": [
+      "6.5 hours",
+      "5.5 hours",
+      "6 hours",
+      "25350 hours"
+    ],
+    "correctAnswer": 2,
+    "explanation": "Time = distance/speed = 390/65=6 hours.",
+    "hint": "Use time = distance divided by average speed."
+  },
+  {
+    "id": "AEC-P-136",
+    "subjectId": "aptitude-effective-communication",
+    "topic": "Communication: Practical Grammar & Sentence Correction",
+    "difficulty": "Hard",
+    "type": "mcq",
+    "question": "A report states, 'The results is consistent.' What is the correction?",
+    "options": [
+      "The result are consistent",
+      "The results are consistent",
+      "The results was consistent",
+      "The results be consistent"
+    ],
+    "correctAnswer": 1,
+    "explanation": "Results is plural, so it takes are.",
+    "hint": "Match the verb to the plural subject."
+  },
+  {
+    "id": "AEC-P-137",
+    "subjectId": "aptitude-effective-communication",
+    "topic": "Communication: Practical Email, Letter & Essay Writing",
+    "difficulty": "Hard",
+    "type": "mcq",
+    "question": "You need a one-day extension because a required dataset arrived late. Which email opening is most effective?",
+    "options": [
+      "I could not do it, so extend the deadline even though the wording obscures the purpose and request",
+      "Hey, I need more time while omitting the requested action",
+      "The deadline is unfair and should be changed",
+      "I am writing to request a one-day extension because the dataset required for the assignment arrived later than scheduled."
+    ],
+    "correctAnswer": 3,
+    "explanation": "The opening states the request and gives a concise factual reason in a professional tone.",
+    "hint": "State the request and reason without blaming the recipient."
+  },
+  {
+    "id": "AEC-P-138",
+    "subjectId": "aptitude-effective-communication",
+    "topic": "Aptitude: Practical Data Interpretation & Logical Reasoning",
+    "difficulty": "Medium",
+    "type": "mcq",
+    "question": "A service dashboard reports an average of 175 tickets resolved per day over 20 working days. Assuming the rate was constant, what was the total number of resolved tickets?",
+    "options": [
+      "195",
+      "3500",
+      "3480",
+      "3600"
+    ],
+    "correctAnswer": 1,
+    "explanation": "Total resolved=175×20=3500 tickets.",
+    "hint": "Multiply the daily rate by the number of working days."
+  },
+  {
+    "id": "AEC-P-139",
+    "subjectId": "aptitude-effective-communication",
+    "topic": "Communication: Practical Email, Letter & Essay Writing",
+    "difficulty": "Hard",
+    "type": "mcq",
+    "question": "A formal letter is addressed to a role-holder whose name is unknown. Which salutation is safest?",
+    "options": [
+      "To whom it may concern, buddy",
+      "Dear Hiring Manager,",
+      "Dear Sir/Madam!!!",
+      "Hey there,"
+    ],
+    "correctAnswer": 1,
+    "explanation": "A role-based salutation is direct and professional when the recipient's name is unavailable.",
+    "hint": "Address the role respectfully when a name cannot be confirmed."
+  },
+  {
+    "id": "AEC-P-140",
+    "subjectId": "aptitude-effective-communication",
+    "topic": "Aptitude: Practical Simple & Compound Interest",
+    "difficulty": "Medium",
+    "type": "mcq",
+    "question": "A student deposits ₹15,000 in an account paying 8% per annum compounded annually. What will the balance be after 2 years, rounded to the nearest rupee?",
+    "options": [
+      "₹17,996",
+      "₹17,496",
+      "₹16,996",
+      "₹17,400"
+    ],
+    "correctAnswer": 1,
+    "explanation": "Balance = 15000(1+8/100)^2=₹17496.00, approximately ₹17,496.",
+    "hint": "Compound each year's interest into the balance before calculating the next year."
+  },
+  {
+    "id": "AEC-P-141",
+    "subjectId": "aptitude-effective-communication",
+    "topic": "Communication: Practical Email, Letter & Essay Writing",
+    "difficulty": "Medium",
+    "type": "mcq",
+    "question": "A report introduction presents detailed findings before explaining the question. What is the best revision?",
+    "options": [
+      "Introduce the purpose and scope before previewing the findings",
+      "Start with the appendix while omitting the requested action",
+      "Move every result to the title",
+      "Delete the research question even though the wording obscures the purpose and request"
+    ],
+    "correctAnswer": 0,
+    "explanation": "Readers need context and purpose before interpreting findings.",
+    "hint": "Establish what the report is about before presenting conclusions."
+  },
+  {
+    "id": "AEC-P-142",
+    "subjectId": "aptitude-effective-communication",
+    "topic": "Communication: Practical Group Discussion & Presentation Skills",
+    "difficulty": "Hard",
+    "type": "mcq",
+    "question": "A presenter has ten minutes but prepared twenty minutes of material. What is the best adjustment?",
+    "options": [
+      "Speak twice as fast without adapting to the audience",
+      "Prioritise the objective, key evidence and conclusion, and move secondary detail to backup slides",
+      "Read every slide without selecting content",
+      "Remove the conclusion even though the audience needs a clearer explanation"
+    ],
+    "correctAnswer": 1,
+    "explanation": "A focused narrative preserves the central message and respects the time limit.",
+    "hint": "Keep what the audience needs to understand or decide."
+  },
+  {
+    "id": "AEC-P-143",
+    "subjectId": "aptitude-effective-communication",
+    "topic": "Aptitude: Practical Data Interpretation & Logical Reasoning",
+    "difficulty": "Expert",
+    "type": "mcq",
+    "question": "A candidate checks a wall clock at 7:10. What is the smaller angle between the hour hand and minute hand at that exact time?",
+    "options": [
+      "155°",
+      "205°",
+      "185°",
+      "150°"
+    ],
+    "correctAnswer": 0,
+    "explanation": "Minute hand=60°; hour hand=215.0°; smaller difference=155°.",
+    "hint": "The hour hand moves continuously, so include half a degree per minute."
+  },
+  {
+    "id": "AEC-P-144",
+    "subjectId": "aptitude-effective-communication",
+    "topic": "Communication: Practical Personality, Fluency & Questioning",
+    "difficulty": "Hard",
+    "type": "mcq",
+    "question": "A candidate is unsure what an interviewer means by 'ownership'. What is the best response?",
+    "options": [
+      "Could you clarify whether you mean ownership of decisions, delivery or outcomes?",
+      "Assume it means property ownership",
+      "Say the interviewer is unclear even though the answer is unsupported and unrelated to the role",
+      "Answer a different question without addressing the question asked"
+    ],
+    "correctAnswer": 0,
+    "explanation": "A focused clarification narrows the intended meaning and prevents an irrelevant answer.",
+    "hint": "Ask a neutral question that distinguishes possible meanings."
+  },
+  {
+    "id": "AEC-P-145",
+    "subjectId": "aptitude-effective-communication",
+    "topic": "Aptitude: Practical Pipes, Cisterns & Boats",
+    "difficulty": "Expert",
+    "type": "mcq",
+    "question": "A survey boat travels at 14 km/h in still water while the stream flows at 2 km/h. How long will it take to travel 24 km upstream?",
+    "options": [
+      "2 hours",
+      "3 hours",
+      "1.5 hours",
+      "2.5 hours"
+    ],
+    "correctAnswer": 0,
+    "explanation": "Upstream speed=14−2=12 km/h. Time=24/12=2 hours.",
+    "hint": "Subtract stream speed from still-water speed before calculating time."
+  },
+  {
+    "id": "AEC-P-146",
+    "subjectId": "aptitude-effective-communication",
+    "topic": "Communication: Practical Public Speaking, Presentation & GD",
+    "difficulty": "Medium",
+    "type": "mcq",
+    "question": "A speaker is asked an unexpected question during a welcome address. What response is most appropriate?",
+    "options": [
+      "Abandon the prepared purpose even though the audience needs a clearer explanation",
+      "Answer briefly if relevant, or offer to follow up after the event",
+      "Invent an answer to avoid a pause",
+      "Criticise the questioner without adapting to the audience"
+    ],
+    "correctAnswer": 1,
+    "explanation": "A composed answer or honest follow-up preserves the event's purpose and accuracy.",
+    "hint": "Be responsive without pretending to know an answer."
+  },
+  {
+    "id": "AEC-P-147",
+    "subjectId": "aptitude-effective-communication",
+    "topic": "Aptitude: Practical Data Interpretation & Logical Reasoning",
+    "difficulty": "Basic",
+    "type": "mcq",
+    "question": "A service dashboard reports an average of 240 tickets resolved per day over 15 working days. Assuming the rate was constant, what was the total number of resolved tickets?",
+    "options": [
+      "3700",
+      "3585",
+      "3600",
+      "255"
+    ],
+    "correctAnswer": 2,
+    "explanation": "Total resolved=240×15=3600 tickets.",
+    "hint": "Multiply the daily rate by the number of working days."
+  },
+  {
+    "id": "AEC-P-148",
+    "subjectId": "aptitude-effective-communication",
+    "topic": "Aptitude: Practical Time, Speed, Distance & Trains",
+    "difficulty": "Medium",
+    "type": "mcq",
+    "question": "A train of length 150 m travels at 72 km/h and crosses a platform 300 m long. How many seconds pass from the moment the train's front enters the platform until its rear leaves it?",
+    "options": [
+      "7.5 seconds",
+      "27.5 seconds",
+      "22.5 seconds",
+      "15 seconds"
+    ],
+    "correctAnswer": 2,
+    "explanation": "The train covers its own length plus the platform: 450 m. Speed=20 m/s, so time=22.5 s.",
+    "hint": "The whole train must clear the platform, so use combined length."
+  },
+  {
+    "id": "AEC-P-149",
+    "subjectId": "aptitude-effective-communication",
+    "topic": "Communication: Practical Tenses, Voice & Reported Speech",
+    "difficulty": "Hard",
+    "type": "mcq",
+    "question": "A report must state that the committee completed its review before the director arrived. Which sentence expresses the earlier past action clearly?",
+    "options": [
+      "The committee had completed its review before the director arrived",
+      "The committee completes its review before the director arrived",
+      "The committee has completed its review before the director arrived",
+      "The committee will complete its review before the director arrived"
+    ],
+    "correctAnswer": 0,
+    "explanation": "Past perfect marks the review as completed before another event in the past.",
+    "hint": "Identify which of the two past events happened first."
+  },
+  {
+    "id": "AEC-P-150",
+    "subjectId": "aptitude-effective-communication",
+    "topic": "Aptitude: Practical Pipes, Cisterns & Boats",
+    "difficulty": "Basic",
+    "type": "mcq",
+    "question": "Two inlet pipes fill a reservoir independently in 20 and 60 hours. If both operate together from empty at constant rates, how long will filling take?",
+    "options": [
+      "80 hours",
+      "40 hours",
+      "15 hours",
+      "20 hours"
+    ],
+    "correctAnswer": 2,
+    "explanation": "Combined rate=1/20+1/60 tank/hour; time=15 hours.",
+    "hint": "Convert each filling time into a rate, then add rates."
+  },
+  {
+    "id": "AEC-P-151",
+    "subjectId": "aptitude-effective-communication",
+    "topic": "Communication: Practical Email, Letter & Essay Writing",
+    "difficulty": "Hard",
+    "type": "mcq",
+    "question": "A candidate uses a generative AI assistant to improve a personal statement. Which prompt is most responsible?",
+    "options": [
+      "Copy another applicant's statement without addressing the question asked",
+      "Invent awards that make me look exceptional",
+      "Improve clarity and structure without adding experiences or achievements not in my notes",
+      "Write claims that cannot be verified even though the answer is unsupported and unrelated to the role"
+    ],
+    "correctAnswer": 2,
+    "explanation": "The prompt constrains the tool to editing truthful source material and prevents fabrication.",
+    "hint": "Set factual boundaries for generated writing."
+  },
+  {
+    "id": "AEC-P-152",
+    "subjectId": "aptitude-effective-communication",
+    "topic": "Aptitude: Practical Data Interpretation & Logical Reasoning",
+    "difficulty": "Medium",
+    "type": "mcq",
+    "question": "A candidate checks a wall clock at 3:20. What is the smaller angle between the hour hand and minute hand at that exact time?",
+    "options": [
+      "50°",
+      "20°",
+      "340°",
+      "30°"
+    ],
+    "correctAnswer": 1,
+    "explanation": "Minute hand=120°; hour hand=100.0°; smaller difference=20°.",
+    "hint": "The hour hand moves continuously, so include half a degree per minute."
+  },
+  {
+    "id": "AEC-P-153",
+    "subjectId": "aptitude-effective-communication",
+    "topic": "Aptitude: Practical Time, Speed, Distance & Trains",
+    "difficulty": "Medium",
+    "type": "mcq",
+    "question": "A candidate must travel 330 km to an examination centre. If the vehicle averages 60 km/h and does not stop, what is the expected travel time?",
+    "options": [
+      "6 hours",
+      "5.5 hours",
+      "19800 hours",
+      "5 hours"
+    ],
+    "correctAnswer": 1,
+    "explanation": "Time = distance/speed = 330/60=5.5 hours.",
+    "hint": "Use time = distance divided by average speed."
+  },
+  {
+    "id": "AEC-P-154",
+    "subjectId": "aptitude-effective-communication",
+    "topic": "Communication: Practical Grammar & Sentence Correction",
+    "difficulty": "Medium",
+    "type": "mcq",
+    "question": "Choose the corrected version of the workplace update: 'The team have completed its review.'",
+    "options": [
+      "The team are completed its review",
+      "The team has complete its review",
+      "The team have completed their review",
+      "The team has completed its review"
+    ],
+    "correctAnswer": 3,
+    "explanation": "In formal usage here, team is treated as a collective singular, so has completed agrees with it.",
+    "hint": "Check the intended treatment of the collective noun team."
+  },
+  {
+    "id": "AEC-P-155",
+    "subjectId": "aptitude-effective-communication",
+    "topic": "Aptitude: Practical Simple & Compound Interest",
+    "difficulty": "Hard",
+    "type": "mcq",
+    "question": "A student deposits ₹50,000 in an account paying 5% per annum compounded annually. What will the balance be after 3 years, rounded to the nearest rupee?",
+    "options": [
+      "₹57,881",
+      "₹57,500",
+      "₹58,381",
+      "₹57,381"
+    ],
+    "correctAnswer": 0,
+    "explanation": "Balance = 50000(1+5/100)^3=₹57881.25, approximately ₹57,881.",
+    "hint": "Compound each year's interest into the balance before calculating the next year."
+  },
+  {
+    "id": "AEC-P-156",
+    "subjectId": "aptitude-effective-communication",
+    "topic": "Communication: Practical Personal & Online Interview",
+    "difficulty": "Hard",
+    "type": "mcq",
+    "question": "A candidate receives a question with two parts. What should they do?",
+    "options": [
+      "Address both parts explicitly, using a brief structure",
+      "Answer only the easier part even though the answer is unsupported and unrelated to the role",
+      "Repeat the first part and ignore the second",
+      "Ask a different question without addressing the question asked"
+    ],
+    "correctAnswer": 0,
+    "explanation": "Tracking each part ensures the response is complete and relevant.",
+    "hint": "Break a multi-part prompt into separate points before answering."
+  },
+  {
+    "id": "AEC-P-157",
+    "subjectId": "aptitude-effective-communication",
+    "topic": "Communication: Practical Email, Letter & Essay Writing",
+    "difficulty": "Expert",
+    "type": "mcq",
+    "question": "A senior manager must approve a purchase. What should the email body make explicit?",
+    "options": [
+      "The decision after several pages of background",
+      "A long unrelated personal story while omitting the requested action",
+      "Only the sender's preferred greeting even though the wording obscures the purpose and request",
+      "The item, business reason, cost and decision requested"
+    ],
+    "correctAnswer": 3,
+    "explanation": "An approval request should give the decision-maker the information needed to evaluate and approve.",
+    "hint": "Include the decision, rationale and relevant cost."
+  },
+  {
+    "id": "AEC-P-158",
+    "subjectId": "aptitude-effective-communication",
+    "topic": "Communication: Practical Email, Letter & Essay Writing",
+    "difficulty": "Hard",
+    "type": "mcq",
+    "question": "A conclusion introduces a major argument not discussed in the essay. What should the writer do?",
+    "options": [
+      "Delete the thesis without replacement while omitting the requested action",
+      "Add several new arguments to make the ending longer",
+      "Repeat the introduction word for word even though the wording obscures the purpose and request",
+      "Move the new argument into the body if relevant, or remove it from the conclusion"
+    ],
+    "correctAnswer": 3,
+    "explanation": "A conclusion should synthesise the established argument rather than introduce an undeveloped major point.",
+    "hint": "Keep the conclusion focused on what the essay established."
+  },
+  {
+    "id": "AEC-P-159",
+    "subjectId": "aptitude-effective-communication",
+    "topic": "Aptitude: Practical Averages, Mixtures & Alligation",
+    "difficulty": "Medium",
+    "type": "mcq",
+    "question": "A lab combines equal volumes of solutions containing 25% and 65% active ingredient. Assuming compatible densities and no reaction, what is the resulting concentration?",
+    "options": [
+      "45%",
+      "65%",
+      "30%",
+      "25%"
+    ],
+    "correctAnswer": 0,
+    "explanation": "For equal volumes, the resulting concentration is the mean: (25+65)/2=45%.",
+    "hint": "Equal quantities use an arithmetic mean; unequal quantities require a weighted average."
+  },
+  {
+    "id": "AEC-P-160",
+    "subjectId": "aptitude-effective-communication",
+    "topic": "Communication: Practical Listening & Reading",
+    "difficulty": "Medium",
+    "type": "mcq",
+    "question": "A speaker says, 'We may need to revisit the timeline.' What is the most reasonable inference?",
+    "options": [
+      "The timeline has been permanently approved",
+      "The current timeline may need reconsideration",
+      "A different project is being discussed even though that detail changes the message heard",
+      "The project is definitely cancelled without checking the speaker's correction"
+    ],
+    "correctAnswer": 1,
+    "explanation": "The phrase signals possible review, not certain cancellation or final approval.",
+    "hint": "Infer only what the wording supports."
+  },
+  {
+    "id": "AEC-P-161",
+    "subjectId": "aptitude-effective-communication",
+    "topic": "Communication: Practical Personal & Online Interview",
+    "difficulty": "Medium",
+    "type": "mcq",
+    "question": "An interviewer asks for an example of leadership, but you were not the formal team lead. Which answer is strongest?",
+    "options": [
+      "Describe a real occasion when you coordinated a task or helped the team reach an outcome",
+      "Claim a title you did not hold without addressing the question asked",
+      "Say leadership only belongs to managers even though the answer is unsupported and unrelated to the role",
+      "Describe someone else's achievement as yours"
+    ],
+    "correctAnswer": 0,
+    "explanation": "Leadership can be demonstrated through actions and impact without inventing a formal title.",
+    "hint": "Use an authentic example of influence or responsibility."
+  },
+  {
+    "id": "AEC-P-162",
+    "subjectId": "aptitude-effective-communication",
+    "topic": "Communication: Practical Group Discussion & Presentation Skills",
+    "difficulty": "Hard",
+    "type": "mcq",
+    "question": "A presentation audience includes technical and non-technical stakeholders. How should the presenter introduce a specialised term?",
+    "options": [
+      "Avoid explaining any technical term even though the audience needs a clearer explanation",
+      "Use several unexplained acronyms without adapting to the audience",
+      "Assume all listeners have the same background",
+      "Explain it briefly in plain language and connect it to the audience's decision"
+    ],
+    "correctAnswer": 3,
+    "explanation": "A short explanation and practical relevance make technical content accessible across audiences.",
+    "hint": "Define jargon at the point where it becomes necessary."
+  },
+  {
+    "id": "AEC-P-163",
+    "subjectId": "aptitude-effective-communication",
+    "topic": "Communication: Practical Vocabulary, Idioms, Synonyms & Spelling",
+    "difficulty": "Hard",
+    "type": "mcq",
+    "question": "Which spelling is correct in a formal project document?",
+    "options": [
+      "accomodation",
+      "acommodation",
+      "accommadation",
+      "accommodation"
+    ],
+    "correctAnswer": 3,
+    "explanation": "Accommodation has double c and double m.",
+    "hint": "Check the repeated consonants in the middle of the word."
+  },
+  {
+    "id": "AEC-P-164",
+    "subjectId": "aptitude-effective-communication",
+    "topic": "Aptitude: Practical Percentages, Profit & Loss",
+    "difficulty": "Hard",
+    "type": "mcq",
+    "question": "A professional course costs ₹4,800. The institute offers a 15% discount and then adds 8% tax to the discounted fee. What is the final amount payable, rounded to two decimals?",
+    "options": [
+      "₹5184.00",
+      "₹3753.60",
+      "₹4406.40",
+      "₹4464.00"
+    ],
+    "correctAnswer": 2,
+    "explanation": "Discounted fee = 4800×0.85; applying tax gives ₹4406.40.",
+    "hint": "Apply the discount first, then calculate tax on the reduced amount."
+  },
+  {
+    "id": "AEC-P-165",
+    "subjectId": "aptitude-effective-communication",
+    "topic": "Aptitude: Practical Time & Work and Wages",
+    "difficulty": "Medium",
+    "type": "mcq",
+    "question": "A team of five analysts receives ₹30,000 for an eight-day assignment. At the same rate per analyst-day, what should three analysts receive for a ten-day assignment?",
+    "options": [
+      "₹22,500",
+      "₹18,000",
+      "₹20,000",
+      "₹25,000"
+    ],
+    "correctAnswer": 0,
+    "explanation": "Rate=₹30,000/(5×8)=₹750 per analyst-day. New payment=3×10×₹750=₹22,500.",
+    "hint": "Calculate the payment per analyst-day, then multiply by the new analyst-days."
+  },
+  {
+    "id": "AEC-P-166",
+    "subjectId": "aptitude-effective-communication",
+    "topic": "Communication: Practical Interviews, Introductions & Elevator Pitches",
+    "difficulty": "Medium",
+    "type": "mcq",
+    "question": "At the end of an interview, the panel asks whether the candidate has questions. Which question is most useful?",
+    "options": [
+      "Why did you ask me so many questions? even though the answer is unsupported and unrelated to the role",
+      "Can I skip the required training? without addressing the question asked",
+      "What would successful performance in this role look like during the first three months?",
+      "How quickly can I avoid the main responsibilities?"
+    ],
+    "correctAnswer": 2,
+    "explanation": "The question demonstrates interest in expectations and gives the candidate practical information about the role.",
+    "hint": "Ask about responsibilities, success measures or the team's working context."
+  },
+  {
+    "id": "AEC-P-167",
+    "subjectId": "aptitude-effective-communication",
+    "topic": "Communication: Practical Email, Letter & Essay Writing",
+    "difficulty": "Medium",
+    "type": "mcq",
+    "question": "An essay paragraph contains a claim but no evidence or explanation. What should be added?",
+    "options": [
+      "Relevant evidence followed by analysis connecting it to the claim",
+      "A repeated version of the claim only",
+      "A second introduction while ignoring the passage's qualification",
+      "An unrelated anecdote although the passage explicitly limits that interpretation"
+    ],
+    "correctAnswer": 0,
+    "explanation": "A developed paragraph supports its point and explains why the evidence matters.",
+    "hint": "Use claim, evidence and interpretation."
+  },
+  {
+    "id": "AEC-P-168",
+    "subjectId": "aptitude-effective-communication",
+    "topic": "Aptitude: Practical Averages, Mixtures & Alligation",
+    "difficulty": "Medium",
+    "type": "mcq",
+    "question": "A learner has scored 68, 72 and 80 in three assessments. What score is needed in the fourth assessment to make the four-test average exactly 75.3333?",
+    "options": [
+      "75.3333",
+      "77.3333",
+      "81.3333",
+      "85.3333"
+    ],
+    "correctAnswer": 2,
+    "explanation": "Required total=75.33333333333333×4=301.333; subtract 220 to get 81.3333.",
+    "hint": "Convert the target average to a total before finding the missing score."
+  },
+  {
+    "id": "AEC-P-169",
+    "subjectId": "aptitude-effective-communication",
+    "topic": "Communication: Practical Interviews, Introductions & Elevator Pitches",
+    "difficulty": "Hard",
+    "type": "mcq",
+    "question": "A candidate joins a video interview and discovers that their microphone is not working. What should they do?",
+    "options": [
+      "Use the platform chat or agreed backup channel to notify the interviewer and resolve the audio issue",
+      "Continue speaking while muted",
+      "Blame the interviewer without notifying the interview panel",
+      "Leave without explanation even though the interviewer cannot hear the answer or see the issue"
+    ],
+    "correctAnswer": 0,
+    "explanation": "A brief message and an appropriate backup channel maintain communication while the technical issue is addressed.",
+    "hint": "Communicate the problem and propose a practical recovery step."
+  },
+  {
+    "id": "AEC-P-170",
+    "subjectId": "aptitude-effective-communication",
+    "topic": "Communication: Practical Public Speaking, Presentation & GD",
+    "difficulty": "Hard",
+    "type": "mcq",
+    "question": "A group has agreed on two points but not a third. Which summary is accurate?",
+    "options": [
+      "State the agreed points and describe the remaining issue as unresolved",
+      "Ignore the agreed points even though the audience needs a clearer explanation",
+      "Claim total agreement without adapting to the audience",
+      "Present one person's view as the group's decision"
+    ],
+    "correctAnswer": 0,
+    "explanation": "A fair summary distinguishes consensus from unresolved disagreement.",
+    "hint": "Represent the group's actual position without overstating consensus."
+  },
+  {
+    "id": "AEC-P-171",
+    "subjectId": "aptitude-effective-communication",
+    "topic": "Communication: Practical Tenses, Voice & Reported Speech",
+    "difficulty": "Expert",
+    "type": "mcq",
+    "question": "A project coordinator is describing a task that began yesterday and is still in progress. Which sentence communicates that meaning most accurately?",
+    "options": [
+      "The team reviewed the application since yesterday even though the wording changes the intended meaning",
+      "The team is review the application since yesterday",
+      "The team has been reviewing the application since yesterday",
+      "The team will review the application yesterday while leaving the grammar rule unresolved"
+    ],
+    "correctAnswer": 2,
+    "explanation": "The present perfect continuous describes an activity that started in the past and continues to the present; since identifies the starting point.",
+    "hint": "Choose a tense that links a past starting point with an ongoing activity."
+  },
+  {
+    "id": "AEC-P-172",
+    "subjectId": "aptitude-effective-communication",
+    "topic": "Communication: Practical Group Discussion & Presentation Skills",
+    "difficulty": "Expert",
+    "type": "mcq",
+    "question": "At the end of a presentation, what is the most effective closing?",
+    "options": [
+      "End without a conclusion without adapting to the audience",
+      "Repeat the entire presentation word for word",
+      "Introduce several unrelated new topics even though the audience needs a clearer explanation",
+      "Summarise the key message, state the requested action and invite focused questions"
+    ],
+    "correctAnswer": 3,
+    "explanation": "A strong close reinforces the takeaway and tells the audience what should happen next.",
+    "hint": "Finish with a clear takeaway and next step."
+  },
+  {
+    "id": "AEC-P-173",
+    "subjectId": "aptitude-effective-communication",
+    "topic": "Communication: Practical Grammar & Sentence Correction",
+    "difficulty": "Hard",
+    "type": "mcq",
+    "question": "Choose the grammatically correct sentence.",
+    "options": [
+      "The information were shared with the participants",
+      "The information was shared with the participants",
+      "The informations was shared",
+      "The informations were shared with participants"
+    ],
+    "correctAnswer": 1,
+    "explanation": "Information is uncountable in this sense and takes a singular verb.",
+    "hint": "Use an uncountable noun form with a singular verb."
+  },
+  {
+    "id": "AEC-P-174",
+    "subjectId": "aptitude-effective-communication",
+    "topic": "Communication: Practical Grammar & Sentence Correction",
+    "difficulty": "Hard",
+    "type": "mcq",
+    "question": "Choose the correct word: 'The new policy will ___ how requests are approved.'",
+    "options": [
+      "effected",
+      "affects",
+      "effect",
+      "affect"
+    ],
+    "correctAnswer": 3,
+    "explanation": "Affect is the verb meaning influence; it is required after will.",
+    "hint": "The modal will is followed by the base form of a verb."
+  },
+  {
+    "id": "AEC-P-175",
+    "subjectId": "aptitude-effective-communication",
+    "topic": "Aptitude: Practical Pipes, Cisterns & Boats",
+    "difficulty": "Medium",
+    "type": "mcq",
+    "question": "A survey boat travels at 16 km/h in still water while the stream flows at 4 km/h. How long will it take to travel 24 km upstream?",
+    "options": [
+      "1.5 hours",
+      "2.5 hours",
+      "3 hours",
+      "2 hours"
+    ],
+    "correctAnswer": 3,
+    "explanation": "Upstream speed=16−4=12 km/h. Time=24/12=2 hours.",
+    "hint": "Subtract stream speed from still-water speed before calculating time."
+  },
+  {
+    "id": "AEC-P-176",
+    "subjectId": "aptitude-effective-communication",
+    "topic": "Aptitude: Practical Probability & Permutations",
+    "difficulty": "Basic",
+    "type": "mcq",
+    "question": "A quality-control box contains 7 acceptable and 5 defective samples. A sample is drawn, recorded and returned before a second draw. What is the probability that both selected samples are acceptable?",
+    "options": [
+      "7/12",
+      "7/24",
+      "49/144",
+      "49/120"
+    ],
+    "correctAnswer": 2,
+    "explanation": "With replacement, the two draws are independent. Probability=(7/12)×(7/12)=49/144.",
+    "hint": "Because the first sample is returned, the probability remains 7/12 on the second draw."
+  },
+  {
+    "id": "AEC-P-177",
+    "subjectId": "aptitude-effective-communication",
+    "topic": "Communication: Practical Listening & Reading",
+    "difficulty": "Medium",
+    "type": "mcq",
+    "question": "Read: 'The trial improved response time by 12%, although the number of participating branches was small.' Which conclusion is safest?",
+    "options": [
+      "The result is promising but may not generalise to all branches",
+      "The improvement is guaranteed everywhere although the passage explicitly limits that interpretation",
+      "The trial had no measurable result while ignoring the passage's qualification",
+      "The small sample proves the change failed"
+    ],
+    "correctAnswer": 0,
+    "explanation": "The statement reports an improvement but explicitly limits generalisation because participation was small.",
+    "hint": "Preserve both the result and the stated limitation."
+  },
+  {
+    "id": "AEC-P-178",
+    "subjectId": "aptitude-effective-communication",
+    "topic": "Communication: Practical Interviews, Introductions & Elevator Pitches",
+    "difficulty": "Medium",
+    "type": "mcq",
+    "question": "A psychometric questionnaire asks how the candidate behaves in a team. Which response strategy is most appropriate?",
+    "options": [
+      "Answer honestly and consistently based on typical behaviour rather than guessing a desired profile",
+      "Select random options to finish quickly even though the answer is unsupported and unrelated to the role",
+      "Try to make every answer identical without addressing the question asked",
+      "Choose what seems impressive even if untrue"
+    ],
+    "correctAnswer": 0,
+    "explanation": "Authentic and consistent responses are more meaningful than attempts to game an assessment.",
+    "hint": "Report your usual behaviour accurately, not an invented ideal."
+  },
+  {
+    "id": "AEC-P-179",
+    "subjectId": "aptitude-effective-communication",
+    "topic": "Communication: Practical Vocabulary, Idioms, Synonyms & Spelling",
+    "difficulty": "Hard",
+    "type": "mcq",
+    "question": "Which sentence uses 'affect' and 'effect' correctly?",
+    "options": [
+      "The delay may effect delivery, and its affect should be documented",
+      "The delay may affected delivery, and its effecting should be documented",
+      "The delay may effects delivery, and its affect should be documented",
+      "The delay may affect delivery, and its effect should be documented"
+    ],
+    "correctAnswer": 3,
+    "explanation": "Affect is normally the verb meaning influence; effect is the noun meaning result.",
+    "hint": "Identify which blank needs an action word and which needs a result noun."
+  },
+  {
+    "id": "AEC-P-180",
+    "subjectId": "aptitude-effective-communication",
+    "topic": "Aptitude: Practical Data Interpretation & Logical Reasoning",
+    "difficulty": "Hard",
+    "type": "mcq",
+    "question": "A candidate checks a wall clock at 2:50. What is the smaller angle between the hour hand and minute hand at that exact time?",
+    "options": [
+      "215°",
+      "145°",
+      "175°",
+      "240°"
+    ],
+    "correctAnswer": 1,
+    "explanation": "Minute hand=300°; hour hand=85.0°; smaller difference=145°.",
+    "hint": "The hour hand moves continuously, so include half a degree per minute."
+  },
+  {
+    "id": "AEC-P-181",
+    "subjectId": "aptitude-effective-communication",
+    "topic": "Aptitude: Practical Data Interpretation & Logical Reasoning",
+    "difficulty": "Medium",
+    "type": "mcq",
+    "question": "A service dashboard reports an average of 200 tickets resolved per day over 16 working days. Assuming the rate was constant, what was the total number of resolved tickets?",
+    "options": [
+      "3300",
+      "3200",
+      "216",
+      "3184"
+    ],
+    "correctAnswer": 1,
+    "explanation": "Total resolved=200×16=3200 tickets.",
+    "hint": "Multiply the daily rate by the number of working days."
+  },
+  {
+    "id": "AEC-P-182",
+    "subjectId": "aptitude-effective-communication",
+    "topic": "Communication: Practical Grammar & Sentence Correction",
+    "difficulty": "Expert",
+    "type": "mcq",
+    "question": "Which sentence uses punctuation correctly?",
+    "options": [
+      "The manager said 'Please submit the revised file by noon'.",
+      "The manager said, 'Please submit the revised file by noon.'",
+      "The manager said; 'Please submit the revised file by noon'.",
+      "The manager said, Please submit the revised file by noon."
+    ],
+    "correctAnswer": 1,
+    "explanation": "A comma introduces the direct quotation; quotation marks clearly delimit the exact words.",
+    "hint": "Use punctuation to introduce and close direct speech."
+  },
+  {
+    "id": "AEC-P-183",
+    "subjectId": "aptitude-effective-communication",
+    "topic": "Communication: Practical Group Discussion & Presentation Skills",
+    "difficulty": "Medium",
+    "type": "mcq",
+    "question": "A presentation must explain a process with five stages. Which visual structure is likely to be clearest?",
+    "options": [
+      "A random word cloud without adapting to the audience",
+      "A dense paragraph copied onto the slide",
+      "A numbered flow diagram with arrows showing the sequence",
+      "A decorative photograph without labels even though the audience needs a clearer explanation"
+    ],
+    "correctAnswer": 2,
+    "explanation": "A numbered flow diagram makes order and dependencies visible.",
+    "hint": "Choose a visual that represents the structure of the information."
+  },
+  {
+    "id": "AEC-P-184",
+    "subjectId": "aptitude-effective-communication",
+    "topic": "Aptitude: Practical Pipes, Cisterns & Boats",
+    "difficulty": "Basic",
+    "type": "mcq",
+    "question": "Two inlet pipes fill a reservoir independently in 24 and 36 hours. If both operate together from empty at constant rates, how long will filling take?",
+    "options": [
+      "30 hours",
+      "14.4 hours",
+      "60 hours",
+      "24 hours"
+    ],
+    "correctAnswer": 1,
+    "explanation": "Combined rate=1/24+1/36 tank/hour; time=14.4 hours.",
+    "hint": "Convert each filling time into a rate, then add rates."
+  },
+  {
+    "id": "AEC-P-185",
+    "subjectId": "aptitude-effective-communication",
+    "topic": "Communication: Practical Public Speaking, Presentation & GD",
+    "difficulty": "Medium",
+    "type": "mcq",
+    "question": "You have 90 seconds to explain why a project needs a revised deadline. Which structure is most effective?",
+    "options": [
+      "List technical details without a recommendation even though the audience needs a clearer explanation",
+      "State the delay cause, explain its impact, present a revised date and identify mitigation",
+      "Begin with unrelated background and stop when time ends",
+      "Blame another team without evidence without adapting to the audience"
+    ],
+    "correctAnswer": 1,
+    "explanation": "The structure moves from reason to consequence to a clear proposal and mitigation.",
+    "hint": "Use a concise problem-impact-proposal structure."
+  },
+  {
+    "id": "AEC-P-186",
+    "subjectId": "aptitude-effective-communication",
+    "topic": "Communication: Practical Interviews, Introductions & Elevator Pitches",
+    "difficulty": "Hard",
+    "type": "mcq",
+    "question": "A candidate is preparing for a company interview. Which research is most useful?",
+    "options": [
+      "Memorise only the company logo even though the answer is unsupported and unrelated to the role",
+      "Study unrelated companies instead",
+      "Understand the company's products, customers, role requirements and recent public priorities",
+      "Rely on unverified rumours without addressing the question asked"
+    ],
+    "correctAnswer": 2,
+    "explanation": "Role-relevant research helps the candidate connect their experience to the organisation's work.",
+    "hint": "Research the organisation and the specific role, not just its name."
+  },
+  {
+    "id": "AEC-P-187",
+    "subjectId": "aptitude-effective-communication",
+    "topic": "Communication: Practical Personal & Online Interview",
+    "difficulty": "Medium",
+    "type": "mcq",
+    "question": "An interviewer asks about a conflict with a colleague. Which detail should be emphasised?",
+    "options": [
+      "How to avoid all teamwork without addressing the question asked",
+      "The colleague's personal weaknesses even though the answer is unsupported and unrelated to the role",
+      "Why the candidate always wins arguments",
+      "The steps taken to understand the issue and reach a work-focused resolution"
+    ],
+    "correctAnswer": 3,
+    "explanation": "Interviewers seek evidence of constructive conflict management and professional judgement.",
+    "hint": "Focus on actions and outcomes rather than blame."
+  },
+  {
+    "id": "AEC-P-188",
+    "subjectId": "aptitude-effective-communication",
+    "topic": "Aptitude: Practical Simple & Compound Interest",
+    "difficulty": "Hard",
+    "type": "mcq",
+    "question": "A student deposits ₹32,000 in an account paying 6% per annum compounded annually. What will the balance be after 4 years, rounded to the nearest rupee?",
+    "options": [
+      "₹40,399",
+      "₹40,899",
+      "₹39,899",
+      "₹39,680"
+    ],
+    "correctAnswer": 0,
+    "explanation": "Balance = 32000(1+6/100)^4=₹40399.26, approximately ₹40,399.",
+    "hint": "Compound each year's interest into the balance before calculating the next year."
+  },
+  {
+    "id": "AEC-P-189",
+    "subjectId": "aptitude-effective-communication",
+    "topic": "Aptitude: Practical Data Interpretation & Logical Reasoning",
+    "difficulty": "Medium",
+    "type": "mcq",
+    "question": "A candidate checks a wall clock at 9:30. What is the smaller angle between the hour hand and minute hand at that exact time?",
+    "options": [
+      "105°",
+      "135°",
+      "90°",
+      "255°"
+    ],
+    "correctAnswer": 0,
+    "explanation": "Minute hand=180°; hour hand=285.0°; smaller difference=105°.",
+    "hint": "The hour hand moves continuously, so include half a degree per minute."
+  },
+  {
+    "id": "AEC-P-190",
+    "subjectId": "aptitude-effective-communication",
+    "topic": "Aptitude: Practical Percentages, Profit & Loss",
+    "difficulty": "Hard",
+    "type": "mcq",
+    "question": "A professional course costs ₹7,500. The institute offers a 20% discount and then adds 5% tax to the discounted fee. What is the final amount payable, rounded to two decimals?",
+    "options": [
+      "₹7875.00",
+      "₹5700.00",
+      "₹6375.00",
+      "₹6300.00"
+    ],
+    "correctAnswer": 3,
+    "explanation": "Discounted fee = 7500×0.8; applying tax gives ₹6300.00.",
+    "hint": "Apply the discount first, then calculate tax on the reduced amount."
+  },
+  {
+    "id": "AEC-P-191",
+    "subjectId": "aptitude-effective-communication",
+    "topic": "Aptitude: Practical Simple & Compound Interest",
+    "difficulty": "Hard",
+    "type": "mcq",
+    "question": "A student deposits ₹36,000 in an account paying 6% per annum compounded annually. What will the balance be after 2 years, rounded to the nearest rupee?",
+    "options": [
+      "₹40,320",
+      "₹40,950",
+      "₹40,450",
+      "₹39,950"
+    ],
+    "correctAnswer": 2,
+    "explanation": "Balance = 36000(1+6/100)^2=₹40449.60, approximately ₹40,450.",
+    "hint": "Compound each year's interest into the balance before calculating the next year."
+  },
+  {
+    "id": "AEC-P-192",
+    "subjectId": "aptitude-effective-communication",
+    "topic": "Aptitude: Practical Probability & Permutations",
+    "difficulty": "Basic",
+    "type": "mcq",
+    "question": "A quality-control box has 6 acceptable samples and 9 defective samples. One is selected at random. What is the probability that it is acceptable?",
+    "options": [
+      "1/16",
+      "6/15",
+      "6/9",
+      "9/15"
+    ],
+    "correctAnswer": 1,
+    "explanation": "Favourable samples=6; total samples=15; probability=6/15.",
+    "hint": "Count favourable cases and divide by all equally likely cases."
+  },
+  {
+    "id": "AEC-P-193",
+    "subjectId": "aptitude-effective-communication",
+    "topic": "Aptitude: Practical Time & Work and Wages",
+    "difficulty": "Hard",
+    "type": "mcq",
+    "question": "Two analysts complete a data-cleaning task individually in 8 and 12 hours. If they work simultaneously at constant rates, how many hours are required to complete the task?",
+    "options": [
+      "10 hours",
+      "4.8 hours",
+      "20 hours",
+      "8 hours"
+    ],
+    "correctAnswer": 1,
+    "explanation": "Combined hourly rate=1/8+1/12; time=4.8 hours.",
+    "hint": "Add the rates of work rather than the individual completion times."
+  },
+  {
+    "id": "AEC-P-194",
+    "subjectId": "aptitude-effective-communication",
+    "topic": "Aptitude: Practical Time, Speed, Distance & Trains",
+    "difficulty": "Medium",
+    "type": "mcq",
+    "question": "A candidate must travel 288 km to an examination centre. If the vehicle averages 72 km/h and does not stop, what is the expected travel time?",
+    "options": [
+      "20736 hours",
+      "4.5 hours",
+      "4 hours",
+      "3.5 hours"
+    ],
+    "correctAnswer": 2,
+    "explanation": "Time = distance/speed = 288/72=4 hours.",
+    "hint": "Use time = distance divided by average speed."
+  },
+  {
+    "id": "AEC-P-195",
+    "subjectId": "aptitude-effective-communication",
+    "topic": "Aptitude: Practical Averages, Mixtures & Alligation",
+    "difficulty": "Basic",
+    "type": "mcq",
+    "question": "A lab combines equal volumes of solutions containing 20% and 50% active ingredient. Assuming compatible densities and no reaction, what is the resulting concentration?",
+    "options": [
+      "23.3333%",
+      "50%",
+      "20%",
+      "35%"
+    ],
+    "correctAnswer": 3,
+    "explanation": "For equal volumes, the resulting concentration is the mean: (20+50)/2=35%.",
+    "hint": "Equal quantities use an arithmetic mean; unequal quantities require a weighted average."
+  },
+  {
+    "id": "AEC-P-196",
+    "subjectId": "aptitude-effective-communication",
+    "topic": "Communication: Practical Personality, Fluency & Questioning",
+    "difficulty": "Medium",
+    "type": "mcq",
+    "question": "A learner wants to improve pronunciation of a difficult word. Which method gives useful feedback?",
+    "options": [
+      "Avoid saying the word while ignoring professional boundaries",
+      "Repeat the spelling silently even though the action disregards honesty and respect",
+      "Copy a random pronunciation from memory",
+      "Listen to a reliable pronunciation model, record the attempt and compare the sounds"
+    ],
+    "correctAnswer": 3,
+    "explanation": "Listening and comparing recorded speech makes differences in sounds and stress easier to notice.",
+    "hint": "Use a model and compare actual spoken production."
+  },
+  {
+    "id": "AEC-P-197",
+    "subjectId": "aptitude-effective-communication",
+    "topic": "Communication: Practical Public Speaking, Presentation & GD",
+    "difficulty": "Hard",
+    "type": "mcq",
+    "question": "A presentation is running two minutes behind. What is the most useful adjustment?",
+    "options": [
+      "Speak twice as fast even though the audience needs a clearer explanation",
+      "Prioritise essential findings and shorten lower-priority examples",
+      "Add a new slide without adapting to the audience",
+      "Skip the conclusion and action"
+    ],
+    "correctAnswer": 1,
+    "explanation": "Prioritisation preserves the core message while adapting to the available time.",
+    "hint": "Protect the essential argument and trim supporting detail first."
+  },
+  {
+    "id": "AEC-P-198",
+    "subjectId": "aptitude-effective-communication",
+    "topic": "Communication: Practical Interviews, Introductions & Elevator Pitches",
+    "difficulty": "Hard",
+    "type": "mcq",
+    "question": "A candidate is asked, 'Why should we hire you?' Which response is best?",
+    "options": [
+      "Connect two or three role requirements to specific evidence from skills, projects or experience",
+      "Repeat the job title only without addressing the question asked",
+      "Claim superiority over every other applicant",
+      "Say that any job would be acceptable even though the answer is unsupported and unrelated to the role"
+    ],
+    "correctAnswer": 0,
+    "explanation": "Evidence linked to the role is more persuasive than unsupported self-praise.",
+    "hint": "Match demonstrated strengths to the employer's stated needs."
+  },
+  {
+    "id": "AEC-P-199",
+    "subjectId": "aptitude-effective-communication",
+    "topic": "Communication: Practical Personality, Fluency & Questioning",
+    "difficulty": "Hard",
+    "type": "mcq",
+    "question": "Which statement reflects a positive but realistic attitude after a failed assessment?",
+    "options": [
+      "Failure proves I cannot improve even though the action disregards honesty and respect",
+      "There is no value in reviewing performance",
+      "I will review the errors, identify gaps and practise those areas",
+      "The evaluator must be wrong while ignoring professional boundaries"
+    ],
+    "correctAnswer": 2,
+    "explanation": "A growth-oriented response accepts the result and turns it into a specific improvement plan.",
+    "hint": "Look for responsibility paired with an achievable next step."
+  },
+  {
+    "id": "AEC-P-200",
+    "subjectId": "aptitude-effective-communication",
+    "topic": "Aptitude: Practical Averages, Mixtures & Alligation",
+    "difficulty": "Medium",
+    "type": "mcq",
+    "question": "A learner has scored 78, 82 and 88 in three assessments. What score is needed in the fourth assessment to make the four-test average exactly 84.6667?",
+    "options": [
+      "94.6667",
+      "86.6667",
+      "90.6667",
+      "84.6667"
+    ],
+    "correctAnswer": 2,
+    "explanation": "Required total=84.66666666666667×4=338.667; subtract 248 to get 90.6667.",
+    "hint": "Convert the target average to a total before finding the missing score."
+  }
+]

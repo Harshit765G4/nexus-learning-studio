@@ -1,0 +1,1702 @@
+[
+  {
+    "id": "AEC-X-001",
+    "subjectId": "aptitude-effective-communication",
+    "topic": "Communication Beyond Syllabus: High-Stakes Presentations & Interviews",
+    "difficulty": "Expert",
+    "type": "mcq",
+    "question": "A speaker presents an uncertain forecast to senior leaders. Which wording is most responsible?",
+    "options": [
+      "Avoid discussing uncertainty even though that detail changes the message heard",
+      "State one exact value as guaranteed",
+      "Present the estimate, assumptions, range and factors that could change the outcome",
+      "Hide the assumptions without checking the speaker's correction"
+    ],
+    "correctAnswer": 2,
+    "explanation": "Forecasts depend on assumptions; stating them and the plausible range helps decision-makers interpret uncertainty.",
+    "hint": "Communicate the estimate and its limits together."
+  },
+  {
+    "id": "AEC-X-002",
+    "subjectId": "aptitude-effective-communication",
+    "topic": "Aptitude Beyond Syllabus: Advanced Quantitative Modelling & Optimization",
+    "difficulty": "Expert",
+    "type": "mcq",
+    "question": "A number is increased by 25% and then reduced by 20%. What is the net percentage change?",
+    "options": [
+      "5% decrease",
+      "5% increase",
+      "10% decrease",
+      "No change"
+    ],
+    "correctAnswer": 3,
+    "explanation": "The multipliers are 1.25×0.80=1.00; the final value equals the original.",
+    "hint": "Multiply the two change factors rather than adding percentages."
+  },
+  {
+    "id": "AEC-X-003",
+    "subjectId": "aptitude-effective-communication",
+    "topic": "Communication Beyond Syllabus: Strategic Workplace Communication",
+    "difficulty": "Expert",
+    "type": "mcq",
+    "question": "A manager must deliver bad news while preserving trust. Which approach is strongest?",
+    "options": [
+      "Delay until rumours spread without checking understanding",
+      "Blame individuals without evidence even though the sender has not checked whether it was understood",
+      "Communicate early, explain verified reasons, acknowledge impact and describe available support",
+      "Use vague language to avoid responsibility"
+    ],
+    "correctAnswer": 2,
+    "explanation": "Timely, candid and empathetic communication lets people understand the situation and next steps.",
+    "hint": "Combine clarity, accountability and empathy."
+  },
+  {
+    "id": "AEC-X-004",
+    "subjectId": "aptitude-effective-communication",
+    "topic": "Communication Beyond Syllabus: Negotiation, Conflict & Influence",
+    "difficulty": "Expert",
+    "type": "mcq",
+    "question": "A negotiation is becoming adversarial. Which move can restore a problem-solving tone?",
+    "options": [
+      "Restate the shared objective and identify criteria both sides consider fair",
+      "Conceal constraints even though the sender has not checked whether it was understood",
+      "Threaten to end every discussion",
+      "Repeat accusations without checking understanding"
+    ],
+    "correctAnswer": 0,
+    "explanation": "Shared goals and objective criteria shift the discussion from personal positions to workable solutions.",
+    "hint": "Create a common basis for evaluating options."
+  },
+  {
+    "id": "AEC-X-005",
+    "subjectId": "aptitude-effective-communication",
+    "topic": "Aptitude Beyond Syllabus: Advanced Quantitative Reasoning",
+    "difficulty": "Expert",
+    "type": "mcq",
+    "question": "A ranking places a candidate 12th from the top and 19th from the bottom. How many candidates are there?",
+    "options": [
+      "29",
+      "30",
+      "31",
+      "32"
+    ],
+    "correctAnswer": 1,
+    "explanation": "Total=12+19−1=30 because the candidate is counted from both ends.",
+    "hint": "Add the two ranks and subtract one for the person counted twice."
+  },
+  {
+    "id": "AEC-X-006",
+    "subjectId": "aptitude-effective-communication",
+    "topic": "Aptitude Beyond Syllabus: Advanced Logical Reasoning & Data Sufficiency",
+    "difficulty": "Expert",
+    "type": "mcq",
+    "question": "A clock gains 5 minutes every real hour. It is correct at 9:00 a.m. What will it show after 4 real hours?",
+    "options": [
+      "1:00 p.m.",
+      "1:15 p.m.",
+      "1:25 p.m.",
+      "1:20 p.m."
+    ],
+    "correctAnswer": 3,
+    "explanation": "Actual time after four hours is 1:00 p.m.; the clock gains 20 minutes and shows 1:20 p.m.",
+    "hint": "Add the cumulative gain to actual elapsed time."
+  },
+  {
+    "id": "AEC-X-007",
+    "subjectId": "aptitude-effective-communication",
+    "topic": "Aptitude Beyond Syllabus: Advanced Quantitative Reasoning",
+    "difficulty": "Expert",
+    "type": "mcq",
+    "question": "A clock loses 4 minutes every real hour. If correctly set at 8:00 a.m., what will it show after 6 real hours?",
+    "options": [
+      "2:00 p.m.",
+      "1:40 p.m.",
+      "1:24 p.m.",
+      "1:36 p.m."
+    ],
+    "correctAnswer": 3,
+    "explanation": "After six real hours it is 2:00 p.m.; the clock loses 24 minutes, so it shows 1:36 p.m.",
+    "hint": "Subtract the total accumulated loss from actual elapsed time."
+  },
+  {
+    "id": "AEC-X-008",
+    "subjectId": "aptitude-effective-communication",
+    "topic": "Communication Beyond Syllabus: Crisis, Change & Cross-Cultural Communication",
+    "difficulty": "Expert",
+    "type": "mcq",
+    "question": "A manager communicates a reorganisation while some details remain undecided. Which practice is best?",
+    "options": [
+      "Say nothing until every detail is final",
+      "Treat speculation as official without checking understanding",
+      "Separate confirmed decisions from open questions and state when updates will follow",
+      "Invent details to reduce anxiety even though the sender has not checked whether it was understood"
+    ],
+    "correctAnswer": 2,
+    "explanation": "Clearly distinguishing known facts from unresolved issues builds trust without false certainty.",
+    "hint": "Label what is final and what is still being worked out."
+  },
+  {
+    "id": "AEC-X-009",
+    "subjectId": "aptitude-effective-communication",
+    "topic": "Communication Beyond Syllabus: Crisis, Change & Cross-Cultural Communication",
+    "difficulty": "Expert",
+    "type": "mcq",
+    "question": "A customer is upset about a delayed service. Which reply is most effective?",
+    "options": [
+      "Acknowledge the impact, explain the verified status and give a realistic next update",
+      "Blame another department without checking understanding",
+      "Promise an exact resolution without evidence",
+      "Tell the customer to be patient even though the sender has not checked whether it was understood"
+    ],
+    "correctAnswer": 0,
+    "explanation": "Empathy plus verified facts and realistic follow-up addresses both the relationship and practical need.",
+    "hint": "Combine acknowledgement, status and next step."
+  },
+  {
+    "id": "AEC-X-010",
+    "subjectId": "aptitude-effective-communication",
+    "topic": "Communication Beyond Syllabus: Crisis, Change & Cross-Cultural Communication",
+    "difficulty": "Expert",
+    "type": "mcq",
+    "question": "A global team interprets silence differently across cultures. What should a meeting facilitator do?",
+    "options": [
+      "Treat silence as universal consent without checking understanding",
+      "Use explicit turn-taking invitations and confirm understanding without assuming silence means agreement",
+      "Force everyone to use one cultural style",
+      "Ignore participants who speak less even though the sender has not checked whether it was understood"
+    ],
+    "correctAnswer": 1,
+    "explanation": "Explicit invitations make participation more accessible and avoid over-interpreting culturally variable cues.",
+    "hint": "Use clear participation structures instead of guessing intent."
+  },
+  {
+    "id": "AEC-X-011",
+    "subjectId": "aptitude-effective-communication",
+    "topic": "Communication Beyond Syllabus: Advanced Listening, Feedback & Coaching",
+    "difficulty": "Expert",
+    "type": "mcq",
+    "question": "A colleague becomes emotional while describing a workplace problem. What should the listener prioritise initially?",
+    "options": [
+      "Acknowledge the emotion and establish what support or discussion the colleague needs",
+      "Tell the colleague to stop feeling upset",
+      "Interrupt with a solution without checking the speaker's correction",
+      "Debate every factual detail immediately even though that detail changes the message heard"
+    ],
+    "correctAnswer": 0,
+    "explanation": "Acknowledgement helps the speaker feel heard and clarifies whether they need listening, advice or action.",
+    "hint": "Understand the speaker's immediate need before moving to solutions."
+  },
+  {
+    "id": "AEC-X-012",
+    "subjectId": "aptitude-effective-communication",
+    "topic": "Communication Beyond Syllabus: Advanced Listening, Feedback & Coaching",
+    "difficulty": "Expert",
+    "type": "mcq",
+    "question": "A participant agrees publicly but raises concerns privately afterwards. What should a facilitator do?",
+    "options": [
+      "Create a safe way to surface concerns and record unresolved risks",
+      "Punish the participant even though that detail changes the message heard",
+      "Assume public agreement means full consensus",
+      "Suppress the concern without checking the speaker's correction"
+    ],
+    "correctAnswer": 0,
+    "explanation": "Psychological safety and explicit risk capture help reveal issues that may not be voiced in a group.",
+    "hint": "Distinguish public silence from genuine agreement."
+  },
+  {
+    "id": "AEC-X-013",
+    "subjectId": "aptitude-effective-communication",
+    "topic": "Aptitude Beyond Syllabus: Advanced Quantitative Modelling & Optimization",
+    "difficulty": "Expert",
+    "type": "mcq",
+    "question": "A team of 12 workers completes a fixed task in 15 days. Assuming equal productivity, how many days would 20 workers need?",
+    "options": [
+      "25 days",
+      "9 days",
+      "10 days",
+      "12 days"
+    ],
+    "correctAnswer": 1,
+    "explanation": "Total work=12×15=180 worker-days; 180/20=9 days.",
+    "hint": "For fixed work and equal productivity, workers and days are inversely proportional."
+  },
+  {
+    "id": "AEC-X-014",
+    "subjectId": "aptitude-effective-communication",
+    "topic": "Communication Beyond Syllabus: Negotiation, Conflict & Influence",
+    "difficulty": "Expert",
+    "type": "mcq",
+    "question": "A stakeholder is concerned about a proposed change but does not state the concern directly. What is a constructive question?",
+    "options": [
+      "Which part of the change creates the greatest risk for your team?",
+      "Can we ignore your concern? without checking understanding",
+      "You do not support change, do you?",
+      "Why are you blocking progress? even though the sender has not checked whether it was understood"
+    ],
+    "correctAnswer": 0,
+    "explanation": "An open question invites the stakeholder to identify the underlying risk without assigning motive.",
+    "hint": "Ask about the specific concern rather than assuming intent."
+  },
+  {
+    "id": "AEC-X-015",
+    "subjectId": "aptitude-effective-communication",
+    "topic": "Communication Beyond Syllabus: Advanced Listening, Feedback & Coaching",
+    "difficulty": "Expert",
+    "type": "mcq",
+    "question": "A listener suspects that a request hides a concern about workload. What is the best next question?",
+    "options": [
+      "What part of the workload is creating the greatest difficulty?",
+      "Why are you resisting the task? even though that detail changes the message heard",
+      "Can we ignore workload? without checking the speaker's correction",
+      "You do not want to work, do you?"
+    ],
+    "correctAnswer": 0,
+    "explanation": "An open, non-judgemental question explores the concern without assuming motive.",
+    "hint": "Ask about the experience rather than assigning an intention."
+  },
+  {
+    "id": "AEC-X-016",
+    "subjectId": "aptitude-effective-communication",
+    "topic": "Communication Beyond Syllabus: Negotiation, Conflict & Influence",
+    "difficulty": "Expert",
+    "type": "mcq",
+    "question": "A colleague takes credit for a team's work in a meeting. What is the most professional response?",
+    "options": [
+      "Clarify contributions factually and recognise the team without making a personal attack",
+      "Claim all the work yourself without checking understanding",
+      "Accuse the colleague of dishonesty immediately",
+      "Remain silent in every case even though the sender has not checked whether it was understood"
+    ],
+    "correctAnswer": 0,
+    "explanation": "A factual clarification protects accurate attribution while maintaining professional tone.",
+    "hint": "Correct the record with evidence and proportionate language."
+  },
+  {
+    "id": "AEC-X-017",
+    "subjectId": "aptitude-effective-communication",
+    "topic": "Aptitude Beyond Syllabus: Advanced Probability & Combinatorics",
+    "difficulty": "Expert",
+    "type": "mcq",
+    "question": "A fair die is rolled twice. What is the probability that the sum is 7?",
+    "options": [
+      "1/4",
+      "1/6",
+      "1/9",
+      "1/12"
+    ],
+    "correctAnswer": 1,
+    "explanation": "Six ordered outcomes sum to 7 out of 36 equally likely pairs, so probability=6/36=1/6.",
+    "hint": "List ordered pairs whose values sum to seven."
+  },
+  {
+    "id": "AEC-X-018",
+    "subjectId": "aptitude-effective-communication",
+    "topic": "Communication Beyond Syllabus: Strategic Workplace Communication",
+    "difficulty": "Expert",
+    "type": "mcq",
+    "question": "An executive summary is being prepared for a decision-maker with limited time. What should appear first?",
+    "options": [
+      "Every raw data point without checking understanding",
+      "The decision required, recommendation and material rationale",
+      "A glossary of minor terms even though the sender has not checked whether it was understood",
+      "The complete project history"
+    ],
+    "correctAnswer": 1,
+    "explanation": "An executive audience needs the decision and its basis before supporting detail.",
+    "hint": "Lead with the action and the reasons that matter."
+  },
+  {
+    "id": "AEC-X-019",
+    "subjectId": "aptitude-effective-communication",
+    "topic": "Communication Beyond Syllabus: Crisis, Change & Cross-Cultural Communication",
+    "difficulty": "Expert",
+    "type": "mcq",
+    "question": "A team is communicating a sensitive policy change. What should be reviewed before sending?",
+    "options": [
+      "Whether the announcement sounds celebratory",
+      "Only message length without checking understanding",
+      "Only the email font even though the sender has not checked whether it was understood",
+      "Accuracy, audience impact, confidentiality, tone and available support channels"
+    ],
+    "correctAnswer": 3,
+    "explanation": "Sensitive change communication needs factual and ethical review as well as appropriate support routes.",
+    "hint": "Check both message quality and potential impact on recipients."
+  },
+  {
+    "id": "AEC-X-020",
+    "subjectId": "aptitude-effective-communication",
+    "topic": "Aptitude Beyond Syllabus: Advanced Quantitative Modelling & Optimization",
+    "difficulty": "Expert",
+    "type": "mcq",
+    "question": "A project is 40% complete after 6 days at a constant rate. How many additional days are required to complete it?",
+    "options": [
+      "9 days",
+      "12 days",
+      "8 days",
+      "6 days"
+    ],
+    "correctAnswer": 0,
+    "explanation": "The remaining 60% is 1.5 times the completed 40%; time=6×1.5=9 days.",
+    "hint": "Use proportional time for the remaining fraction when the rate is constant."
+  },
+  {
+    "id": "AEC-X-021",
+    "subjectId": "aptitude-effective-communication",
+    "topic": "Aptitude Beyond Syllabus: Advanced Probability & Combinatorics",
+    "difficulty": "Expert",
+    "type": "mcq",
+    "question": "A box contains 4 red and 6 blue counters. Two are selected without replacement. What is the probability that both are red?",
+    "options": [
+      "1/5",
+      "2/15",
+      "1/3",
+      "4/25"
+    ],
+    "correctAnswer": 1,
+    "explanation": "P(both red)=(4/10)×(3/9)=12/90=2/15.",
+    "hint": "Multiply conditional probabilities because the first draw changes the contents."
+  },
+  {
+    "id": "AEC-X-022",
+    "subjectId": "aptitude-effective-communication",
+    "topic": "Communication Beyond Syllabus: High-Stakes Presentations & Interviews",
+    "difficulty": "Expert",
+    "type": "mcq",
+    "question": "A panel asks a question the candidate finds ambiguous. Which response best protects answer relevance?",
+    "options": [
+      "Guess the intended meaning even though the answer is unsupported and unrelated to the role",
+      "Ask a concise clarifying question before answering",
+      "Criticise the panel without addressing the question asked",
+      "Answer every possible interpretation at length"
+    ],
+    "correctAnswer": 1,
+    "explanation": "Clarification prevents answering the wrong question and keeps the response focused.",
+    "hint": "Resolve ambiguity before constructing the answer."
+  },
+  {
+    "id": "AEC-X-023",
+    "subjectId": "aptitude-effective-communication",
+    "topic": "Aptitude Beyond Syllabus: Advanced Quantitative Modelling & Optimization",
+    "difficulty": "Expert",
+    "type": "mcq",
+    "question": "A and B can complete a project in 10 and 15 days. They work together for 3 days. What fraction remains?",
+    "options": [
+      "2/5",
+      "3/5",
+      "1/2",
+      "1/3"
+    ],
+    "correctAnswer": 2,
+    "explanation": "Combined rate=1/10+1/15=1/6. In 3 days they complete 1/2, leaving 1/2.",
+    "hint": "Multiply the combined daily rate by the time worked."
+  },
+  {
+    "id": "AEC-X-024",
+    "subjectId": "aptitude-effective-communication",
+    "topic": "Aptitude Beyond Syllabus: Advanced Probability & Combinatorics",
+    "difficulty": "Expert",
+    "type": "mcq",
+    "question": "A bag has five red, four blue and three green balls. Two are drawn without replacement. What is the probability both have the same colour?",
+    "options": [
+      "5/22",
+      "19/66",
+      "7/22",
+      "1/3"
+    ],
+    "correctAnswer": 1,
+    "explanation": "Favourable pairs=C(5,2)+C(4,2)+C(3,2)=10+6+3=19; total pairs=C(12,2)=66.",
+    "hint": "Count same-colour pairs across all colours and divide by all unordered pairs."
+  },
+  {
+    "id": "AEC-X-025",
+    "subjectId": "aptitude-effective-communication",
+    "topic": "Aptitude Beyond Syllabus: Advanced Quantitative Reasoning",
+    "difficulty": "Expert",
+    "type": "mcq",
+    "question": "A and B complete a job in 12 days together. A alone takes 20 days. How long would B alone take?",
+    "options": [
+      "30 days",
+      "24 days",
+      "32 days",
+      "40 days"
+    ],
+    "correctAnswer": 0,
+    "explanation": "B's rate=1/12−1/20=2/60=1/30 job/day, so B takes 30 days.",
+    "hint": "Subtract individual work rates, not completion times."
+  },
+  {
+    "id": "AEC-X-026",
+    "subjectId": "aptitude-effective-communication",
+    "topic": "Aptitude Beyond Syllabus: Advanced Probability & Combinatorics",
+    "difficulty": "Expert",
+    "type": "mcq",
+    "question": "Five different books are arranged on a shelf. Two particular books must remain together. How many arrangements are possible?",
+    "options": [
+      "48",
+      "120",
+      "60",
+      "24"
+    ],
+    "correctAnswer": 0,
+    "explanation": "Treat the pair as one block: there are 4! arrangements of the block and other books, and 2 internal orders, giving 48.",
+    "hint": "Collapse the adjacent pair into one object, then count its internal orders."
+  },
+  {
+    "id": "AEC-X-027",
+    "subjectId": "aptitude-effective-communication",
+    "topic": "Communication Beyond Syllabus: Strategic Workplace Communication",
+    "difficulty": "Expert",
+    "type": "mcq",
+    "question": "An internal announcement will affect employees across several locations. Which planning step is most important?",
+    "options": [
+      "Send the message only to senior managers without checking understanding",
+      "Identify stakeholder groups, likely questions and suitable channels before release",
+      "Use one unexplained acronym-heavy message even though the sender has not checked whether it was understood",
+      "Assume every location has identical concerns"
+    ],
+    "correctAnswer": 1,
+    "explanation": "Audience analysis helps tailor the message and anticipate practical concerns across groups.",
+    "hint": "Plan around the people affected and what they need to know."
+  },
+  {
+    "id": "AEC-X-028",
+    "subjectId": "aptitude-effective-communication",
+    "topic": "Communication Beyond Syllabus: High-Stakes Presentations & Interviews",
+    "difficulty": "Expert",
+    "type": "mcq",
+    "question": "A virtual interview includes a panel across time zones. Which preparation is important beyond the equipment check?",
+    "options": [
+      "Join after the scheduled start even though the answer is unsupported and unrelated to the role",
+      "Confirm the time zone, participant names, meeting access and expected format",
+      "Assume everyone uses the candidate's local time",
+      "Send repeated messages without addressing the question asked"
+    ],
+    "correctAnswer": 1,
+    "explanation": "Time-zone and access errors can prevent attendance even when equipment works.",
+    "hint": "Verify scheduling details as well as technology."
+  },
+  {
+    "id": "AEC-X-029",
+    "subjectId": "aptitude-effective-communication",
+    "topic": "Aptitude Beyond Syllabus: Advanced Quantitative Modelling & Optimization",
+    "difficulty": "Expert",
+    "type": "mcq",
+    "question": "A contractor pays ₹18,000 for 12 workers over 5 days. At the same per-worker daily rate, what will 15 workers cost for 4 days?",
+    "options": [
+      "₹15,000",
+      "₹18,000",
+      "₹20,000",
+      "₹22,500"
+    ],
+    "correctAnswer": 1,
+    "explanation": "Rate per worker-day=18,000/(12×5)=₹300. New cost=15×4×300=₹18,000.",
+    "hint": "Find the unit cost per worker-day, then multiply by new worker-days."
+  },
+  {
+    "id": "AEC-X-030",
+    "subjectId": "aptitude-effective-communication",
+    "topic": "Communication Beyond Syllabus: Crisis, Change & Cross-Cultural Communication",
+    "difficulty": "Expert",
+    "type": "mcq",
+    "question": "A crisis update contains an unverified rumour. What should the communication lead do?",
+    "options": [
+      "Attribute it to an unnamed source even though the sender has not checked whether it was understood",
+      "Exclude the rumour, state verified facts and explain what is being checked",
+      "Repeat it with a disclaimer without checking understanding",
+      "Present it as confirmed to appear decisive"
+    ],
+    "correctAnswer": 1,
+    "explanation": "Repeating an unverified rumour can spread misinformation; separate confirmed information from investigation.",
+    "hint": "Do not amplify claims that have not been verified."
+  },
+  {
+    "id": "AEC-X-031",
+    "subjectId": "aptitude-effective-communication",
+    "topic": "Communication Beyond Syllabus: Ethical Generative AI & Information Integrity",
+    "difficulty": "Expert",
+    "type": "mcq",
+    "question": "A generated email imitates a colleague's style so recipients may believe the colleague wrote it. What is the key ethical concern?",
+    "options": [
+      "Misrepresentation of authorship and possible deception",
+      "Overly formal grammar",
+      "A short message while omitting the requested action",
+      "Too few adjectives even though the wording obscures the purpose and request"
+    ],
+    "correctAnswer": 0,
+    "explanation": "Imitating a person's identity or authorship without disclosure can mislead recipients about who created or approved the message.",
+    "hint": "Consider whether recipients could be deceived about the source."
+  },
+  {
+    "id": "AEC-X-032",
+    "subjectId": "aptitude-effective-communication",
+    "topic": "Communication Beyond Syllabus: High-Stakes Presentations & Interviews",
+    "difficulty": "Expert",
+    "type": "mcq",
+    "question": "An interview answer includes confidential details about a former employer. What should the candidate do?",
+    "options": [
+      "Name clients and internal figures even though the answer is unsupported and unrelated to the role",
+      "Share the details to appear knowledgeable",
+      "Upload confidential documents without addressing the question asked",
+      "Describe the learning and responsibility without disclosing protected information"
+    ],
+    "correctAnswer": 3,
+    "explanation": "Professional examples can be discussed without breaching confidentiality or trust.",
+    "hint": "Demonstrate experience while respecting information boundaries."
+  },
+  {
+    "id": "AEC-X-033",
+    "subjectId": "aptitude-effective-communication",
+    "topic": "Aptitude Beyond Syllabus: Advanced Logical Reasoning & Data Sufficiency",
+    "difficulty": "Expert",
+    "type": "mcq",
+    "question": "A calendar year is a leap year when divisible by 4, except century years must also be divisible by 400. Which year is a leap year?",
+    "options": [
+      "2200",
+      "2100",
+      "2400",
+      "2300"
+    ],
+    "correctAnswer": 2,
+    "explanation": "2400 is divisible by 400; the other century years listed are not.",
+    "hint": "Apply the century exception after checking divisibility by four."
+  },
+  {
+    "id": "AEC-X-034",
+    "subjectId": "aptitude-effective-communication",
+    "topic": "Communication Beyond Syllabus: Crisis, Change & Cross-Cultural Communication",
+    "difficulty": "Expert",
+    "type": "mcq",
+    "question": "A change affects frontline staff more than senior managers. Which channel strategy is best?",
+    "options": [
+      "Use an inaccessible specialist portal only",
+      "Assume information will cascade perfectly even though the sender has not checked whether it was understood",
+      "Send a memo only to executives without checking understanding",
+      "Use accessible channels that reach frontline staff and provide time for questions"
+    ],
+    "correctAnswer": 3,
+    "explanation": "Communication should reach the people most affected in formats and times they can use.",
+    "hint": "Match channel and timing to the audience's access."
+  },
+  {
+    "id": "AEC-X-035",
+    "subjectId": "aptitude-effective-communication",
+    "topic": "Aptitude Beyond Syllabus: Advanced Probability & Combinatorics",
+    "difficulty": "Expert",
+    "type": "mcq",
+    "question": "A committee of four is chosen from six engineers and five analysts. How many committees contain exactly two engineers and two analysts?",
+    "options": [
+      "60",
+      "150",
+      "120",
+      "330"
+    ],
+    "correctAnswer": 1,
+    "explanation": "Choose 2 of 6 engineers and 2 of 5 analysts: C(6,2)×C(5,2)=15×10=150.",
+    "hint": "Count the category choices separately and multiply them."
+  },
+  {
+    "id": "AEC-X-036",
+    "subjectId": "aptitude-effective-communication",
+    "topic": "Communication Beyond Syllabus: High-Stakes Presentations & Interviews",
+    "difficulty": "Expert",
+    "type": "mcq",
+    "question": "A speaker must shorten an evidence-heavy presentation without losing credibility. What should be retained?",
+    "options": [
+      "All background details equally even though the audience needs a clearer explanation",
+      "Every appendix table without adapting to the audience",
+      "Only the conclusion without evidence",
+      "The main claim, strongest supporting evidence, key limitation and requested decision"
+    ],
+    "correctAnswer": 3,
+    "explanation": "These elements preserve the logic and transparency required for a sound decision.",
+    "hint": "Prioritise the decision logic and material caveat."
+  },
+  {
+    "id": "AEC-X-037",
+    "subjectId": "aptitude-effective-communication",
+    "topic": "Communication Beyond Syllabus: Negotiation, Conflict & Influence",
+    "difficulty": "Expert",
+    "type": "mcq",
+    "question": "A team member receives an ambiguous request. What practice can prevent rework?",
+    "options": [
+      "Confirm deliverable, format, owner, deadline and success criteria",
+      "Wait until the deadline without checking understanding",
+      "Interpret the request as broadly as possible",
+      "Start and assume the details even though the sender has not checked whether it was understood"
+    ],
+    "correctAnswer": 0,
+    "explanation": "Confirming task parameters creates shared understanding and reduces rework.",
+    "hint": "Make the expected output and constraints explicit."
+  },
+  {
+    "id": "AEC-X-038",
+    "subjectId": "aptitude-effective-communication",
+    "topic": "Aptitude Beyond Syllabus: Advanced Logical Reasoning & Data Sufficiency",
+    "difficulty": "Expert",
+    "type": "mcq",
+    "question": "Question: What is x? Statement I: x+y=12. Statement II: y=5. What is sufficient?",
+    "options": [
+      "II alone",
+      "Either alone",
+      "Both statements together",
+      "I alone"
+    ],
+    "correctAnswer": 2,
+    "explanation": "The equation alone contains two unknowns; y=5 fixes the second variable, giving x=7.",
+    "hint": "Check whether the information supplies enough independent constraints."
+  },
+  {
+    "id": "AEC-X-039",
+    "subjectId": "aptitude-effective-communication",
+    "topic": "Communication Beyond Syllabus: Crisis, Change & Cross-Cultural Communication",
+    "difficulty": "Expert",
+    "type": "mcq",
+    "question": "A cross-cultural email is being sent to recipients who may interpret idioms differently. What is the safest style?",
+    "options": [
+      "Rely on sarcasm while omitting the requested action",
+      "Use unexplained abbreviations",
+      "Use slang to sound friendly even though the wording obscures the purpose and request",
+      "Use plain, explicit wording and avoid culture-specific idioms"
+    ],
+    "correctAnswer": 3,
+    "explanation": "Plain wording reduces the risk that idiomatic or culture-specific expressions will be misunderstood.",
+    "hint": "Prefer literal clarity when the audience is diverse."
+  },
+  {
+    "id": "AEC-X-040",
+    "subjectId": "aptitude-effective-communication",
+    "topic": "Communication Beyond Syllabus: Negotiation, Conflict & Influence",
+    "difficulty": "Expert",
+    "type": "mcq",
+    "question": "A stakeholder challenges a proposal with one personal anecdote. How should the presenter respond?",
+    "options": [
+      "Acknowledge the example and compare it with broader evidence and relevant conditions",
+      "Change the subject without adapting to the audience",
+      "Dismiss the experience even though the audience needs a clearer explanation",
+      "Treat one anecdote as conclusive proof"
+    ],
+    "correctAnswer": 0,
+    "explanation": "An anecdote can surface a concern, but the decision should consider its context and wider evidence.",
+    "hint": "Respect the example while evaluating its evidential scope."
+  },
+  {
+    "id": "AEC-X-041",
+    "subjectId": "aptitude-effective-communication",
+    "topic": "Communication Beyond Syllabus: High-Stakes Presentations & Interviews",
+    "difficulty": "Expert",
+    "type": "mcq",
+    "question": "A candidate is asked about a failure that affected a team. Which answer best demonstrates accountability?",
+    "options": [
+      "Avoid describing any action even though the answer is unsupported and unrelated to the role",
+      "Blame the team entirely without addressing the question asked",
+      "Claim the failure had no impact",
+      "Explain the role they played, the correction made and what changed to prevent recurrence"
+    ],
+    "correctAnswer": 3,
+    "explanation": "Accountability is shown through an accurate account, corrective action and learning.",
+    "hint": "Describe responsibility, response and prevention."
+  },
+  {
+    "id": "AEC-X-042",
+    "subjectId": "aptitude-effective-communication",
+    "topic": "Communication Beyond Syllabus: Negotiation, Conflict & Influence",
+    "difficulty": "Expert",
+    "type": "mcq",
+    "question": "A manager wants to persuade a team to adopt a new process. Which method is strongest?",
+    "options": [
+      "Rely only on authority without checking understanding",
+      "Hide the disadvantages even though the sender has not checked whether it was understood",
+      "Explain the problem, show credible evidence, address trade-offs and invite questions",
+      "Use pressure without explaining the rationale"
+    ],
+    "correctAnswer": 2,
+    "explanation": "Evidence and transparent treatment of trade-offs support informed acceptance.",
+    "hint": "Persuasion is stronger when people can examine the reasoning."
+  },
+  {
+    "id": "AEC-X-043",
+    "subjectId": "aptitude-effective-communication",
+    "topic": "Aptitude Beyond Syllabus: Advanced Quantitative Modelling & Optimization",
+    "difficulty": "Expert",
+    "type": "mcq",
+    "question": "A and B complete a job together in 8 days. A alone takes 12 days. B works alone for 4 days, then A joins. How many days in total are required?",
+    "options": [
+      "11 days",
+      "12 days",
+      "9 days",
+      "10 2/3 days"
+    ],
+    "correctAnswer": 3,
+    "explanation": "B's rate=1/8−1/12=1/24. In four days B completes 1/6; remaining 5/6 at combined rate 1/8 takes 20/3 days. Total=4+20/3=10 2/3 days.",
+    "hint": "Find first-stage work, then the time for the remaining work at the combined rate."
+  },
+  {
+    "id": "AEC-X-044",
+    "subjectId": "aptitude-effective-communication",
+    "topic": "Communication Beyond Syllabus: Negotiation, Conflict & Influence",
+    "difficulty": "Expert",
+    "type": "mcq",
+    "question": "Two departments insist their proposed deadline is essential. What should a facilitator explore first?",
+    "options": [
+      "The underlying constraints and interests behind each date",
+      "Which department has more senior staff even though the sender has not checked whether it was understood",
+      "Which team speaks louder without checking understanding",
+      "How to split the difference without analysis"
+    ],
+    "correctAnswer": 0,
+    "explanation": "Stated positions may conceal different interests; understanding constraints can reveal mutually acceptable options.",
+    "hint": "Move from positions to the reasons behind them."
+  },
+  {
+    "id": "AEC-X-045",
+    "subjectId": "aptitude-effective-communication",
+    "topic": "Communication Beyond Syllabus: Ethical Generative AI & Information Integrity",
+    "difficulty": "Expert",
+    "type": "mcq",
+    "question": "An employee wants AI to draft a performance review using confidential employee records. What should be checked first?",
+    "options": [
+      "Whether the employee will notice while omitting the requested action",
+      "Whether the output sounds positive",
+      "Whether the tool and workflow are authorised for that data under organisational policy",
+      "Whether the prompt can be longer even though the wording obscures the purpose and request"
+    ],
+    "correctAnswer": 2,
+    "explanation": "Sensitive information must only be processed through approved systems and permitted purposes.",
+    "hint": "Check data governance and authorisation before sharing confidential information."
+  },
+  {
+    "id": "AEC-X-046",
+    "subjectId": "aptitude-effective-communication",
+    "topic": "Communication Beyond Syllabus: Negotiation, Conflict & Influence",
+    "difficulty": "Expert",
+    "type": "mcq",
+    "question": "An employee must disagree with a senior leader's proposal. Which approach is most effective?",
+    "options": [
+      "Present the concern respectfully, support it with evidence and offer an alternative",
+      "Challenge the leader personally even though the sender has not checked whether it was understood",
+      "Use sarcasm without checking understanding",
+      "Stay silent despite a material risk"
+    ],
+    "correctAnswer": 0,
+    "explanation": "A respectful evidence-based challenge protects the issue while maintaining professional relationships.",
+    "hint": "Critique the proposal and contribute a viable alternative."
+  },
+  {
+    "id": "AEC-X-047",
+    "subjectId": "aptitude-effective-communication",
+    "topic": "Aptitude Beyond Syllabus: Advanced Logical Reasoning & Data Sufficiency",
+    "difficulty": "Expert",
+    "type": "mcq",
+    "question": "A statement says, 'All project leads are trained in risk reporting.' Which conclusion is valid?",
+    "options": [
+      "Some project leads are not trained",
+      "Everyone trained in risk reporting is a project lead",
+      "Anyone who is a project lead is trained in risk reporting",
+      "No trained employee is a project lead"
+    ],
+    "correctAnswer": 2,
+    "explanation": "The premise directly states that project leads are a subset of the trained group; the reverse does not follow.",
+    "hint": "Do not reverse a universal inclusion unless the premise allows it."
+  },
+  {
+    "id": "AEC-X-048",
+    "subjectId": "aptitude-effective-communication",
+    "topic": "Aptitude Beyond Syllabus: Advanced Probability & Combinatorics",
+    "difficulty": "Expert",
+    "type": "mcq",
+    "question": "A committee of three is selected from five women and four men. How many committees contain at least one woman?",
+    "options": [
+      "80",
+      "64",
+      "74",
+      "84"
+    ],
+    "correctAnswer": 0,
+    "explanation": "Total committees=C(9,3)=84. All-men committees=C(4,3)=4. At least one woman=84−4=80.",
+    "hint": "Use the complement: subtract the all-men committees from all possible committees."
+  },
+  {
+    "id": "AEC-X-049",
+    "subjectId": "aptitude-effective-communication",
+    "topic": "Aptitude Beyond Syllabus: Advanced Quantitative Modelling & Optimization",
+    "difficulty": "Expert",
+    "type": "mcq",
+    "question": "A train 180 m long crosses a pole in 12 seconds. How long will it take to cross a 270 m platform at the same speed?",
+    "options": [
+      "36 seconds",
+      "27 seconds",
+      "24 seconds",
+      "30 seconds"
+    ],
+    "correctAnswer": 3,
+    "explanation": "Speed=180/12=15 m/s. Distance to clear platform=180+270=450 m; time=450/15=30 s.",
+    "hint": "For a platform, use train length plus platform length."
+  },
+  {
+    "id": "AEC-X-050",
+    "subjectId": "aptitude-effective-communication",
+    "topic": "Aptitude Beyond Syllabus: Advanced Probability & Combinatorics",
+    "difficulty": "Expert",
+    "type": "mcq",
+    "question": "A code uses three distinct letters chosen in order from A–F, followed by two distinct digits chosen in order from 0–9. How many codes are possible?",
+    "options": [
+      "9000",
+      "10800",
+      "7200",
+      "12000"
+    ],
+    "correctAnswer": 1,
+    "explanation": "Letter choices=6×5×4=120; digit choices=10×9=90; total=120×90=10,800.",
+    "hint": "Multiply the available choices at each position, reducing the count after each no-repeat selection."
+  },
+  {
+    "id": "AEC-X-051",
+    "subjectId": "aptitude-effective-communication",
+    "topic": "Aptitude Beyond Syllabus: Advanced Logical Reasoning & Data Sufficiency",
+    "difficulty": "Expert",
+    "type": "mcq",
+    "question": "A sequence has terms 2, 6, 15, 31 and 56. The successive differences are 4, 9, 16 and 25. What is the next term?",
+    "options": [
+      "92",
+      "81",
+      "96",
+      "86"
+    ],
+    "correctAnswer": 0,
+    "explanation": "The differences are 2², 3², 4² and 5²; the next difference is 6²=36, so 56+36=92.",
+    "hint": "Inspect successive differences rather than only the original terms."
+  },
+  {
+    "id": "AEC-X-052",
+    "subjectId": "aptitude-effective-communication",
+    "topic": "Aptitude Beyond Syllabus: Advanced Logical Reasoning & Data Sufficiency",
+    "difficulty": "Expert",
+    "type": "mcq",
+    "question": "A statement says, 'The institute should require two reviewers for every high-impact decision.' Which assumption most directly supports the recommendation?",
+    "options": [
+      "Every decision has equal impact",
+      "Two reviewers will always agree",
+      "Reviewers never make mistakes",
+      "Independent review can reduce the risk of an individual oversight"
+    ],
+    "correctAnswer": 3,
+    "explanation": "The safeguard assumes another reviewer may catch an issue the first reviewer missed; it does not assume perfection.",
+    "hint": "Identify the modest premise that makes the safeguard useful."
+  },
+  {
+    "id": "AEC-X-053",
+    "subjectId": "aptitude-effective-communication",
+    "topic": "Communication Beyond Syllabus: Advanced Listening, Feedback & Coaching",
+    "difficulty": "Expert",
+    "type": "mcq",
+    "question": "A coach's feedback is accurate but too general to act on. What should be added?",
+    "options": [
+      "A personality label while ignoring professional boundaries",
+      "A specific observed behaviour, its impact and a concrete next step",
+      "A comparison with an unrelated colleague",
+      "A vague instruction to improve even though the action disregards honesty and respect"
+    ],
+    "correctAnswer": 1,
+    "explanation": "Actionable feedback describes observable behaviour, explains impact and offers a clear route to improvement.",
+    "hint": "Move from judgement to evidence and action."
+  },
+  {
+    "id": "AEC-X-054",
+    "subjectId": "aptitude-effective-communication",
+    "topic": "Communication Beyond Syllabus: Ethical Generative AI & Information Integrity",
+    "difficulty": "Expert",
+    "type": "mcq",
+    "question": "An AI tool rewrites a student's essay and introduces a claim not found in the student's source material. What should the student do?",
+    "options": [
+      "Submit without reading the revised essay",
+      "Keep it because the prose is stronger even though the wording obscures the purpose and request",
+      "Invent a source while omitting the requested action",
+      "Verify the claim, cite a trustworthy source if retained or remove it"
+    ],
+    "correctAnswer": 3,
+    "explanation": "Generated additions require verification; the writer remains responsible for accuracy and attribution.",
+    "hint": "Review every substantive claim introduced by the tool."
+  },
+  {
+    "id": "AEC-X-055",
+    "subjectId": "aptitude-effective-communication",
+    "topic": "Aptitude Beyond Syllabus: Advanced Quantitative Reasoning",
+    "difficulty": "Expert",
+    "type": "mcq",
+    "question": "A and B invest in a venture in ratio 3:4. After 6 months, A doubles their investment while B keeps theirs unchanged for the remaining 6 months. What is the annual capital-time ratio A:B?",
+    "options": [
+      "9:8",
+      "3:4",
+      "5:4",
+      "6:7"
+    ],
+    "correctAnswer": 0,
+    "explanation": "A's capital-time = 3×6+6×6=54 units; B's=4×12=48 units; ratio=54:48=9:8.",
+    "hint": "Split the year into periods whenever a partner's capital changes."
+  },
+  {
+    "id": "AEC-X-056",
+    "subjectId": "aptitude-effective-communication",
+    "topic": "Aptitude Beyond Syllabus: Advanced Quantitative Reasoning",
+    "difficulty": "Expert",
+    "type": "mcq",
+    "question": "A train crosses a 300 m platform in 30 seconds at 54 km/h. What is the train's length?",
+    "options": [
+      "100 m",
+      "150 m",
+      "180 m",
+      "200 m"
+    ],
+    "correctAnswer": 1,
+    "explanation": "54 km/h=15 m/s; in 30 s it covers 450 m, including train length plus platform. Train length=450−300=150 m.",
+    "hint": "Find total distance from speed and time, then subtract platform length."
+  },
+  {
+    "id": "AEC-X-057",
+    "subjectId": "aptitude-effective-communication",
+    "topic": "Communication Beyond Syllabus: Crisis, Change & Cross-Cultural Communication",
+    "difficulty": "Expert",
+    "type": "mcq",
+    "question": "A product issue affects only a subset of customers, but the investigation is incomplete. Which message is most appropriate?",
+    "options": [
+      "Claim every customer is affected even though the sender has not checked whether it was understood",
+      "Describe the confirmed scope, advise affected customers what to do and provide a scheduled update",
+      "State that no one is affected without checking understanding",
+      "Offer an unverified permanent fix"
+    ],
+    "correctAnswer": 1,
+    "explanation": "A useful incident message distinguishes confirmed scope from uncertainty and gives practical guidance.",
+    "hint": "Communicate facts, affected audience, action and update timing."
+  },
+  {
+    "id": "AEC-X-058",
+    "subjectId": "aptitude-effective-communication",
+    "topic": "Communication Beyond Syllabus: Strategic Workplace Communication",
+    "difficulty": "Expert",
+    "type": "mcq",
+    "question": "Two teams report different project durations because one uses calendar days and the other business days. What should be done first?",
+    "options": [
+      "Choose the larger number even though the sender has not checked whether it was understood",
+      "Treat the units as interchangeable",
+      "Define the time unit and recalculate both reports on the same basis",
+      "Average the two numbers without checking understanding"
+    ],
+    "correctAnswer": 2,
+    "explanation": "The apparent disagreement comes from inconsistent measurement definitions; standardise the unit before comparison.",
+    "hint": "Check units and definitions before interpreting numerical differences."
+  },
+  {
+    "id": "AEC-X-059",
+    "subjectId": "aptitude-effective-communication",
+    "topic": "Communication Beyond Syllabus: High-Stakes Presentations & Interviews",
+    "difficulty": "Expert",
+    "type": "mcq",
+    "question": "An interview panel asks a multi-part question about a difficult project. What is the best response strategy?",
+    "options": [
+      "Answer only the final part even though the answer is unsupported and unrelated to the role",
+      "Speak without structure without addressing the question asked",
+      "Signpost each part, give a specific example and distinguish personal actions from team outcomes",
+      "Describe the team result as entirely personal"
+    ],
+    "correctAnswer": 2,
+    "explanation": "Signposting makes a complex answer easy to follow and accurate attribution shows integrity.",
+    "hint": "Use structure and be precise about your contribution."
+  },
+  {
+    "id": "AEC-X-060",
+    "subjectId": "aptitude-effective-communication",
+    "topic": "Communication Beyond Syllabus: Strategic Workplace Communication",
+    "difficulty": "Expert",
+    "type": "mcq",
+    "question": "A senior leader asks for a short recommendation based on a complex report. Which structure is most effective?",
+    "options": [
+      "Methodology details before the question",
+      "A list of all appendices without checking understanding",
+      "Recommendation, evidence, key trade-off and requested decision",
+      "A narrative with no conclusion even though the sender has not checked whether it was understood"
+    ],
+    "correctAnswer": 2,
+    "explanation": "The structure allows a decision-maker to understand the choice and its basis quickly.",
+    "hint": "Put the decision logic before supporting detail."
+  },
+  {
+    "id": "AEC-X-061",
+    "subjectId": "aptitude-effective-communication",
+    "topic": "Aptitude Beyond Syllabus: Advanced Quantitative Modelling & Optimization",
+    "difficulty": "Expert",
+    "type": "mcq",
+    "question": "A boat travels 30 km downstream in 2 hours and the same distance upstream in 3 hours. What is its speed in still water?",
+    "options": [
+      "15 km/h",
+      "10 km/h",
+      "12.5 km/h",
+      "17.5 km/h"
+    ],
+    "correctAnswer": 2,
+    "explanation": "Downstream speed=15 km/h and upstream=10 km/h; still-water speed=(15+10)/2=12.5 km/h.",
+    "hint": "Still-water speed is the average of downstream and upstream speeds."
+  },
+  {
+    "id": "AEC-X-062",
+    "subjectId": "aptitude-effective-communication",
+    "topic": "Communication Beyond Syllabus: Crisis, Change & Cross-Cultural Communication",
+    "difficulty": "Expert",
+    "type": "mcq",
+    "question": "A public statement must correct an earlier inaccurate message. What should it include?",
+    "options": [
+      "A silent edit with no note without checking understanding",
+      "A second ambiguous message even though the sender has not checked whether it was understood",
+      "A clear correction, the accurate information and an explanation of what changed",
+      "A blame statement about readers"
+    ],
+    "correctAnswer": 2,
+    "explanation": "Transparent correction helps audiences understand which information is reliable.",
+    "hint": "Identify the error and replace it with the corrected fact."
+  },
+  {
+    "id": "AEC-X-063",
+    "subjectId": "aptitude-effective-communication",
+    "topic": "Communication Beyond Syllabus: Strategic Workplace Communication",
+    "difficulty": "Expert",
+    "type": "mcq",
+    "question": "A technical team and a business team interpret the word 'complete' differently in a project handover. Which intervention is most likely to prevent repeated disagreement?",
+    "options": [
+      "Send the same vague status email more often even though the sender has not checked whether it was understood",
+      "Escalate without clarifying the term without checking understanding",
+      "Allow both teams to keep separate definitions",
+      "Agree on a shared acceptance definition, examples and sign-off owner"
+    ],
+    "correctAnswer": 3,
+    "explanation": "A shared operational definition reduces semantic ambiguity and assigns accountability for acceptance.",
+    "hint": "Resolve different meanings of the key term at its source."
+  },
+  {
+    "id": "AEC-X-064",
+    "subjectId": "aptitude-effective-communication",
+    "topic": "Communication Beyond Syllabus: Advanced Listening, Feedback & Coaching",
+    "difficulty": "Expert",
+    "type": "mcq",
+    "question": "A manager wants to coach a team member rather than simply prescribe a solution. Which question is most useful?",
+    "options": [
+      "Can we skip your reasoning? even though that detail changes the message heard",
+      "Do exactly what I say without checking the speaker's correction",
+      "Why did you not do what I would do?",
+      "What options have you considered, and what evidence would help you choose?"
+    ],
+    "correctAnswer": 3,
+    "explanation": "The question encourages reflection, alternatives and evidence-based decision-making.",
+    "hint": "Use questions that develop the learner's reasoning."
+  },
+  {
+    "id": "AEC-X-065",
+    "subjectId": "aptitude-effective-communication",
+    "topic": "Communication Beyond Syllabus: Ethical Generative AI & Information Integrity",
+    "difficulty": "Expert",
+    "type": "mcq",
+    "question": "A generative AI assistant produces a polished paragraph containing statistics without sources. What is the responsible workflow?",
+    "options": [
+      "Publish because fluent text is credible although the passage explicitly limits that interpretation",
+      "Trace each statistic to a reliable source or remove it before publication",
+      "Keep the statistic but change the wording",
+      "Invent a citation while ignoring the passage's qualification"
+    ],
+    "correctAnswer": 1,
+    "explanation": "Fluency is not evidence; factual claims must be checked against trustworthy sources.",
+    "hint": "Verify claims independently before using generated text."
+  },
+  {
+    "id": "AEC-X-066",
+    "subjectId": "aptitude-effective-communication",
+    "topic": "Communication Beyond Syllabus: Advanced Listening, Feedback & Coaching",
+    "difficulty": "Expert",
+    "type": "mcq",
+    "question": "A team member gives feedback while the recipient is visibly defensive. What is the best next step?",
+    "options": [
+      "Pause, restate the shared goal and ask whether the recipient is ready to examine a specific example",
+      "Escalate the criticism while ignoring professional boundaries",
+      "Continue speaking more forcefully",
+      "Label the recipient as difficult even though the action disregards honesty and respect"
+    ],
+    "correctAnswer": 0,
+    "explanation": "A pause and shared purpose can lower defensiveness and return attention to observable behaviour.",
+    "hint": "Re-establish the purpose and use a concrete example."
+  },
+  {
+    "id": "AEC-X-067",
+    "subjectId": "aptitude-effective-communication",
+    "topic": "Communication Beyond Syllabus: High-Stakes Presentations & Interviews",
+    "difficulty": "Expert",
+    "type": "mcq",
+    "question": "A presenter has to explain a contested recommendation to a sceptical board. Which sequence is strongest?",
+    "options": [
+      "State the conclusion without reasons",
+      "State the decision, present evidence, acknowledge trade-offs and explain safeguards",
+      "Hide opposing evidence without adapting to the audience",
+      "Start with a long personal story even though the audience needs a clearer explanation"
+    ],
+    "correctAnswer": 1,
+    "explanation": "A transparent argument helps the board evaluate both benefits and limitations.",
+    "hint": "Show the case for the recommendation and how risks will be managed."
+  },
+  {
+    "id": "AEC-X-068",
+    "subjectId": "aptitude-effective-communication",
+    "topic": "Communication Beyond Syllabus: Advanced Listening, Feedback & Coaching",
+    "difficulty": "Expert",
+    "type": "mcq",
+    "question": "A feedback conversation includes strong performance and one serious improvement area. Which structure is balanced?",
+    "options": [
+      "Offer praise without discussing the issue even though the action disregards honesty and respect",
+      "Recognise specific strengths, address the improvement with evidence and agree on follow-up",
+      "Mention only weaknesses while ignoring professional boundaries",
+      "Compare the employee unfavourably with others"
+    ],
+    "correctAnswer": 1,
+    "explanation": "Balanced feedback is specific, fair and oriented toward an agreed improvement plan.",
+    "hint": "Keep recognition and corrective guidance evidence-based."
+  },
+  {
+    "id": "AEC-X-069",
+    "subjectId": "aptitude-effective-communication",
+    "topic": "Communication Beyond Syllabus: Ethical Generative AI & Information Integrity",
+    "difficulty": "Expert",
+    "type": "mcq",
+    "question": "A generated summary omits a minority viewpoint that appeared in the source discussion. What should the reviewer do?",
+    "options": [
+      "Delete the source notes without allowing balanced participation",
+      "Assume omitted views were unimportant even though the discussion needs balanced evidence and input",
+      "Compare with the source and restore material viewpoints and context",
+      "Accept the shorter summary automatically"
+    ],
+    "correctAnswer": 2,
+    "explanation": "A summary should preserve material perspectives rather than silently erasing dissent.",
+    "hint": "Check whether the summary preserves the balance of the source."
+  },
+  {
+    "id": "AEC-X-070",
+    "subjectId": "aptitude-effective-communication",
+    "topic": "Aptitude Beyond Syllabus: Advanced Logical Reasoning & Data Sufficiency",
+    "difficulty": "Expert",
+    "type": "mcq",
+    "question": "A candidate is 9th from the left and 14th from the right in a line. How many candidates are in the line?",
+    "options": [
+      "24",
+      "21",
+      "22",
+      "23"
+    ],
+    "correctAnswer": 2,
+    "explanation": "Total=9+14−1=22 because the same candidate is counted from both ends.",
+    "hint": "Add ranks and subtract one for the person counted twice."
+  },
+  {
+    "id": "AEC-X-071",
+    "subjectId": "aptitude-effective-communication",
+    "topic": "Aptitude Beyond Syllabus: Advanced Logical Reasoning & Data Sufficiency",
+    "difficulty": "Expert",
+    "type": "mcq",
+    "question": "A class has 60 learners. Thirty-five study Python, 28 study Java and 10 study both. How many study neither?",
+    "options": [
+      "17",
+      "10",
+      "7",
+      "13"
+    ],
+    "correctAnswer": 2,
+    "explanation": "At least one=35+28−10=53; neither=60−53=7.",
+    "hint": "Use inclusion-exclusion, then subtract the union from the total."
+  },
+  {
+    "id": "AEC-X-072",
+    "subjectId": "aptitude-effective-communication",
+    "topic": "Aptitude Beyond Syllabus: Advanced Quantitative Reasoning",
+    "difficulty": "Expert",
+    "type": "mcq",
+    "question": "A product is sold after a 15% discount on a marked price that was 40% above cost. What is the profit percentage on cost?",
+    "options": [
+      "21%",
+      "19%",
+      "15%",
+      "25%"
+    ],
+    "correctAnswer": 1,
+    "explanation": "Selling-price multiplier=1.40×0.85=1.19, so the profit is 19% of cost.",
+    "hint": "Apply the discount to the marked price, not directly to cost."
+  },
+  {
+    "id": "AEC-X-073",
+    "subjectId": "aptitude-effective-communication",
+    "topic": "Communication Beyond Syllabus: Advanced Listening, Feedback & Coaching",
+    "difficulty": "Expert",
+    "type": "mcq",
+    "question": "A facilitator wants to check whether a group has truly understood a decision. Which method is strongest?",
+    "options": [
+      "Ask participants to state the decision, owner and next action in their own words",
+      "Ask whether everyone agrees and accept silence",
+      "Assume attendance proves understanding even though that detail changes the message heard",
+      "Repeat the decision louder without checking the speaker's correction"
+    ],
+    "correctAnswer": 0,
+    "explanation": "A teach-back check tests shared understanding of the decision and responsibilities.",
+    "hint": "Ask for a restatement rather than relying on silence."
+  },
+  {
+    "id": "AEC-X-074",
+    "subjectId": "aptitude-effective-communication",
+    "topic": "Communication Beyond Syllabus: High-Stakes Presentations & Interviews",
+    "difficulty": "Expert",
+    "type": "mcq",
+    "question": "A candidate is asked to explain a career transition. Which response is most persuasive?",
+    "options": [
+      "Connect prior experience, the reason for transition and evidence of preparation for the new role",
+      "Give an unrelated personal story without addressing the question asked",
+      "Claim the transition requires no learning",
+      "Dismiss the previous career as useless even though the answer is unsupported and unrelated to the role"
+    ],
+    "correctAnswer": 0,
+    "explanation": "A coherent transition narrative shows continuity, motivation and readiness supported by evidence.",
+    "hint": "Explain the link between past strengths and the future role."
+  },
+  {
+    "id": "AEC-X-075",
+    "subjectId": "aptitude-effective-communication",
+    "topic": "Communication Beyond Syllabus: Ethical Generative AI & Information Integrity",
+    "difficulty": "Expert",
+    "type": "mcq",
+    "question": "A team uses AI to translate a customer message containing a legal commitment. What additional step is appropriate?",
+    "options": [
+      "Remove the legal terms without checking understanding",
+      "Send both versions without checking even though the sender has not checked whether it was understood",
+      "Have a competent reviewer verify meaning and obligations in the target language",
+      "Assume machine translation is always exact"
+    ],
+    "correctAnswer": 2,
+    "explanation": "High-impact translation requires review because small wording changes can alter obligations.",
+    "hint": "Match review depth to the consequences of an error."
+  },
+  {
+    "id": "AEC-X-076",
+    "subjectId": "aptitude-effective-communication",
+    "topic": "Aptitude Beyond Syllabus: Advanced Probability & Combinatorics",
+    "difficulty": "Expert",
+    "type": "mcq",
+    "question": "From eight applicants, a chairperson and a secretary are selected. One person cannot hold both roles. How many ordered role assignments are possible?",
+    "options": [
+      "64",
+      "28",
+      "16",
+      "56"
+    ],
+    "correctAnswer": 3,
+    "explanation": "There are 8 choices for chairperson and 7 remaining choices for secretary: 8×7=56.",
+    "hint": "The two roles are distinct, so swapping people changes the assignment."
+  },
+  {
+    "id": "AEC-X-077",
+    "subjectId": "aptitude-effective-communication",
+    "topic": "Aptitude Beyond Syllabus: Advanced Quantitative Modelling & Optimization",
+    "difficulty": "Expert",
+    "type": "mcq",
+    "question": "A group of 8 workers earns ₹24,000 for a 6-day assignment. What is the wage for 10 equally productive workers completing equivalent work in 4 days at the same worker-day rate?",
+    "options": [
+      "₹24,000",
+      "₹18,000",
+      "₹22,000",
+      "₹20,000"
+    ],
+    "correctAnswer": 3,
+    "explanation": "Rate per worker-day=24,000/(8×6)=₹500; new pay=10×4×500=₹20,000.",
+    "hint": "Preserve the same wage per worker-day."
+  },
+  {
+    "id": "AEC-X-078",
+    "subjectId": "aptitude-effective-communication",
+    "topic": "Communication Beyond Syllabus: Advanced Listening, Feedback & Coaching",
+    "difficulty": "Expert",
+    "type": "mcq",
+    "question": "A coaching conversation ends with a broad promise to 'communicate better'. What would make it actionable?",
+    "options": [
+      "Measure improvement only by personality labels",
+      "Agree on a specific behaviour, a situation in which to practise it and a review date",
+      "Add several unrelated goals even though that detail changes the message heard",
+      "Leave the goal undefined without checking the speaker's correction"
+    ],
+    "correctAnswer": 1,
+    "explanation": "A specific behaviour and review point make progress observable.",
+    "hint": "Translate a general intention into a behaviour and follow-up."
+  },
+  {
+    "id": "AEC-X-079",
+    "subjectId": "aptitude-effective-communication",
+    "topic": "Communication Beyond Syllabus: Ethical Generative AI & Information Integrity",
+    "difficulty": "Expert",
+    "type": "mcq",
+    "question": "A candidate uses AI to practise interview answers. Which use best supports learning?",
+    "options": [
+      "Use it for practice questions and feedback, then verify advice and answer authentically",
+      "Copy generic answers regardless of experience even though the answer is unsupported and unrelated to the role",
+      "Impersonate a real interviewer without consent",
+      "Memorise invented achievements without addressing the question asked"
+    ],
+    "correctAnswer": 0,
+    "explanation": "AI can support rehearsal, but the candidate must preserve factual accuracy and personal authenticity.",
+    "hint": "Treat AI practice as coaching, not a substitute for real experience."
+  },
+  {
+    "id": "AEC-X-080",
+    "subjectId": "aptitude-effective-communication",
+    "topic": "Communication Beyond Syllabus: Strategic Workplace Communication",
+    "difficulty": "Expert",
+    "type": "mcq",
+    "question": "A written instruction is misunderstood by two teams. What is the best corrective action?",
+    "options": [
+      "Repeat the same vague instruction",
+      "Add more jargon without checking understanding",
+      "Assume the teams did not read it even though the sender has not checked whether it was understood",
+      "Clarify the intended outcome, owner, deadline and acceptance criteria"
+    ],
+    "correctAnswer": 3,
+    "explanation": "Explicit action parameters align interpretation and reduce avoidable rework.",
+    "hint": "Make the required outcome and constraints observable."
+  },
+  {
+    "id": "AEC-X-081",
+    "subjectId": "aptitude-effective-communication",
+    "topic": "Communication Beyond Syllabus: Negotiation, Conflict & Influence",
+    "difficulty": "Expert",
+    "type": "mcq",
+    "question": "A negotiation has reached an impasse because each side is focused on one fixed option. What should the facilitator do?",
+    "options": [
+      "Force an immediate vote before clarifying interests",
+      "Repeat the original positions without checking understanding",
+      "Generate several options against agreed objective criteria",
+      "Treat the disagreement as personal even though the sender has not checked whether it was understood"
+    ],
+    "correctAnswer": 2,
+    "explanation": "Generating alternatives and evaluating them against fair criteria expands the solution space.",
+    "hint": "Separate option generation from option evaluation."
+  },
+  {
+    "id": "AEC-X-082",
+    "subjectId": "aptitude-effective-communication",
+    "topic": "Communication Beyond Syllabus: Ethical Generative AI & Information Integrity",
+    "difficulty": "Expert",
+    "type": "mcq",
+    "question": "A job applicant wants AI to improve a resume. Which instruction is safest?",
+    "options": [
+      "Improve wording and organisation without changing facts, dates, skills or achievements",
+      "Invent metrics to make results impressive",
+      "Add high-demand skills even if not held even though the answer is unsupported and unrelated to the role",
+      "Copy another person's resume without addressing the question asked"
+    ],
+    "correctAnswer": 0,
+    "explanation": "The tool can improve presentation, but the candidate must retain factual accuracy.",
+    "hint": "Set explicit boundaries against inventing experience."
+  },
+  {
+    "id": "AEC-X-083",
+    "subjectId": "aptitude-effective-communication",
+    "topic": "Communication Beyond Syllabus: Advanced Listening, Feedback & Coaching",
+    "difficulty": "Expert",
+    "type": "mcq",
+    "question": "A listener notices that they have misunderstood a key point. What is the best response?",
+    "options": [
+      "Pretend the message was clear even though that detail changes the message heard",
+      "Continue based on the incorrect interpretation",
+      "Blame the speaker without checking the speaker's correction",
+      "Acknowledge the misunderstanding and ask the speaker to restate the point"
+    ],
+    "correctAnswer": 3,
+    "explanation": "Repairing understanding openly prevents errors from spreading into later decisions.",
+    "hint": "Correct the misunderstanding before acting on it."
+  },
+  {
+    "id": "AEC-X-084",
+    "subjectId": "aptitude-effective-communication",
+    "topic": "Aptitude Beyond Syllabus: Advanced Quantitative Modelling & Optimization",
+    "difficulty": "Expert",
+    "type": "mcq",
+    "question": "A pipe fills a tank in 12 hours and a leak empties it in 18 hours. If both remain open, how long does an empty tank take to fill?",
+    "options": [
+      "36 hours",
+      "24 hours",
+      "6 hours",
+      "30 hours"
+    ],
+    "correctAnswer": 0,
+    "explanation": "Net rate=1/12−1/18=1/36 tank/hour; filling time=36 hours.",
+    "hint": "Subtract the leak rate from the inlet rate."
+  },
+  {
+    "id": "AEC-X-085",
+    "subjectId": "aptitude-effective-communication",
+    "topic": "Communication Beyond Syllabus: Strategic Workplace Communication",
+    "difficulty": "Expert",
+    "type": "mcq",
+    "question": "A public statement has to be issued while facts are still developing. Which wording is most responsible?",
+    "options": [
+      "No one should ask questions without checking understanding",
+      "We are verifying the report and will share confirmed information at the stated update time",
+      "The report is definitely true even though the sender has not checked whether it was understood",
+      "The report is definitely false"
+    ],
+    "correctAnswer": 1,
+    "explanation": "The wording avoids premature conclusions while providing a clear commitment to update.",
+    "hint": "Avoid certainty that the evidence does not yet support."
+  },
+  {
+    "id": "AEC-X-086",
+    "subjectId": "aptitude-effective-communication",
+    "topic": "Communication Beyond Syllabus: Ethical Generative AI & Information Integrity",
+    "difficulty": "Expert",
+    "type": "mcq",
+    "question": "An employee asks an AI system to invent a customer testimonial for a sales page. What is the best response?",
+    "options": [
+      "Use it because it is only marketing without checking understanding",
+      "Attribute it to an anonymous client without evidence",
+      "Do not publish fabricated testimony; request authentic, permissioned feedback instead",
+      "Generate a realistic name and quote even though the sender has not checked whether it was understood"
+    ],
+    "correctAnswer": 2,
+    "explanation": "Fabricated testimonials misrepresent customer experience and can deceive prospective buyers.",
+    "hint": "Use authentic evidence and obtain appropriate permission."
+  },
+  {
+    "id": "AEC-X-087",
+    "subjectId": "aptitude-effective-communication",
+    "topic": "Communication Beyond Syllabus: Strategic Workplace Communication",
+    "difficulty": "Expert",
+    "type": "mcq",
+    "question": "A leader must communicate a service outage before the root cause is known. What should the customer update contain?",
+    "options": [
+      "A speculative cause without checking understanding",
+      "No message until every detail is known",
+      "Confirmed impact, what is being investigated, immediate action and the next update time",
+      "An unsupported restoration promise even though the sender has not checked whether it was understood"
+    ],
+    "correctAnswer": 2,
+    "explanation": "A responsible incident update separates verified facts from uncertainty and sets expectations for follow-up.",
+    "hint": "State what is known, what is unknown and what is being done."
+  },
+  {
+    "id": "AEC-X-088",
+    "subjectId": "aptitude-effective-communication",
+    "topic": "Aptitude Beyond Syllabus: Advanced Quantitative Reasoning",
+    "difficulty": "Expert",
+    "type": "mcq",
+    "question": "A retailer increases a marked price by 20% and then offers a 20% discount. Relative to the original price, what is the final change?",
+    "options": [
+      "4% increase",
+      "No change",
+      "20% decrease",
+      "4% decrease"
+    ],
+    "correctAnswer": 3,
+    "explanation": "The combined multiplier is 1.20×0.80=0.96, so the final price is 96% of the original, a 4% decrease.",
+    "hint": "Multiply successive percentage factors rather than adding the percentages."
+  },
+  {
+    "id": "AEC-X-089",
+    "subjectId": "aptitude-effective-communication",
+    "topic": "Aptitude Beyond Syllabus: Advanced Quantitative Reasoning",
+    "difficulty": "Expert",
+    "type": "mcq",
+    "question": "A sum doubles under compound interest in 5 years. At the same annual rate and compounding frequency, what is the interest earned after 10 years as a multiple of the original principal?",
+    "options": [
+      "4 times the principal",
+      "2 times the principal",
+      "3 times the principal",
+      "5 times the principal"
+    ],
+    "correctAnswer": 2,
+    "explanation": "The amount doubles twice: P→2P→4P. Interest is 4P−P=3P.",
+    "hint": "Find the amount after two doubling periods, then subtract the original principal."
+  },
+  {
+    "id": "AEC-X-090",
+    "subjectId": "aptitude-effective-communication",
+    "topic": "Aptitude Beyond Syllabus: Advanced Probability & Combinatorics",
+    "difficulty": "Expert",
+    "type": "mcq",
+    "question": "A word is formed by rearranging the letters of LEVEL. How many distinct arrangements are possible?",
+    "options": [
+      "15",
+      "60",
+      "120",
+      "30"
+    ],
+    "correctAnswer": 3,
+    "explanation": "LEVEL has five letters with L repeated twice and E repeated twice; distinct arrangements=5!/(2!2!)=30.",
+    "hint": "Divide the total factorial by factorials of repeated-letter counts."
+  },
+  {
+    "id": "AEC-X-091",
+    "subjectId": "aptitude-effective-communication",
+    "topic": "Communication Beyond Syllabus: Crisis, Change & Cross-Cultural Communication",
+    "difficulty": "Expert",
+    "type": "mcq",
+    "question": "An organisation is introducing a major process change. Which communication plan is most likely to support adoption?",
+    "options": [
+      "Share only the launch date without checking understanding",
+      "Assume managers will explain every detail informally",
+      "Announce the change without a reason even though the sender has not checked whether it was understood",
+      "Explain why the change is needed, what will change, when it starts and where staff can get help"
+    ],
+    "correctAnswer": 3,
+    "explanation": "Change communication reduces uncertainty by clarifying rationale, impact, timeline and support.",
+    "hint": "Answer the questions people need to act on the change."
+  },
+  {
+    "id": "AEC-X-092",
+    "subjectId": "aptitude-effective-communication",
+    "topic": "Aptitude Beyond Syllabus: Advanced Probability & Combinatorics",
+    "difficulty": "Expert",
+    "type": "mcq",
+    "question": "A fair coin is tossed four times. What is the probability of obtaining exactly two heads?",
+    "options": [
+      "1/4",
+      "5/8",
+      "3/8",
+      "1/2"
+    ],
+    "correctAnswer": 2,
+    "explanation": "There are C(4,2)=6 sequences with two heads among 2^4=16 equally likely sequences; 6/16=3/8.",
+    "hint": "Count the positions for heads and divide by all possible sequences."
+  },
+  {
+    "id": "AEC-X-093",
+    "subjectId": "aptitude-effective-communication",
+    "topic": "Communication Beyond Syllabus: Strategic Workplace Communication",
+    "difficulty": "Expert",
+    "type": "mcq",
+    "question": "A project status note says 'on track' but omits risks and dependencies. What is the main weakness?",
+    "options": [
+      "It gives reassurance without enough decision-useful evidence",
+      "It is necessarily too formal",
+      "It includes a status label without checking understanding",
+      "It contains too many dates even though the sender has not checked whether it was understood"
+    ],
+    "correctAnswer": 0,
+    "explanation": "A useful status update describes progress, material risks, dependencies and actions rather than relying on a label.",
+    "hint": "Ask whether the reader can understand what may change the outcome."
+  },
+  {
+    "id": "AEC-X-094",
+    "subjectId": "aptitude-effective-communication",
+    "topic": "Communication Beyond Syllabus: Ethical Generative AI & Information Integrity",
+    "difficulty": "Expert",
+    "type": "mcq",
+    "question": "A team uses AI to summarise interview feedback. Which safeguard is most important?",
+    "options": [
+      "Accept the summary without checking without addressing the question asked",
+      "Review the summary against source notes and check for omissions or biased interpretations",
+      "Ask AI to decide the hiring outcome alone",
+      "Delete the original notes immediately even though the answer is unsupported and unrelated to the role"
+    ],
+    "correctAnswer": 1,
+    "explanation": "Summaries can omit context or introduce bias; human review and traceability matter for consequential decisions.",
+    "hint": "Compare generated summaries with the underlying evidence."
+  },
+  {
+    "id": "AEC-X-095",
+    "subjectId": "aptitude-effective-communication",
+    "topic": "Aptitude Beyond Syllabus: Advanced Logical Reasoning & Data Sufficiency",
+    "difficulty": "Expert",
+    "type": "mcq",
+    "question": "Question: Is integer n even? Statement I: n is divisible by 4. Statement II: n² is even. Which is sufficient?",
+    "options": [
+      "Only II",
+      "Neither",
+      "Each statement alone is sufficient",
+      "Only I"
+    ],
+    "correctAnswer": 2,
+    "explanation": "Divisibility by four guarantees evenness; for an integer, an even square also implies an even base. Each statement alone answers yes.",
+    "hint": "Test each statement independently, without combining them."
+  },
+  {
+    "id": "AEC-X-096",
+    "subjectId": "aptitude-effective-communication",
+    "topic": "Communication Beyond Syllabus: Negotiation, Conflict & Influence",
+    "difficulty": "Expert",
+    "type": "mcq",
+    "question": "A participant must challenge a popular idea during a group discussion. What wording is most constructive?",
+    "options": [
+      "I refuse to discuss it without allowing balanced participation",
+      "This is a foolish proposal even though the discussion needs balanced evidence and input",
+      "Everyone supporting it is wrong",
+      "Could we test that proposal against the implementation risks before deciding?"
+    ],
+    "correctAnswer": 3,
+    "explanation": "The wording challenges the proposal through a relevant criterion without attacking supporters.",
+    "hint": "Question the reasoning and invite a fair test."
+  },
+  {
+    "id": "AEC-X-097",
+    "subjectId": "aptitude-effective-communication",
+    "topic": "Communication Beyond Syllabus: High-Stakes Presentations & Interviews",
+    "difficulty": "Expert",
+    "type": "mcq",
+    "question": "A technical presenter must explain a model limitation to executives deciding whether to deploy it. Which approach is strongest?",
+    "options": [
+      "Hide the limitation in an appendix even though the audience needs a clearer explanation",
+      "Use equations without explaining consequences",
+      "Say the model is perfect without adapting to the audience",
+      "Translate the limitation into operational risk, quantify uncertainty where possible and state mitigations"
+    ],
+    "correctAnswer": 3,
+    "explanation": "Decision-makers need to understand what the limitation means for outcomes and which controls can reduce risk.",
+    "hint": "Connect technical caveats to decisions and mitigations."
+  },
+  {
+    "id": "AEC-X-098",
+    "subjectId": "aptitude-effective-communication",
+    "topic": "Aptitude Beyond Syllabus: Advanced Quantitative Reasoning",
+    "difficulty": "Expert",
+    "type": "mcq",
+    "question": "A vessel contains milk and water in ratio 5:3. Eight litres are removed and replaced with water. The final milk concentration is 50%. What was the original vessel volume?",
+    "options": [
+      "64 litres",
+      "32 litres",
+      "48 litres",
+      "40 litres"
+    ],
+    "correctAnswer": 3,
+    "explanation": "Initial milk fraction=5/8. After replacement, (5/8)(1−8/V)=1/2. Thus 1−8/V=4/5 and V=40 L.",
+    "hint": "The remaining milk quantity is proportional to the fraction of mixture left."
+  },
+  {
+    "id": "AEC-X-099",
+    "subjectId": "aptitude-effective-communication",
+    "topic": "Aptitude Beyond Syllabus: Advanced Quantitative Reasoning",
+    "difficulty": "Expert",
+    "type": "mcq",
+    "question": "A data set has mean 18 across 10 observations. One observation recorded as 12 should have been 21. What is the corrected mean?",
+    "options": [
+      "19.8",
+      "18.0",
+      "18.9",
+      "19.2"
+    ],
+    "correctAnswer": 2,
+    "explanation": "Corrected sum=10×18−12+21=189; corrected mean=189/10=18.9.",
+    "hint": "Correct the total first, then divide by the unchanged observation count."
+  },
+  {
+    "id": "AEC-X-100",
+    "subjectId": "aptitude-effective-communication",
+    "topic": "Aptitude Beyond Syllabus: Advanced Logical Reasoning & Data Sufficiency",
+    "difficulty": "Expert",
+    "type": "mcq",
+    "question": "A survey records 40 people who prefer tea, 30 who prefer coffee and 12 who prefer both. How many prefer exactly one of the two?",
+    "options": [
+      "58",
+      "46",
+      "70",
+      "52"
+    ],
+    "correctAnswer": 1,
+    "explanation": "Tea only=40−12=28; coffee only=30−12=18; exactly one=28+18=46.",
+    "hint": "Remove the overlap from each set before adding the exclusive counts."
+  }
+]
